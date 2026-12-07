@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEERING: bộ nhớ vĩnh viễn của dự án (nội dung quan trọng nhất) · Chương 2 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Steering cho Kiro kiến thức persistent về workspace thông qua các file markdown. Thay vì giải thích conventions mỗi lần chat, steering files đảm bảo Kiro luôn…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-2.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html" aria-current="page">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">02</span><p class="ch-eyebrow">Chương 2 · Steering — bộ nhớ của dự án</p><h1>STEERING: bộ nhớ vĩnh viễn của dự án (nội dung quan trọng nhất)</h1><p class="ch-lead">Steering cho Kiro kiến thức persistent về workspace thông qua các file markdown. Thay vì giải thích conventions mỗi lần chat, steering files đảm bảo Kiro luôn…</p><ul class="ch-meta"><li><b>15</b>mục</li><li><b>10</b>bảng</li><li><b>8</b>hộp lưu ý</li><li><b>16</b>khối mã</li><li><b>2</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#2-1-ban-chat-steering-van-de-no-giai-quyet" class="lvl2">2.1 Bản chất Steering — vấn đề nó giải quyết</a><ul><li><a href="#khai-niem">Khái niệm</a></li><li><a href="#loi-ich-chinh">Lợi ích chính</a></li></ul></li><li><a href="#2-2-pham-vi-file-workspace-toan-cuc-va-cach-phat-tan-cho-team" class="lvl2">2.2 Phạm vi file: workspace, toàn cục, và cách phát tán cho team</a><ul><li><a href="#pham-vi-scope">Phạm vi (Scope)</a></li></ul></li><li><a href="#2-3-ba-file-nen-tang-product-md-tech-md-structure-md" class="lvl2">2.3 Ba file nền tảng: product.md, tech.md, structure.md</a><ul><li><a href="#foundational-steering-files">Foundational Steering Files</a></li></ul></li><li><a href="#2-4-bon-che-do-nap-inclusion-modes-cong-tac-tiet-kiem-context" class="lvl2">2.4 Bốn chế độ nạp (inclusion modes) — công tắc tiết kiệm context</a><ul><li><a href="#bang-che-do-dung-ten-khoa-dung-dieu-kien">Bảng chế độ (đúng tên khoá, đúng điều kiện)</a></li></ul></li><li><a href="#2-5-tham-chieu-file-khac-tu-trong-steering" class="lvl2">2.5 Tham chiếu file khác từ trong steering</a><ul><li><a href="#file-references">File References</a></li></ul></li><li><a href="#2-6-agents-md-chuan-mo-ma-kiro-doc-duoc" class="lvl2">2.6 AGENTS.md — chuẩn mở mà Kiro đọc được</a><ul><li><a href="#agents-md-support">AGENTS.md Support</a></li></ul></li><li><a href="#2-7-thuc-hanh-tao-steering-bang-ngon-ngu-tu-nhien-3-cach" class="lvl2">2.7 Thực hành: tạo steering bằng ngôn ngữ tự nhiên (3 cách)</a><ul><li><a href="#cach-1-auto-generate-foundational-steering">Cách 1: Auto-generate Foundational Steering</a></li><li><a href="#cach-3-tu-kiro-panel-manual">Cách 3: Từ Kiro Panel (Manual)</a></li></ul></li><li><a href="#2-8-ky-thuat-viet-prompt-steering-cho-hieu-qua" class="lvl2">2.8 Kỹ thuật viết prompt steering cho hiệu quả</a><ul><li><a href="#tips-khi-viet-prompt-cho-steering">Tips khi viết Prompt cho Steering</a></li></ul></li><li><a href="#2-9-use-case-tich-luy-domain-knowledge-tu-dong" class="lvl2">2.9 Use case: tích lũy domain knowledge tự động</a><ul></ul></li><li><a href="#2-10-use-case-enforce-coding-standards-cho-ca-team" class="lvl2">2.10 Use case: enforce coding standards cho cả team</a><ul></ul></li><li><a href="#2-11-use-case-security-policy-cho-he-thong-tai-chinh" class="lvl2">2.11 Use case: security policy cho hệ thống tài chính</a><ul></ul></li><li><a href="#2-12-use-case-rang-buoc-ha-tang-de-ai-khong-de-xuat-sai" class="lvl2">2.12 Use case: ràng buộc hạ tầng để AI không đề xuất sai</a><ul></ul></li><li><a href="#2-13-use-case-conditional-context-cho-du-an-nhieu-he-thong" class="lvl2">2.13 Use case: conditional context cho dự án nhiều hệ thống</a><ul></ul></li><li><a href="#2-14-sua-loi-thuong-gap-cua-steering" class="lvl2">2.14 Sửa lỗi thường gặp của steering</a><ul><li><a href="#ai-hieu-sai-nghiep-vu-dac-thu">AI hiểu sai nghiệp vụ đặc thù</a></li><li><a href="#code-khong-theo-convention">Code không theo convention</a></li><li><a href="#context-mat-giua-cac-phien">Context mất giữa các phiên</a></li><li><a href="#ai-sua-ngoai-scope">AI sửa ngoài scope</a></li><li><a href="#de-xuat-khong-phu-hop-ha-tang">Đề xuất không phù hợp hạ tầng</a></li><li><a href="#steering-khong-duoc-load">Steering không được load</a></li></ul></li><li><a href="#2-15-checklist-steering-khi-lam-viec-mot-minh-va-theo-team" class="lvl2">2.15 Checklist steering khi làm việc một mình và theo team</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 và Chương 12: <strong>context window</strong> (phần hội thoại mà model “nhìn thấy” cùng lúc) → <a class="term-ref" href="chuong-11.html#11-d-1-context-window-va-compaction" title="Mở mục giải thích: 11-D.1">11-D.1</a> · <strong>agentic IDE</strong> → <a class="term-ref" href="chuong-11.html#11-a-1-agentic-ide" title="Mở mục giải thích: 11-A.1">11-A.1</a> · <strong>front matter</strong> (khối <code>---</code> khai báo ở đầu file markdown) → <a class="term-ref" href="chuong-11.html#11-d-10-front-matter" title="Mở mục giải thích: 11-D.10">11-D.10</a> · <strong>glob pattern</strong> (<code>**/*.md</code> — cách viết tắt chỉ một họ file) → <a class="term-ref" href="chuong-11.html#11-d-11-glob-pattern" title="Mở mục giải thích: 11-D.11">11-D.11</a> · <strong>inclusion mode</strong> (<code>always</code> / <code>auto</code> / <code>fileMatch</code> / <code>manual</code> — kiểu nạp một steering) → <a class="term-ref" href="chuong-11.html#11-d-4-inclusion-mode" title="Mở mục giải thích: 11-D.4">11-D.4</a> · <strong>AGENTS.md</strong> (chuẩn mở đa công cụ) → <a class="term-ref" href="chuong-11.html#11-d-7-agents-md" title="Mở mục giải thích: 11-D.7">11-D.7</a> · <strong>MDM / <code>managed-settings.json</code></strong> (công cụ IT quản lý máy đầu cuối) → <a class="term-ref" href="chuong-12.html#12-f-3-thuat-ngu-quan-tri-doanh-nghiep-doc-chuong-10-kem" title="Mở mục giải thích: 12-F.3">12-F.3</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="2-1-ban-chat-steering-van-de-no-giai-quyet">2.1 Bản chất Steering — vấn đề nó giải quyết</h2>
+<h3 id="khai-niem">Khái niệm</h3>
+<p>Steering cho Kiro <strong>kiến thức persistent</strong> về workspace thông qua các file markdown. Thay vì giải thích conventions mỗi lần chat, steering files đảm bảo Kiro <strong>luôn tuân theo</strong> patterns, libraries và standards đã thiết lập.</p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Gợi ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Steering là nền tảng</strong> — nên setup TRƯỚC khi dùng các tính năng khác, vì nó là cách rẻ nhất để một câu trả lời sai không lặp lại. ✅ <strong>Nhưng “mọi tính năng đều đọc steering” là không đúng</strong>: file steering được nạp tự động cho agent chính và cho các workflow Spec; <strong>custom agent thì KHÔNG tự kế thừa steering</strong> — phải khai báo tường minh <code>"resources": ["file://.kiro/steering/**/*.md"]</code> trong cấu hình agent (nguồn: kiro.dev/docs/custom-agents). Đây là lý do phổ biến khiến “đã viết steering mà subagent vẫn làm sai”.</p>
+</div></aside>
+<h3 id="loi-ich-chinh">Lợi ích chính</h3>
+<ul>
+<li><strong>Consistent Code Generation</strong>: Mỗi component, API endpoint, test theo đúng pattern team<br/>
+</li>
+<li><strong>Reduced Repetition</strong>: Không cần giải thích lại standards mỗi session<br/>
+</li>
+<li><strong>Team Alignment</strong>: Tất cả devs làm việc với cùng standards<br/>
+</li>
+<li><strong>Scalable Project Knowledge</strong>: Documentation grow theo codebase</li>
+</ul>
+</section><section class="sec"><h2 id="2-2-pham-vi-file-workspace-toan-cuc-va-cach-phat-tan-cho-team">2.2 Phạm vi file: workspace, toàn cục, và cách phát tán cho team</h2>
+<h3 id="pham-vi-scope">Phạm vi (Scope)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Scope</th>
+<th style="text-align: left;">Vị trí</th>
+<th style="text-align: left;">Áp dụng</th>
+<th style="text-align: left;">Có trên bề mặt nào</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Scope" style="text-align: left;">Workspace</td>
+<td data-label="Vị trí" style="text-align: left;"><code>.kiro/steering/</code> (thư mục gốc project)</td>
+<td data-label="Áp dụng" style="text-align: left;">Chỉ workspace đang mở</td>
+<td data-label="Có trên bề mặt nào" style="text-align: left;">✅ IDE · CLI · Web · Mobile</td>
+</tr>
+<tr>
+<td data-label="Scope" style="text-align: left;">Global</td>
+<td data-label="Vị trí" style="text-align: left;"><code>~/.kiro/steering/</code></td>
+<td data-label="Áp dụng" style="text-align: left;">Mọi workspace trên máy này</td>
+<td data-label="Có trên bề mặt nào" style="text-align: left;">⚠️ <strong>Chỉ IDE và CLI</strong> — Web/Mobile không có filesystem cục bộ</td>
+</tr>
+<tr>
+<td data-label="Scope" style="text-align: left;">Team</td>
+<td data-label="Vị trí" style="text-align: left;">Vẫn là <code>~/.kiro/steering/</code> — dùng <strong>chung</strong> cơ chế global</td>
+<td data-label="Áp dụng" style="text-align: left;">Toàn team trên các máy được cấp phát</td>
+<td data-label="Có trên bề mặt nào" style="text-align: left;">IDE · CLI</td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ <strong>Sửa lại cách hiểu phổ biến</strong>: “Team” <strong>không phải</strong> một scope thứ ba có đường dẫn riêng. Tài liệu chính thức mô tả team steering là <em>chính tính năng global</em> được cấp phát tập trung: “Team steering files can be pushed to user’s PCs via MDM solutions <strong>or Group Policies</strong>, or <strong>downloaded by users</strong> to their PCs from a central repository, and placed into the <code>~/.kiro/steering</code> folder.”</p>
+<p><strong>Ưu tiên khi có mâu thuẫn</strong> — nguồn chính thức nói <strong>hai điều khác nhau</strong>, nên thực hành an toàn là đừng để xảy ra conflict: - Trang Steering: “In case of conflicting instructions between global and workspace steering, Kiro will prioritize the <strong>workspace</strong> steering instructions.” - Trang Configuration scopes: “Steering | <strong>All scopes merged</strong> (not overridden).” - → Hệ quả thực tế: file global và file workspace <strong>đều được nạp</strong>, nên một quy định trái ngược sẽ tạo chỉ thị mâu thuẫn trong context. ✅ Việc cần làm: đặt quy ước <strong>riêng của team/organ</strong> ở global (thói quen cá nhân, công cụ dùng chung), còn quy tắc <strong>của project</strong> chỉ ghi ở workspace, và <strong>không</strong> lặp lại cùng một chủ đề ở cả hai nơi với nội dung khác nhau.</p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>🧰 <strong>Hai chi tiết ít người biết nhưng rất hữu ích</strong> (✅ nguồn chính thức): (1) biến môi trường <code>KIRO_HOME</code> cho phép dời thư mục <code>~/.kiro/</code> (chỉ nhận đường dẫn tuyệt đối) — cần khi ổ C hết dung lượng hoặc khi muốn nhiều hồ sơ cấu hình; (2) trong <strong>multi-root workspace</strong>, steering của <code>.kiro/</code> thuộc <strong>từng root</strong> đều hiện trong bảng <em>Agent Steering</em> nhóm <em>Workspace</em>, và file <code>fileMatch</code> <strong>chỉ</strong> nạp khi agent làm việc trên file thuộc <strong>đúng root đó</strong>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="2-3-ba-file-nen-tang-product-md-tech-md-structure-md">2.3 Ba file nền tảng: product.md, tech.md, structure.md</h2>
+<h3 id="foundational-steering-files">Foundational Steering Files</h3>
+<p>Kiro có thể tạo hộ 3 file nền tảng (tên chính thức: <em>foundation files</em>), và <strong>ba file này được nạp mặc định trong mọi tương tác</strong>:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Nội dung</th>
+<th style="text-align: left;">Vì sao đáng viết trước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="File" style="text-align: left;"><code>product.md</code></td>
+<td data-label="Nội dung" style="text-align: left;">Mục đích sản phẩm, target users, key features, business objectives</td>
+<td data-label="Vì sao đáng viết trước" style="text-align: left;">Giúp AI không “sáng tạo” tính năng ngoài phạm vi</td>
+</tr>
+<tr>
+<td data-label="File" style="text-align: left;"><code>tech.md</code></td>
+<td data-label="Nội dung" style="text-align: left;">Frameworks, libraries, tools, technical constraints</td>
+<td data-label="Vì sao đáng viết trước" style="text-align: left;">Chặn đề xuất công nghệ hạ tầng không có thật</td>
+</tr>
+<tr>
+<td data-label="File" style="text-align: left;"><code>structure.md</code></td>
+<td data-label="Nội dung" style="text-align: left;">File organization, naming conventions, import patterns, architectural decisions</td>
+<td data-label="Vì sao đáng viết trước" style="text-align: left;">Code mới sinh ra rơi đúng chỗ, đúng tên</td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ <strong>Hiệu chỉnh quan trọng</strong>: tài liệu gốc viết “Kiro <strong>tự động</strong> generate” — thực tế <strong>không có chuyện Kiro tự tạo 3 file này khi mở project lần đầu</strong>. Việc tạo luôn do người dùng kích hoạt, và đường kích hoạt <strong>khác nhau theo bề mặt</strong>:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bề mặt</th>
+<th style="text-align: left;">Cách tạo foundation files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro IDE</strong></td>
+<td data-label="Cách tạo foundation files" style="text-align: left;">Kiro panel → section <strong>Steering</strong> → nút <strong>Generate Steering Docs</strong> (hoặc nút <code>+</code> → <strong>Foundation steering files</strong>). ✅ Nhãn nút là “Generate Steering <strong>Docs</strong>”, không phải “Generate Steering Documents”.</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro CLI</strong></td>
+<td data-label="Cách tạo foundation files" style="text-align: left;">Không có nút. Tự tạo file, hoặc <strong>yêu cầu agent giúp tạo</strong> ngay trong phiên.</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro Web / Mobile</strong></td>
+<td data-label="Cách tạo foundation files" style="text-align: left;">Gõ “Generate steering files for this project”; thay đổi được commit lên <strong>branch</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="2-4-bon-che-do-nap-inclusion-modes-cong-tac-tiet-kiem-context">2.4 Bốn chế độ nạp (inclusion modes) — công tắc tiết kiệm context</h2>
+<h3 id="bang-che-do-dung-ten-khoa-dung-dieu-kien">Bảng chế độ (đúng tên khoá, đúng điều kiện)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><code>inclusion:</code></th>
+<th style="text-align: left;">Khi nào được nạp</th>
+<th style="text-align: left;">Khoá bắt buộc thêm</th>
+<th style="text-align: left;">Dùng cho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="inclusion:" style="text-align: left;"><code>always</code> (<strong>mặc định</strong> nếu không ghi gì)</td>
+<td data-label="Khi nào được nạp" style="text-align: left;">Mọi tương tác với Kiro</td>
+<td data-label="Khoá bắt buộc thêm" style="text-align: left;">—</td>
+<td data-label="Dùng cho" style="text-align: left;">Core standards, coding conventions, security policies</td>
+</tr>
+<tr>
+<td data-label="inclusion:" style="text-align: left;"><code>fileMatch</code></td>
+<td data-label="Khi nào được nạp" style="text-align: left;">Khi agent làm việc với file khớp <code>fileMatchPattern</code></td>
+<td data-label="Khoá bắt buộc thêm" style="text-align: left;"><code>fileMatchPattern</code> (1 chuỗi glob <strong>hoặc</strong> mảng glob)</td>
+<td data-label="Dùng cho" style="text-align: left;">Rule riêng cho module, domain knowledge riêng</td>
+</tr>
+<tr>
+<td data-label="inclusion:" style="text-align: left;"><code>manual</code></td>
+<td data-label="Khi nào được nạp" style="text-align: left;">Khi người dùng gõ <code>#tên-file</code> trong chat</td>
+<td data-label="Khoá bắt buộc thêm" style="text-align: left;">—</td>
+<td data-label="Dùng cho" style="text-align: left;">Troubleshooting guide, session context, workflow đặc thù</td>
+</tr>
+<tr>
+<td data-label="inclusion:" style="text-align: left;"><code>auto</code></td>
+<td data-label="Khi nào được nạp" style="text-align: left;">Khi <strong>yêu cầu khớp với <code>description</code></strong> của file</td>
+<td data-label="Khoá bắt buộc thêm" style="text-align: left;"><strong><code>name</code> và <code>description</code> đều bắt buộc</strong></td>
+<td data-label="Dùng cho" style="text-align: left;">Guidance nặng ngữ cảnh, chỉ nạp khi thật sự liên quan</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>---
+inclusion: fileMatch
+fileMatchPattern: ["**/*.ts", "**/*.tsx", "**/tsconfig.*.json"]
+---
+
+---
+inclusion: auto
+name: api-design
+description: REST API design patterns and conventions. Use when creating or modifying API endpoints.
+---</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Bẫy thật khi viết front matter</strong> (✅ nguồn chính thức): front matter <strong>phải là nội dung đầu tiên</strong> của file, bọc giữa hai dòng <code>---</code>, <strong>không được có dòng trống hay chữ nào trước nó</strong>. Sai một dòng trống ở đầu file là file âm thầm không được nạp — đây là nguyên nhân số 1 của lỗi “Steering không được load” (mục 2.14).</p>
+</div></aside>
+<p>✅ <strong>Ba sự thật cộng thêm, rất hữu ích nhưng ít tài liệu hướng dẫn nhắc</strong>: 1. <strong><code>inclusion: manual</code> không cần <code>description</code></strong> — chỉ <code>---\ninclusion: manual\n---</code> là đủ. 2. ❌ Khoá <code>inclusion_instruction</code> <strong>không tồn tại</strong> trong tài liệu chính thức (chế độ <code>auto</code> kích hoạt bằng <code>description</code>). Nếu thấy ở đâu đó, đó là bản sao cũ hoặc bịa. 3. File <code>manual</code> (và <code>auto</code>) <strong>còn xuất hiện như slash command</strong>: gõ <code>/</code> trong chat sẽ thấy chúng trong danh sách — nhanh hơn gõ <code>#tên-file</code>. Kiro còn đóng sẵn các steering command <code>/architecture-selection</code>, <code>/quick-spec</code>, <code>/bug-fix</code>, <strong>chỉ dùng được trong phiên Spec</strong>.</p>
+<p>⚠️ <strong>Giới hạn dung lượng steering file: KHÔNG có con số chính thức.</strong> Trang Compaction chỉ nêu một <strong>ngưỡng nạp</strong>, không phải trần: <em>“A skill or steering file of 30,000 characters or more loads in full when there is room for it after a summary, instead of as a shortened preview.”</em> → Hệ quả thực hành: steering &gt;30.000 ký tự có nguy cơ chỉ được nạp dạng <strong>rút gọn</strong> khi context đã chật; hãy tách file theo chủ đề.</p>
+<p>📌 <strong>Khác biệt theo phiên bản CLI</strong>: CLI <strong>V3</strong> hỗ trợ đủ bốn chế độ; ở <strong>V1/V2</strong>, file <code>always</code> nạp tự động còn <code>fileMatch</code>/<code>manual</code> <strong>không</strong> nằm trong luồng nạp tự động.</p>
+</section><section class="sec"><h2 id="2-5-tham-chieu-file-khac-tu-trong-steering">2.5 Tham chiếu file khác từ trong steering</h2>
+<h3 id="file-references">File References</h3>
+<p>Thay vì chép nội dung (sẽ hỏng khi code đổi), steering trỏ tới file thật:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>#[[file:api/openapi.yaml]]                       # cả file
+#[[file:src/auth/Login.tsx:40-85]]               # chỉ dòng 40-85
+#[[file:src/examples/ServiceTemplate.cs]]
+#[[folder:src/components/ui]]                    # liệt kê thư mục (1 cấp)</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>✅ Cú pháp <code>#[[file:...]]</code> xác nhận nguyên văn; dạng <strong>theo dòng</strong> (<code>:start-end</code>) và <strong><code>#[[folder:...]]</code></strong> có trên <strong>IDE và CLI V3</strong>.</p>
+<p>🧭 <strong>Gốc để giải đường dẫn</strong> (nhiều người sai chỗ này): workspace steering → tính từ <strong>gốc workspace</strong>; global steering → tính từ <strong><code>~/.kiro/steering/</code></strong>; <code>AGENTS.md</code> → tính từ <strong>chính thư mục chứa nó</strong>. Đường dẫn không phân giải được sẽ <strong>để lại marker tham chiếu chưa giải</strong> nhìn thấy ngay trong giao diện — nhờ đó biết là hỏng thay vì âm thầm mất ngữ cảnh.</p>
+</section><section class="sec"><h2 id="2-6-agents-md-chuan-mo-ma-kiro-doc-duoc">2.6 AGENTS.md — chuẩn mở mà Kiro đọc được</h2>
+<h3 id="agents-md-support">AGENTS.md Support</h3>
+<p>✅ <strong>Đúng toàn bộ</strong>: Kiro hỗ trợ chuẩn <code>AGENTS.md</code>; file này là markdown giống steering file, <strong>không hỗ trợ inclusion modes và luôn được nạp</strong>; đặt ở <code>~/.kiro/steering/</code> <strong>hoặc</strong> thư mục gốc workspace.</p>
+<aside class="cal cal-example"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M7.4 10.6V4.4a1.3 1.3 0 0 1 2.6 0v5.2M10 9.6V3.2a1.3 1.3 0 0 1 2.6 0v6.4M12.6 10V5.2a1.3 1.3 0 0 1 2.6 0v7.4c0 3-2.2 5-5.2 5-2.6 0-3.8-1.2-5-3l-1.8-3a1.3 1.3 0 0 1 2.2-1.5l1.6 1.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></span><span>Bàn giao cho đồng nghiệp</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Dùng cái nào?</strong> <code>AGENTS.md</code> là chuẩn <strong>đa công cụ</strong> (nhiều IDE/CLI cùng đọc) — hợp cho quy tắc tối thiểu để “cắm vào là chạy” ở mọi nơi. Steering file của Kiro <strong>mạnh hơn</strong> vì chọn được chế độ nạp (<code>fileMatch</code>/<code>auto</code>) nên tiết kiệm context. Thực hành tốt: <code>AGENTS.md</code> ngắn cho quy tắc chung mọi công cụ, steering file chi tiết cho quy tắc sâu của Kiro — và <strong>tránh ghi trùng nội dung</strong> để không tạo chỉ thị mâu thuẫn.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="2-7-thuc-hanh-tao-steering-bang-ngon-ngu-tu-nhien-3-cach">2.7 Thực hành: tạo steering bằng ngôn ngữ tự nhiên (3 cách)</h2>
+<h3 id="cach-1-auto-generate-foundational-steering">Cách 1: Auto-generate Foundational Steering</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Bước 1: Mở Kiro Panel (click biểu tượng Ghost ở sidebar trái)
+Bước 2: Tìm section "Agent Steering"
+Bước 3: Click nút "Generate Steering Docs" (hoặc nút + → "Foundation steering files")
+Bước 4: Kiro tự động phân tích project → tạo product.md, tech.md, structure.md</code><button class="code-copy" type="button">sao chép</button></pre>
+<p> ### Cách 2: Tạo Custom Steering bằng Prompt trong Chat</p><figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image1.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image1.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<p>Gõ trực tiếp trong chat để Kiro tạo steering file:</p>
+<p><strong>Prompt tạo coding standards:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo một steering file cho coding standards của project này.
+Project dùng Java Spring Boot, naming convention: camelCase cho methods,
+PascalCase cho classes. Mỗi service phải có interface.
+Error handling dùng custom exception. SQL dùng parameterized queries.
+Inclusion: always.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p> <strong>Prompt tạo business rules:</strong></p><figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image2.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image2.png"/></a></div><figcaption><span class="shot-tag">Hình 2</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo steering file chứa business rules cho module thanh toán.
+Quy tắc: refund chỉ trong 24h, giao dịch trên 100 triệu cần OTP,
+settlement cycle là T+2, margin ratio tối đa 50%.
+Inclusion: fileMatch cho **/payment/**, **/transaction/**</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>Prompt tạo infrastructure constraints:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo steering file mô tả hạ tầng hiện tại: Windows Server 2019,
+.NET Framework 4.8, SQL Server 2017, deploy manual qua RDP.
+KHÔNG được đề xuất Docker, microservices, hoặc .NET Core.
+Inclusion: always.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>Prompt tạo security policies:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo steering file cho security standards. Yêu cầu: mọi API phải có
+JWT auth, input validation bắt buộc, sensitive data encrypt AES-256,
+audit log cho mọi write operation.
+Inclusion: fileMatch cho **/auth/**, **/api/**, **/trading/**</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>Prompt tạo edge cases:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo steering file liệt kê edge cases cần xử lý trong services:
+- Null/empty inputs → trả lỗi rõ ràng
+- Concurrent access → kiểm tra race condition
+- Timeout external service → retry 3 lần, fallback
+- Số hóa đơn trùng → reject, ghi log
+Inclusion: fileMatch cho **/services/**, **/handlers/**</code><button class="code-copy" type="button">sao chép</button></pre>
+<h3 id="cach-3-tu-kiro-panel-manual">Cách 3: Từ Kiro Panel (Manual)</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>1. Kiro Panel → Agent Steering → click "+"
+2. Chọn scope: Workspace hoặc Global
+3. Đặt tên (ví dụ: api-standards.md)
+4. Viết nội dung bằng markdown
+5. Click "Refine" để Kiro cải thiện (chỉ workspace)</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="2-8-ky-thuat-viet-prompt-steering-cho-hieu-qua">2.8 Kỹ thuật viết prompt steering cho hiệu quả</h2>
+<h3 id="tips-khi-viet-prompt-cho-steering">Tips khi viết Prompt cho Steering</h3>
+<ul>
+<li>✅ Nêu rõ technology stack đang dùng<br/>
+</li>
+<li>✅ Liệt kê cả ĐƯỢC LÀM và KHÔNG ĐƯỢC LÀM<br/>
+</li>
+<li>✅ Cung cấp ví dụ code cụ thể<br/>
+</li>
+<li>✅ Nói rõ inclusion mode (always/fileMatch/manual/auto)<br/>
+</li>
+<li>✅ Reference file mẫu: “Lấy style từ file src/services/UserService.java”<br/>
+</li>
+<li>❌ Không include API keys, passwords, secrets</li>
+</ul>
+<hr/>
+</section><section class="sec"><h2 id="2-9-use-case-tich-luy-domain-knowledge-tu-dong">2.9 Use case: tích lũy domain knowledge tự động</h2>
+<p><strong>Vấn đề</strong>: AI không hiểu nghiệp vụ đặc thù, mất knowledge khi hết session.</p>
+<p><strong>Giải pháp</strong>: Hook “Capture Business Context” + Hook “Detect New Business Context”</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture Business Context",
+      "description": "Cuối phiên, hỏi có nên lưu quy tắc nghiệp vụ mới vào steering không",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the conversation. If the user provided business rules, domain logic, system constraints, or edge cases, ASK if they want to save it to .kiro/steering/business-rules.md."
+      }
+    },
+    {
+      "name": "Detect New Business Context",
+      "description": "Trong phiên, nhắc ngay khi phát hiện quy tắc mới",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "agent",
+        "prompt": "If the user's message contains NEW business rules not already in steering files, add a tip: '💡 Nói \"lưu vào steering\" nếu muốn Kiro nhớ lâu dài.'"
+      }
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 <strong>Hai hook này dùng <code>action.type: "agent"</code> — nghĩa là mỗi lần fire đều tiêu credit</strong> (4.1). <code>UserPromptSubmit</code> fire <strong>mỗi prompt bạn gửi</strong>, nên bộ đôi này là loại “đắt” nhất trong sổ tay. ✅ Cách tiết kiệm: giữ hook <code>Stop</code> (1 lần/phiên), bỏ hook <code>UserPromptSubmit</code>, và thay bằng một câu bạn tự gõ khi cần.</p>
+<p><strong>Kết quả</strong>: Knowledge tích lũy dần, Kiro “học” từ user, không cần viết steering từ đầu.</p>
+<hr/>
+</section><section class="sec"><h2 id="2-10-use-case-enforce-coding-standards-cho-ca-team">2.10 Use case: enforce coding standards cho cả team</h2>
+<p><strong>Vấn đề</strong>: Code style khác nhau giữa devs, architecture drift.</p>
+<p><strong>Giải pháp</strong>: Steering (<code>always</code>) + Hook verify + File references</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>&lt;!-- .kiro/steering/coding-standards.md --&gt;
+---
+inclusion: always
+---
+
+# Coding Standards
+
+## Naming
+- Class: PascalCase · Method: camelCase · Cột/trường DB: snake_case
+
+## Architecture
+Controller → Service → Repository (không "phím tắt" bằng cách gọi thẳng Repository từ Controller)
+
+## SQL
+ALWAYS parameterized queries — KHÔNG nối chuỗi SQL
+
+## Code mẫu để bắt chước
+#[[file:src/examples/ServiceTemplate.cs]]
+#[[file:src/examples/RepositoryTemplate.cs]]</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Bản gốc của bộ tài liệu này trình bày file steering sai ngay phần đầu</strong>: thiếu cặp <code>---</code> bọc front matter và biến <code>inclusion: always</code> thành một heading. Đây đúng là lỗi khiến <strong>file không được nạp</strong> (xem 2.4) — bản trên đã sửa.</p>
+</div></aside>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Standards Check",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify the code just written follows .kiro/steering/coding-standards.md. Check naming, architecture pattern, error handling. Chỉ báo lệch chuẩn, KHÔNG tự refactor phần khác."
+      }
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<hr/>
+</section><section class="sec"><h2 id="2-11-use-case-security-policy-cho-he-thong-tai-chinh">2.11 Use case: security policy cho hệ thống tài chính</h2>
+<p><strong>Vấn đề</strong>: AI gen code thiếu security controls.</p>
+<p><strong>Giải pháp</strong>: Conditional steering + <code>PreToolUse</code> hook</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>&lt;!-- .kiro/steering/security.md --&gt;
+---
+inclusion: fileMatch
+fileMatchPattern: ["**/trading/**", "**/transaction/**", "**/auth/**"]
+---
+
+# Security Requirements
+
+- Mọi API: authentication + authorization (không có endpoint "tạm open")
+- Input validation cho **ALL** user inputs
+- SQL: ALWAYS parameterized, NEVER concatenation
+- Sensitive data: AES-256 at rest, TLS 1.3 in transit
+- Audit logging cho mọi data mutation</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Security Gate",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "Before writing: 1) Input validation? 2) Auth checks? 3) No hardcoded secrets? 4) Audit logging? 5) Encrypted sensitive data? Nếu thiếu bất kỳ mục nào, nói rõ và sửa trước khi ghi file."
+      }
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-core"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="none" r="3.3" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="currentColor" r="1"></circle></svg></span><span>Mục tiêu</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Vì sao đặt ở <code>PreToolUse</code> mà không phải <code>PostToolUse</code></strong>: <code>PreToolUse</code> có thể <strong>chặn trước khi file kịp hỏng</strong>; <code>PostToolUse</code> chỉ phát hiện sau khi lỗi đã ghi. Với code security-sensitive, chặn trước rẻ hơn sửa sau — nhưng nhớ rằng hook loại <code>agent</code> nào cũng tiêu credit (4.1).</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="2-12-use-case-rang-buoc-ha-tang-de-ai-khong-de-xuat-sai">2.12 Use case: ràng buộc hạ tầng để AI không đề xuất sai</h2>
+<p><strong>Vấn đề</strong>: AI đề xuất Docker, .NET 8 khi hạ tầng chỉ có Windows Server cũ.</p>
+<p><strong>Giải pháp</strong>: Steering <code>always</code> mô tả rõ constraints — viết theo dạng <strong>DANH SÁCH CẤM</strong>, vì AI tuân lệnh “không được” rõ hơn là nghe lời khuyên chung chung.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>&lt;!-- .kiro/steering/infrastructure.md --&gt;
+---
+inclusion: always
+---
+
+# Infrastructure Constraints
+
+## ĐANG DÙNG (chỉ được đề xuất trong danh sách này)
+Windows Server 2019 · .NET Framework 4.8 · SQL Server 2017 · IIS
+
+## KHÔNG ĐỀ XUẤT
+Docker · Kubernetes · microservices · .NET Core/5/6/7/8 · EF Core
+
+## KHÔNG DÙNG
+Entity Framework, Dapper → dùng ADO.NET + raw SQL
+
+## DEPLOY
+Manual qua RDP, **không có CI/CD** → mọi hướng dẫn dạng "thêm vào pipeline" là vô nghĩa
+
+## KỸ THUẬT PHỤ
+Logging: log4net · DI: không có (manual instantiation)
+
+&gt; Vì sao CẤM: team vận hành 2 người, không có registry, không có pipeline.
+&gt; Khi nào được xét lại: khi có hạ tầng staging và người vận hành thứ ba.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 <strong>Mẹo quyết định</strong>: thêm dòng <em>“Vì sao”</em> và <em>“Khi nào được xét lại”</em> cho mỗi điều cấm. Không có hai dòng này, sau 6 tháng một đồng nghiệp (hoặc chính AI) sẽ “tốt bụng” đề xuất lại Docker — và bạn lại cãi nhau lần hai.</p>
+<hr/>
+</section><section class="sec"><h2 id="2-13-use-case-conditional-context-cho-du-an-nhieu-he-thong">2.13 Use case: conditional context cho dự án nhiều hệ thống</h2>
+<p><strong>Vấn đề</strong>: Load tất cả docs gây noise — context đầy mà thông tin liên quan thì loãng.</p>
+<p><strong>Giải pháp</strong>: Steering <code>fileMatch</code> theo module</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>&lt;!-- .kiro/steering/hsx-integration.md --&gt;
+---
+inclusion: fileMatch
+fileMatchPattern: ["**/gateway/**", "**/integration/**"]
+---
+
+# HSX/HNX Integration
+
+## Protocol
+FIX 4.4, persistent TCP, heartbeat 30s
+
+## Timeout &amp; retry
+5s/message, 3 retries — KHÔNG đổi mà không có phê duyệt của kiến trúc sư
+
+## Error codes
+#[[file:docs/hsx-error-codes.md]]
+
+## Quy tắc bắt buộc cho mọi external call
+timeout + retry + circuit breaker + fallback</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Số liệu nghiệp vụ trong ví dụ (FIX 4.4, 5s, 3 retries…) là ví dụ minh hoạ</strong>, không phải chuẩn của Sở/ của tổ chức bạn. Khi dùng thật, <strong>dán số của tài liệu tích hợp chính thức</strong> và ghi nguồn + ngày — nếu không, steering biến thành “tin đồn có uy quyền”.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="2-14-sua-loi-thuong-gap-cua-steering">2.14 Sửa lỗi thường gặp của steering</h2>
+<h3 id="ai-hieu-sai-nghiep-vu-dac-thu">AI hiểu sai nghiệp vụ đặc thù</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Code sai logic business, thuật ngữ không đúng</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Nguyên nhân</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Kiro không có kiến thức nghiệp vụ nội bộ</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">(1) Steering <code>business-rules.md</code> với <code>inclusion: always</code>; (2) Hook <code>Capture Business Context</code> (2.9); (3) Steering <code>fileMatch</code> riêng cho từng module</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Phòng ngừa</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Dùng <strong>phiên Spec</strong>: giai đoạn requirements buộc làm rõ quy tắc trước khi viết code (Chương 3)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="code-khong-theo-convention">Code không theo convention</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Naming inconsistent, architecture drift</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Nguyên nhân</strong></td>
+<td data-label="Nội dung" style="text-align: left;">AI không biết convention riêng của project</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Steering <code>coding-standards.md</code> + tham chiếu <code>#[[file:…]]</code> tới code mẫu + Hook verify (2.10)</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Nếu vẫn tái diễn</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Kiểm tra <code>inclusion</code> có thật sự là <code>always</code>, và <strong>custom agent</strong> có khai báo <code>resources</code> trỏ vào steering không (2.1)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="context-mat-giua-cac-phien">Context mất giữa các phiên</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Phiên mới quên hết, phải giải thích lại</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">(1) Dùng <strong>Spec</strong> (file <code>.kiro/specs/</code> tồn tại vĩnh viễn); (2) Hook <code>Session End</code> viết <code>session-context.md</code>; (3) Steering <code>inclusion: manual</code> để gọi bằng <code>#session-context</code> khi cần</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Pro tip</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Chia task lớn → nhiều spec task nhỏ; mỗi task để lại dấu vết trong <code>tasks.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ai-sua-ngoai-scope">AI sửa ngoài scope</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Refactor, rename, reformat code không liên quan</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">(1) Permission mode <strong>Supervised</strong> (7.2) để mọi lần sửa file phải duyệt; (2) Hook <code>PreToolUse</code> Scope Guard; (3) Rule trong steering: <em>“CHỈ sửa phần được yêu cầu; nếu thấy chỗ khác cần sửa, báo cáo chứ không làm”</em></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="de-xuat-khong-phu-hop-ha-tang">Đề xuất không phù hợp hạ tầng</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Đề xuất Docker, .NET 8 khi hệ thống đang chạy legacy</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Steering <code>infrastructure.md</code> (<code>always</code>) — liệt kê ĐANG DÙNG + CẤM (2.12)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="steering-khong-duoc-load">Steering không được load</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bước kiểm tra</th>
+<th style="text-align: left;">Cách làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>1. Front matter</strong></td>
+<td data-label="Cách làm" style="text-align: left;">Phải là <strong>nội dung đầu tiên</strong>, bọc trong <code>---</code>, <strong>không có dòng trống phía trước</strong> (2.4)</td>
+</tr>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>2. <code>fileMatchPattern</code></strong></td>
+<td data-label="Cách làm" style="text-align: left;">Đúng cú pháp glob; thử cố ý mở một file khớp pattern rồi hỏi <em>“liệt kê steering đang nạp”</em></td>
+</tr>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>3. Đường dẫn file</strong></td>
+<td data-label="Cách làm" style="text-align: left;">File phải nằm trong <code>.kiro/steering/</code> (workspace) hoặc <code>~/.kiro/steering/</code> (chỉ IDE/CLI)</td>
+</tr>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>4. Xác nhận bằng UI</strong></td>
+<td data-label="Cách làm" style="text-align: left;">Kiro panel → <strong>Agent Steering</strong>: file không hiện ở đây là file không được nạp</td>
+</tr>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>5. Custom agent</strong></td>
+<td data-label="Cách làm" style="text-align: left;">Agent tuỳ chỉnh <strong>không kế thừa steering</strong> — thiếu <code>"resources": ["file://.kiro/steering/**/*.md"]</code> là hỏng (2.1)</td>
+</tr>
+<tr>
+<td data-label="Bước kiểm tra" style="text-align: left;"><strong>6. CLI cũ</strong></td>
+<td data-label="Cách làm" style="text-align: left;">Ở CLI V1/V2, <code>fileMatch</code>/<code>manual</code> không nằm trong luồng nạp tự động (2.4)</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="2-15-checklist-steering-khi-lam-viec-mot-minh-va-theo-team">2.15 Checklist steering khi làm việc một mình và theo team</h2>
+<p><strong>Nội dung</strong> - ✅ <strong>Một domain mỗi file</strong> (api-standards, testing-patterns, security) — đừng viết “file luật chung” 40 trang - ✅ Tên rõ ràng: <code>api-rest-conventions.md</code> (tên file chính là <code>#tên-file</code> để gọi manual) - ✅ Include <strong>“tại sao”</strong> — giải thích lý do quyết định, AI suy luận tốt hơn khi hiểu mục đích - ✅ Cung cấp <strong>code examples</strong> thật trong repo qua <code>#[[file:…]]</code>, đừng chép tay - ✅ Maintain khi architecture changes — steering cũ là nguồn của “AI cãi lại code hiện tại” - ❌ <strong>KHÔNG</strong> include secrets, API keys, mật khẩu, connection strings</p>
+<p><strong>Vận hành</strong> - ✅ Commit <code>.kiro/steering/</code> vào Git (team dùng chung) — nhưng <strong>không</strong> commit steering cá nhân - ✅ Chọn <code>inclusion</code> <strong>nghĩ tới chi phí</strong>: <code>always</code> trả giá ở <strong>mọi</strong> phiên; chỉ để <code>always</code> khi thật sự toàn cục - ✅ Kiểm tra định kỳ: hỏi Kiro <em>“liệt kê steering đang được nạp và lý do”</em> — đây là cách nhanh nhất phát hiện file chết - ⚠️ File &gt;30.000 ký tự có nguy cơ chỉ được nạp dạng <strong>rút gọn</strong> khi context chật → tách file (2.4)</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-1.html"><small>← Trang trước · Chương 1</small>Chương 1 — Kiro là gì, giá và model</a><a class="next" href="chuong-3.html"><small>Chương 3 · Trang tiếp →</small>Chương 3 — Specs — làm từ đặc tả</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

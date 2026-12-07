@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TỪ ĐIỂN KHÁI NIỆM NỀN TẢNG · Chương 11 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Nói ngắn: Môi trường phát triển (IDE) mà nhân vật chính không phải bạn gõ, máy gợi ý mà là một agent đọc repo, lập kế hoạch, sửa file, chạy lệnh — bạn đặt mục…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-11.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html" aria-current="page">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">11</span><p class="ch-eyebrow">Chương 11 · Từ điển khái niệm nền tảng</p><h1>TỪ ĐIỂN KHÁI NIỆM NỀN TẢNG</h1><p class="ch-lead">Nói ngắn: Môi trường phát triển (IDE) mà nhân vật chính không phải bạn gõ, máy gợi ý mà là một agent đọc repo, lập kế hoạch, sửa file, chạy lệnh — bạn đặt mục…</p><ul class="ch-meta"><li><b>5</b>mục</li><li><b>0</b>bảng</li><li><b>1</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#11-a-agent-phien-lam-viec-va-cac-be-mat" class="lvl2">11-A — Agent, phiên làm việc và các bề mặt</a><ul><li><a href="#11-a-1-agentic-ide">11-A.1 Agentic IDE</a></li><li><a href="#11-a-2-agent-chat-session-sub-agent">11-A.2 Agent, chat session, sub-agent</a></li><li><a href="#11-a-3-steering-va-workflow-agent">11-A.3 Steering và workflow agent</a></li><li><a href="#11-a-4-code-oss-va-artefact-version-controlled">11-A.4 Code OSS và artefact version-controlled</a></li><li><a href="#11-a-5-orchestrator">11-A.5 Orchestrator</a></li><li><a href="#11-a-6-crew">11-A.6 Crew</a></li><li><a href="#11-a-7-power">11-A.7 Power</a></li><li><a href="#11-a-8-kiro-reviewer">11-A.8 Kiro reviewer</a></li></ul></li><li><a href="#11-b-quyen-tu-chu-va-permissions" class="lvl2">11-B — Quyền tự chủ và permissions</a><ul><li><a href="#11-b-1-permission-mode">11-B.1 Permission mode</a></li><li><a href="#11-b-2-workspace-trust">11-B.2 Workspace trust</a></li><li><a href="#11-b-3-capability-based-permissions">11-B.3 Capability-based permissions</a></li><li><a href="#11-b-4-local-command-sandbox">11-B.4 Local command sandbox</a></li></ul></li><li><a href="#11-c-quy-trinh-specs-mcp" class="lvl2">11-C — Quy trình: Specs, MCP</a><ul><li><a href="#11-c-1-spec-driven-development">11-C.1 Spec-driven development</a></li><li><a href="#11-c-2-ears-notation">11-C.2 EARS notation</a></li><li><a href="#11-c-3-dependency-graph-va-waves">11-C.3 Dependency graph và waves</a></li><li><a href="#11-c-4-mcp-model-context-protocol">11-C.4 MCP (Model Context Protocol)</a></li><li><a href="#11-c-5-stdio-vs-http-sse-server">11-C.5 stdio vs HTTP/SSE server</a></li><li><a href="#11-c-6-oauth-dcr-pkce-cimd">11-C.6 OAuth, DCR, PKCE, CIMD</a></li><li><a href="#11-c-7-elicitation">11-C.7 Elicitation</a></li></ul></li><li><a href="#11-d-ngu-canh-context" class="lvl2">11-D — Ngữ cảnh (context)</a><ul><li><a href="#11-d-1-context-window-va-compaction">11-D.1 Context window và compaction</a></li><li><a href="#11-d-2-context-provider">11-D.2 Context provider</a></li><li><a href="#11-d-3-context-isolation">11-D.3 Context isolation</a></li><li><a href="#11-d-4-inclusion-mode">11-D.4 Inclusion mode</a></li><li><a href="#11-d-5-checkpoint">11-D.5 Checkpoint</a></li><li><a href="#11-d-6-file-va-folder">11-D.6 #[[file:…]] và #[[folder:…]]</a></li><li><a href="#11-d-7-agents-md">11-D.7 AGENTS.md</a></li><li><a href="#11-d-8-skill">11-D.8 Skill</a></li><li><a href="#11-d-9-memory">11-D.9 Memory</a></li><li><a href="#11-d-10-front-matter">11-D.10 Front matter</a></li><li><a href="#11-d-11-glob-pattern">11-D.11 Glob pattern</a></li></ul></li><li><a href="#11-e-cau-truc-va-ky-thuat" class="lvl2">11-E — Cấu trúc và kỹ thuật</a><ul><li><a href="#11-e-1-prompt">11-E.1 Prompt</a></li><li><a href="#11-e-2-headless-ci-chay-agent">11-E.2 Headless / CI chạy agent</a></li><li><a href="#11-e-3-blocking-bang-exit-code">11-E.3 Blocking bằng exit code</a></li><li><a href="#11-e-4-declarative-workflow">11-E.4 Declarative workflow</a></li><li><a href="#11-e-5-dag-do-thi-co-huong-khong-chu-trinh">11-E.5 DAG (đồ thị có hướng không chu trình)</a></li><li><a href="#11-e-6-property-based-test-correctness">11-E.6 Property-Based Test / Correctness</a></li><li><a href="#11-e-7-trigger-va-matcher">11-E.7 Trigger và matcher</a></li><li><a href="#11-e-8-stdin-stdout-exit-code-va-shell-command">11-E.8 stdin, stdout, exit code và shell command</a></li></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Cách dùng chương này.</strong> Mỗi khái niệm có <strong>mã riêng</strong> (<code>11-A.1</code>, <code>11-D.4</code>…). Chương 1–8 trỏ về đây bằng mã đó, nên khi gặp một từ lạ trong chương khác, <strong>tra mã → đọc mục ở đây</strong> thay vì đoán. Mỗi mục gồm: <em>nói ngắn</em> → <em>bản chất kỹ thuật</em> → <em>ý nghĩa với giáo viên</em> → <em>nằm ở đâu trong Kiro</em>.</p>
+<p>Chữ <strong>✅</strong> = khớp tài liệu chính thức kiro.dev (kiểm tra 07-12-2026); <strong>⚠️</strong> = tài liệu mâu thuẫn hoặc chưa nêu; <strong>❌</strong> = cách hiểu phổ biến nhưng sai.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="11-a-agent-phien-lam-viec-va-cac-be-mat">11-A — Agent, phiên làm việc và các bề mặt</h2>
+<h3 id="11-a-1-agentic-ide">11-A.1 Agentic IDE</h3>
+<p><strong>Nói ngắn:</strong> Môi trường phát triển (IDE) mà nhân vật chính không phải <em>bạn gõ, máy gợi ý</em> mà là <strong>một agent đọc repo, lập kế hoạch, sửa file, chạy lệnh</strong> — bạn đặt mục tiêu và duyệt.</p>
+<p><strong>Bản chất:</strong> Khác với “IDE có ô chat”: chatbot <em>trả lời về code</em>; agent <em>làm việc trong code</em>. Ba năng lực tạo nên khác biệt: <strong>công cụ</strong> (đọc/ghi file, chạy lệnh, gọi MCP), <strong>bộ nhớ ngữ cảnh</strong> (steering, specs, checkpoints), <strong>quy tắc kỷ luật</strong> (permissions, hooks).</p>
+<p><strong>Với giáo viên:</strong> Đây là lý do sổ tay này nói nhiều về <em>steering</em> và <em>rubric</em> chứ không chỉ về prompt — chất lượng sản phẩm đến từ <strong>môi trường luật lệ</strong>, không từ một câu hỏi khéo.</p>
+<p><strong>Trong Kiro:</strong> Kiro (AWS) là agentic IDE dựa trên Code OSS (11-A.4), cộng thêm CLI, VS Code extension, Web, Mobile, Crew. ✅ “Kiro is an AI coding agent built around one unified agent harness”.</p>
+<hr/>
+<h3 id="11-a-2-agent-chat-session-sub-agent">11-A.2 Agent, chat session, sub-agent</h3>
+<p><strong>Nói ngắn:</strong> <strong>Agent</strong> = một cấu hình (prompt + tools + permissions + model). <strong>Chat session</strong> = một cuộc hội thoại liên tục với một agent. <strong>Sub-agent</strong> = agent phụ được agent chính spawn để làm một mảnh việc trong <strong>context riêng</strong>.</p>
+<p><strong>Bản chất:</strong> Agent là <em>tĩnh</em> (file cấu hình), session là <em>động</em> (diễn biến hội thoại). Một session đổi agent thì system prompt và tools đổi theo, <strong>nhưng lịch sử hội thoại được giữ</strong> (Chương 7). Sub-agent thì ngược lại: <strong>không</strong> thấy lịch sử của phiên cha.</p>
+<p><strong>Với giáo viên:</strong> Khi thấy Kiro “đang giao việc cho agent con”, đó là lúc nó tách một phần việc nặng (đọc nhiều file) ra khỏi cuộc trò chuyện chính — bạn chỉ nhận kết quả.</p>
+<p><strong>Trong Kiro:</strong> Built-in agents: Default, Spec, Quick Spec, Bug Fix, Plan, Guide, Help. Custom agents: <code>.kiro/agents/</code> (workspace) hoặc <code>~/.kiro/agents/</code> (global). ✅ Bất kỳ custom agent nào cũng chạy được như sub-agent.</p>
+<hr/>
+<h3 id="11-a-3-steering-va-workflow-agent">11-A.3 Steering và workflow agent</h3>
+<p><strong>Nói ngắn:</strong> <strong>Steering</strong> = “luật của bạn” viết bằng markdown, Kiro đọc <strong>mọi phiên</strong>. <strong>Workflow agent</strong> = agent được thiết kế sẵn cho một quy trình có trình tự (Spec, Plan, Bug Fix, Quick Spec).</p>
+<p><strong>Bản chất:</strong> Steering trả lời câu hỏi <em>“luôn luôn làm/thế này”</em>; workflow agent trả lời <em>“làm việc này theo mấy bước, có cửa duyệt”</em>. Đặt nhầm chỗ là lỗi phổ biến: đưa quy trình nhiều bước vào steering thì nó chỉ là lời khuyên; đưa quy ước cố định vào spec thì mỗi lần làm phải viết lại.</p>
+<p><strong>Với giáo viên:</strong> Thể thức đầu đề 2 dòng, quy ước <code>HS01</code>, cấu trúc nhận xét 2 vế → <strong>steering</strong>. Một đề kiểm tra cụ thể, một kế hoạch bài dạy cụ thể → <strong>spec</strong>.</p>
+<p><strong>Trong Kiro:</strong> <code>.kiro/steering/*.md</code>, <code>~/.kiro/steering/</code> (IDE + CLI), <code>AGENTS.md</code> được nạp always. Xem Chương 2.</p>
+<hr/>
+<h3 id="11-a-4-code-oss-va-artefact-version-controlled">11-A.4 Code OSS và artefact version-controlled</h3>
+<p><strong>Nói ngắn:</strong> Kiro IDE xây trên <strong>Code OSS</strong> (mã nguồn mở nền của VS Code) nên nhập được settings/theme/extension; và mọi thứ Kiro tạo ra (steering, specs, hooks, agents) nằm trong <strong>thư mục repo</strong> <code>.kiro/</code> — tức là <strong>file được Git quản lý</strong>, không phải thiết lập ẩn trong tài khoản.</p>
+<p><strong>Bản chất:</strong> Đây là điểm “team-first” của Kiro: kế hoạch và đặc tả trở thành <strong>tài liệu chung</strong>, review được, blame được, revert được.</p>
+<p><strong>Với giáo viên:</strong> Nghĩa thực tế — <strong>một lần xây dựng, cả tổ dùng</strong>; và khi người soạn nghỉ hưu, hồ sơ còn lại. Đổi lại: nhớ rằng <code>.kiro/</code> nằm trong repo ⇒ <strong>không nhét dữ liệu cá nhân học sinh vào đó</strong>.</p>
+<p><strong>Trong Kiro:</strong> Lệnh import settings từ VS Code; <code>git add .kiro/</code>; di trú từ VS Code có hướng dẫn riêng (<code>/docs/upgrade-guides/migrating-from-vscode.md</code>).</p>
+<hr/>
+<h3 id="11-a-5-orchestrator">11-A.5 Orchestrator</h3>
+<p><strong>Nói ngắn:</strong> Agent <strong>điều phối</strong>: nó không tự làm hết mà chia việc cho sub-agent, xếp thứ tự phụ thuộc, rồi <strong>gộp kết quả</strong>.</p>
+<p><strong>Bản chất:</strong> Muốn một custom agent làm được việc này, <code>tools</code> của nó phải có <strong><code>subagent</code></strong> (hoặc <code>@builtin</code>/<code>*</code>) — thiếu là mất khả năng giao việc. Đồ thị việc được <strong>lập trước khi chạy</strong> và không sửa được giữa chừng (11-E.5).</p>
+<p><strong>Với giáo viên:</strong> “Hãy soát đề theo ba góc độc lập rồi tổng hợp thành một báo cáo” = bạn đang ra lệnh orchestrate. Hãy nêu <strong>định dạng đầu ra cuối cùng</strong>, nếu không phần gộp sẽ do Kiro tự quyết.</p>
+<p><strong>Trong Kiro:</strong> Chương 5; CLI có execution monitor (<strong>Ctrl+G</strong>) để xem từng sub-agent đang làm gì.</p>
+<hr/>
+<h3 id="11-a-6-crew">11-A.6 Crew</h3>
+<p><strong>Nói ngắn:</strong> <strong>Crew</strong> = “personal AI agent” chạy nền theo thư mục — bề mặt thứ sáu của Kiro, khác IDE/CLI/Web/Mobile.</p>
+<p><strong>Bản chất:</strong> Crew có dashboard chat, khả năng hẹn lịch (scheduled tasks), kết nối Slack/Discord/Telegram/Teams…, memory riêng, và <strong>orchestrate nhiều agent</strong>. Có khái niệm <strong>Additional steering theo thư mục</strong> (tối đa 16 thư mục cho một chỗ — 12-F).</p>
+<p><strong>Với giáo viên:</strong> Chưa cần dùng. Trong hồ sơ chỉ nên xuất hiện như <em>“bề mặt Crew — chưa triển khai”</em>, kèm ghi chú kiểm tra lại tài liệu Crew tại thời điểm lập hồ sơ.</p>
+<p><strong>Trong Kiro:</strong> macOS, Linux, Windows; <code>/docs/crew/*</code>. ⚠️ Tài liệu Crew <strong>không nằm trong phạm vi đối chiếu</strong> của bộ sổ tay này — mọi chi tiết Crew chưa được kiểm chứng ở Chương 9.</p>
+<hr/>
+<h3 id="11-a-7-power">11-A.7 Power</h3>
+<p><strong>Nói ngắn:</strong> <strong>Power</strong> = gói mở rộng nạp <strong>context + MCP server theo nhu cầu</strong>, cho agent “biết ngay” một framework/công cụ.</p>
+<p><strong>Bản chất:</strong> Khác skill (11-D.8: chủ yếu là chỉ dẫn markdown nạp dần), power <strong>kéo theo MCP server</strong> và thường đến từ catalog. Cài đặt từ catalog, repo GitHub/GitLab, hoặc thư mục local. Trong cấu hình agent có núm <strong><code>includePowers</code></strong>; trong selector tool có nhóm <strong><code>@powers</code></strong>.</p>
+<p><strong>Với giáo viên:</strong> Trên <strong>Web/Mobile</strong>, Power còn là <strong>con đường duy nhất</strong> để có OAuth cho dịch vụ cần đăng nhập — vì hai bề mặt này bỏ qua khối <code>oauth</code> trong <code>mcp.json</code> (Chương 6).</p>
+<p><strong>Trong Kiro:</strong> 📌 <strong>Kiro không kiểm duyệt</strong> power/MCP của bên thứ ba → quy trình thẩm định như Chương 6.7 áp dụng y nguyên.</p>
+<hr/>
+<h3 id="11-a-8-kiro-reviewer">11-A.8 Kiro reviewer</h3>
+<p><strong>Nói ngắn:</strong> Agent <strong>tự review merge request</strong> của Kiro — trạng thái <strong>Preview</strong>.</p>
+<p><strong>Bản chất:</strong> Nó đọc diff và để lại nhận xét, giống một đồng nghiệp review hộ vòng đầu. Vì là Preview: hành vi có thể đổi giữa các phiên bản, và <strong>không</strong> thay người duyệt chịu trách nhiệm.</p>
+<p><strong>Với giáo viên:</strong> Dùng như <strong>bản nháp thứ hai</strong> cho nhận xét. Với hồ sơ sư phạm, người ký vẫn là giáo viên (AGENTS.md mục 4.5).</p>
+<p><strong>Trong Kiro:</strong> Theo dõi changelog (<code>kiro.dev/changelog</code>) để biết trạng thái hiện hành; ⚠️ chi tiết cấu hình reviewer <strong>chưa được đối chiếu</strong> trong Chương 9.</p>
+<hr/>
+</section><section class="sec"><h2 id="11-b-quyen-tu-chu-va-permissions">11-B — Quyền tự chủ và permissions</h2>
+<h3 id="11-b-1-permission-mode">11-B.1 Permission mode</h3>
+<p><strong>Nói ngắn:</strong> Núm <strong>thô</strong> quyết định Kiro làm bao nhiêu việc trước khi hỏi: <strong>Supervised</strong> / <strong>Accept file changes</strong> / <strong>Approve for me</strong>.</p>
+<p><strong>Bản chất:</strong> Mode là điều khiển thô, <code>permissions.yaml</code> là điều khiển mịn — tầng capability áp <strong>sau</strong> khi mode quyết định đi tiếp hay dừng. Mode gắn với <strong>từng chat</strong>, đổi lúc nào cũng được, áp dụng từ hành động kế tiếp.</p>
+<p><strong>Với giáo viên:</strong> Văn bản nhạy cảm → <strong>Supervised</strong> (bắt bạn đọc từng hunk, chống “bấm đại”). Học liệu mới tinh → <strong>Accept file changes</strong>. Việc dài đã có <code>deny</code> rule bảo vệ → <strong>Approve for me</strong>.</p>
+<p><strong>Trong Kiro:</strong> ⚠️ <strong><code>Autopilot</code> là tên cũ</strong> của <em>Accept file changes</em> (trước IDE 1.4.154). Settings key: <code>kiroAgent.agentAutonomy</code>. Xem Chương 7.2.</p>
+<hr/>
+<h3 id="11-b-2-workspace-trust">11-B.2 Workspace trust</h3>
+<p><strong>Nói ngắn:</strong> Kiro chỉ hoạt động đầy quyền trong <strong>workspace bạn đã tin</strong>; mở một thư mục lạ, agent bị hạn chế cho tới khi bạn xác nhận.</p>
+<p><strong>Bản chất:</strong> Quyết định <em>allow/ask/deny</em> cho một MCP tool call phụ thuộc cả workspace trust lẫn rule (trang security của MCP nêu rõ điều này). Trust không phải “tài khoản tin cậy” mà là <strong>thư mục này có được phép chạy lệnh trên máy bạn không</strong>.</p>
+<p><strong>Với giáo viên:</strong> Đừng mở thư mục tải từ internet về rồi bấm tin cậy ngay để “cho Kiro chạy hook”.</p>
+<p><strong>Trong Kiro:</strong> ⚠️ Cơ chế hiển thị/record của trust <strong>chưa được đối chiếu chi tiết</strong> ở Chương 9 — kiểm tra lại trong IDE đang dùng.</p>
+<hr/>
+<h3 id="11-b-3-capability-based-permissions">11-B.3 Capability-based permissions</h3>
+<p><strong>Nói ngắn:</strong> Thay vì cho phép “lệnh này”, Kiro cho phép <strong>nhóm năng lực</strong>: đọc file, ghi file, chạy shell, web, MCP, sub-agent…</p>
+<p><strong>Bản chất:</strong> Một rule gồm <code>capability</code> + <code>match</code> (glob) + <code>effect</code> (<code>allow</code>/<code>ask</code>/<code>deny</code>), tuỳ chọn <code>exclude</code>. <strong><code>deny</code> ở bất kỳ scope nào thắng.</strong> Capability: <code>fs_read</code>, <code>fs_write</code>, <code>shell</code>, <code>web_fetch</code>, <code>web_search</code>, <code>mcp</code>, <code>subagent</code>, <code>skill</code>, <code>power</code>, <code>context</code>, <code>diagnostics</code>, <code>sandbox_network</code> + meta <code>all</code>, <code>builtin</code>, <code>filesystem</code>.</p>
+<p><strong>Với giáo viên:</strong> Đây là cách hiện thực hoá “cấm sửa dữ liệu đã duyệt”: một rule <code>deny</code> cho thư mục hồ sơ đã ký, mạnh hơn mọi lời nhắc trong steering.</p>
+<p><strong>Trong Kiro:</strong> <code>~/.kiro/settings/permissions.yaml</code> (user), <code>permissions.yaml</code> workspace, hoặc block <code>permissions</code> trong file agent. ❌ Đừng nhầm <strong>capability</strong> (<code>fs_write</code>) với <strong>tool selector</strong> (<code>write</code>) — Chương 5.3.</p>
+<hr/>
+<h3 id="11-b-4-local-command-sandbox">11-B.4 Local command sandbox</h3>
+<p><strong>Nói ngắn:</strong> Lớp OS-level giới hạn <strong>file và network</strong> cho lệnh agent chạy trên máy bạn.</p>
+<p><strong>Bản chất:</strong> Mặc định MCP stdio server chạy <strong>ngoài</strong> sandbox; bật <strong><code>mcpSandboxing: true</code></strong> thì server stdio bị ràng buộc cùng network mode và rule <code>sandbox_network</code>. ⚠️ Server <strong>HTTP/SSE remote không bị ảnh hưởng</strong> — chúng nằm trên hạ tầng provider.</p>
+<p><strong>Với giáo viên:</strong> Sandbox là <strong>giới hạn thiệt hại</strong>, không phải tấm khiên chống code độc: <em>“The sandbox limits what a stdio server can reach, but it does not make an untrusted server safe.”</em></p>
+<p><strong>Trong Kiro:</strong> <code>/docs/sandbox.md</code>; requirement theo nền tảng; có ghi nhận “TLS inspection compatibility” phía enterprise. 📌 <strong>Không</strong> phải máy ảo — file vẫn là file của bạn.</p>
+<hr/>
+</section><section class="sec"><h2 id="11-c-quy-trinh-specs-mcp">11-C — Quy trình: Specs, MCP</h2>
+<h3 id="11-c-1-spec-driven-development">11-C.1 Spec-driven development</h3>
+<p><strong>Nói ngắn:</strong> Không để AI sửa code ngay; buộc nó viết <strong>requirements → design → tasks</strong>, bạn duyệt từng chặng.</p>
+<p><strong>Bản chất:</strong> Ba artefact nằm trong <code>.kiro/specs/&lt;feature&gt;/</code>: <code>requirements.md</code> (EARS — 11-C.2), <code>design.md</code>, <code>tasks.md</code>; luồng Bug Fix dùng <code>bugfix.md</code>. ✅ “Requirements and design are persisted. You can return to them anytime and reference them in every chat session.” Đây là khác biệt cốt lõi so với chat: kế hoạch <strong>không trôi theo context</strong>.</p>
+<p><strong>Với giáo viên:</strong> Chính là quy trình ra đề: ma trận/đặc tả (requirements) → kế hoạch bài dạy (design) → danh sách file phải làm (tasks) → đề + đáp án + rubric (implementation).</p>
+<p><strong>Trong Kiro:</strong> Xem Chương 3. ⚠️ <strong>Chọn luồng rồi không đổi được</strong> (Requirements-First ↔︎ Design-First).</p>
+<hr/>
+<h3 id="11-c-2-ears-notation">11-C.2 EARS notation</h3>
+<p><strong>Nói ngắn:</strong> Mẫu câu viết yêu cầu sao cho <strong>đo được</strong>, không mù mờ: <em>“WHEN &lt;điều kiện&gt;, THE SYSTEM <strong>SHALL</strong> &lt;hành vi&gt;”</em>.</p>
+<p><strong>Bản chất:</strong> EARS (Easy Approach to Requirements Syntax) ép mỗi requirement có cấu trúc; Kiro sinh requirements theo dạng này và <strong>Analyze Requirements</strong> tìm chỗ thiếu. Với luồng bugfix, tài liệu nêu mẫu có cả <strong><code>SHALL CONTINUE TO</code></strong> (yêu cầu không hồi quy).</p>
+<p><strong>Với giáo viên:</strong> Rất hợp để viết yêu cầu cần đạt <em>của một đề</em>: “KHI học sinh gặp ngữ liệu mới ngoài SGK, ĐỀ SHALL có câu hỏi yêu cầu chỉ ra thông điệp chính” — rõ hơn nhiều so với “ra đề theo hướng phát triển năng lực”.</p>
+<p><strong>Trong Kiro:</strong> ❌ Đừng tự chế thêm mẫu ngoài những gì docs nêu; khi trích vào hồ sơ, ghi “theo CTGDPT 2018”, không ghi EARS.</p>
+<hr/>
+<h3 id="11-c-3-dependency-graph-va-waves">11-C.3 Dependency graph và waves</h3>
+<p><strong>Nói ngắn:</strong> Tasks không chạy lung tung: Kiro dựng <strong>đồ thị phụ thuộc</strong> rồi chia <strong>đợt (wave)</strong> — việc độc lập chạy song song, việc có cha thì đợi.</p>
+<p><strong>Bản chất:</strong> Nhờ đó <code>Run all Tasks</code> <strong>không</strong> làm lại everything: nó chỉ chạy task <strong>required còn dở</strong>. Trạng thái task hiển thị <code>In Progress</code> / <code>Done</code>.</p>
+<p><strong>Với giáo viên:</strong> “Soạn đề” phụ thuộc “duyệt ma trận” → nằm ở wave sau. Đây là thứ khiến spec đáng tin hơn một checklist tự quản.</p>
+<p><strong>Trong Kiro:</strong> Chương 3.5. ⚠️ Đồ thị của <strong>sub-agent DAG</strong> (11-E.5) khoá trước khi chạy; <code>tasks.md</code> của spec thì <strong>sửa được</strong> giữa đường — khác biệt quan trọng.</p>
+<hr/>
+<h3 id="11-c-4-mcp-model-context-protocol">11-C.4 MCP (Model Context Protocol)</h3>
+<p><strong>Nói ngắn:</strong> Chuẩn mở để AI nối với hệ thống bên ngoài — server cung cấp <strong>tools, prompts, resources</strong> cho agent.</p>
+<p><strong>Bản chất:</strong> Không có MCP, agent chỉ biết repo và web. Có MCP, nó query DB, đọc Jira, lấy design Figma. Kiro nói rõ: “MCP is a protocol that allows Kiro to communicate with external servers to access specialized tools, prompts, and resources.”</p>
+<p><strong>Với giáo viên:</strong> Giá trị thật: kết nối nguồn dữ liệu thật thay vì để model “nhớ hộ”. Rủi ro thật: <strong>server MCP chạy code trên máy bạn và không xin duyệt từng hành động</strong>.</p>
+<p><strong>Trong Kiro:</strong> <code>.kiro/settings/mcp.json</code> — xem Chương 6. Nguồn chuẩn: <code>modelcontextprotocol.io</code>.</p>
+<hr/>
+<h3 id="11-c-5-stdio-vs-http-sse-server">11-C.5 stdio vs HTTP/SSE server</h3>
+<p><strong>Nói ngắn:</strong> <strong>stdio</strong> = server là tiến trình chạy <strong>trên máy bạn</strong> (<code>command</code> + <code>args</code>); <strong>HTTP/SSE</strong> = server ở <strong>trên internet</strong> (<code>url</code> + <code>headers</code>).</p>
+<p><strong>Bản chất:</strong> Khác biệt kéo theo 3 hệ quả: (1) stdio đọc được env/file/network của user account; (2) sandbox chỉ áp dụng cho stdio; (3) OAuth theo khối <code>oauth</code> chỉ chạy ở IDE/CLI, còn Web/Mobile dùng <strong>headers + secret</strong>.</p>
+<p><strong>Với giáo viên:</strong> Chọn stdio cho thứ nhạy cảm (DB điểm) — dữ liệu không rời máy, nhưng phải tự giữ key. Chọn remote khi cần dịch vụ SaaS — tiện hơn, nhưng đường truyền ra ngoài là thật.</p>
+<p><strong>Trong Kiro:</strong> Chương 6.3–6.5.</p>
+<hr/>
+<h3 id="11-c-6-oauth-dcr-pkce-cimd">11-C.6 OAuth, DCR, PKCE, CIMD</h3>
+<p><strong>Nói ngắn:</strong> Bốn chữ trong một luồng đăng nhập: <strong>OAuth</strong> = chuẩn “cho app mượn quyền, không đưa mật khẩu”; <strong>DCR</strong> = app <em>tự đăng ký</em> client với server; <strong>PKCE</strong> = lá chắn chống chặn mã ủy quyền (authorization code) khi dùng public client; <strong>CIMD</strong> = thay vì đăng ký, app đưa ra <strong>một URL metadata</strong> làm danh tính.</p>
+<p><strong>Bản chất trong Kiro:</strong> Mặc định Kiro thử DCR. Không có DCR → bạn tự khai <code>oauth.clientId</code>; server cần secret → <strong>chỉ CLI</strong>. <code>clientMetadataUrl</code> = CIMD. Issuer phải <strong>khớp tuyệt đối</strong> (RFC 8414) — kể cả dấu <code>/</code> cuối.</p>
+<p><strong>Với giáo viên:</strong> Điều cần biết không phải lý thuyết, mà là: <strong>OAuth fail thường do cấu hình provider, không phải do Kiro lỗi</strong>. Ghi đúng <strong>triệu chứng</strong> + URL metadata vào phiếu báo lỗi sẽ tiết kiệm cả buổi.</p>
+<p><strong>Trong Kiro:</strong> Chương 6.5; <code>/docs/mcp/configuration.md</code>.</p>
+<hr/>
+<h3 id="11-c-7-elicitation">11-C.7 Elicitation</h3>
+<p><strong>Nói ngắn:</strong> capability để <strong>server MCP hỏi thêm bạn</strong> ngay giữa lúc tool đang chạy (“chọn scope nào? nhập lại ngày?”).</p>
+<p><strong>Bản chất:</strong> MCP mô tả ba phía: server cho agent dùng tool, server cung cấp prompt/resource template (chèn qua menu <code>#</code>), và <strong>server elicitation</strong> — vòng hỏi ngược. Kiro nêu: <em>“Respond to server elicitation requests when tools need additional input during execution.”</em></p>
+<p><strong>Với giáo viên:</strong> Nếu một tool “đứng chờ”, rất có thể nó đang elicitation chứ không treo — đọc kỹ khung hội thoại xem nó hỏi gì.</p>
+<p><strong>Trong Kiro:</strong> Chương 6.1; ⚠️ chưa có tài liệu riêng mô tả UI elicitation → kiểm chứng trên bản đang dùng.</p>
+<hr/>
+</section><section class="sec"><h2 id="11-d-ngu-canh-context">11-D — Ngữ cảnh (context)</h2>
+<h3 id="11-d-1-context-window-va-compaction">11-D.1 Context window và compaction</h3>
+<p><strong>Nói ngắn:</strong> <strong>Context window</strong> = lượng “bộ nhớ tức thời” model nhìn thấy mỗi lượt — file đã đọc, tin đã gửi, kết quả lệnh. <strong>Compaction</strong> = Kiro <strong>tóm tắt</strong> hội thoại cũ để tiếp tục trong trần đó.</p>
+<p><strong>Bản chất:</strong> Hết context ≠ mất phiên: Kiro nén lại. Trang docs nêu ngưỡng <strong>~30.000 ký tự</strong> cho việc <em>nạp lại</em> steering (⚠️ đây <strong>không</strong> phải “trần steering”, đừng chép thành giới hạn thiết kế). Hook <code>PreCompact</code>/<code>PostCompact</code> tồn tại để <strong>cứu chi tiết</strong> mà bản tóm tắt sẽ bỏ sót; <code>PostCompact</code> đưa <code>summary</code> (tối đa 3.000 ký tự) và <code>summary_path</code>.</p>
+<p><strong>Với giáo viên:</strong> Khi thấy Kiro “quên” quy ước đã nói từ đầu buổi → đó là compaction, không phải lỗi. Cách chống: <strong>đẩy quy ước vào steering</strong> (được nạp lại), đừng gửi qua hội thoại.</p>
+<p><strong>Trong Kiro:</strong> <code>/docs/compaction.md</code>; Chương 2, 4.</p>
+<hr/>
+<h3 id="11-d-2-context-provider">11-D.2 Context provider</h3>
+<p><strong>Nói ngắn:</strong> Các mục bạn chèn vào tin nhắn bằng <strong><code>#</code></strong> để nói “hãy nhìn cái này”: <code>#file</code>, <code>#folder</code>, <code>#terminal</code>, <code>#problems</code>, <code>#git diff</code>, <code>#url</code>, <code>#code</code>, <code>#repository</code>, <code>#current</code>, <code>#steering:</code>, <code>#docs:</code>, <code>#spec:</code>, <code>#mcp:</code>, <code>#codebase</code>.</p>
+<p><strong>Bản chất:</strong> Provider quyết định <strong>phạm vi đọc</strong> của một lượt. Quên <code>#terminal</code> rồi mô tả lỗi bằng lời = mất dữ liệu; có nó = Kiro đọc cả output lẫn lịch sử lệnh.</p>
+<p><strong>Với giáo viên:</strong> Hãy coi <code>#file</code> như “đính kèm” khi nhờ chấm bài qua bảng điểm ẩn danh — và kiểm tra file đính kèm <strong>không có tên thật</strong>.</p>
+<p><strong>Trong Kiro:</strong> Chương 7.3. ⚠️ <strong>Mobile không có menu <code>#</code></strong>.</p>
+<hr/>
+<h3 id="11-d-3-context-isolation">11-D.3 Context isolation</h3>
+<p><strong>Nói ngắn:</strong> Mỗi sub-agent có context <strong>riêng</strong>, không thấy hội thoại của phiên cha.</p>
+<p><strong>Bản chất:</strong> Đây là <em>lý do tồn tại</em> của sub-agent: vừa để chạy song song, vừa để <strong>không làm bẩn</strong> ngữ cảnh phiên chính. Cái bị cô lập: lịch sử hội thoại, context window, trạng thái Spec, hook triggers. Cái <strong>chung</strong>: steering, MCP, quyền file, cấu hình permissions.</p>
+<p><strong>Với giáo viên:</strong> Prompt cho sub-agent phải <strong>tự chứa đủ</strong>: nêu phạm vi, nguồn file, định dạng đầu ra. “Làm tiếp phần nãy giờ” không hoạt động.</p>
+<p><strong>Trong Kiro:</strong> Chương 5.4.</p>
+<hr/>
+<h3 id="11-d-4-inclusion-mode">11-D.4 Inclusion mode</h3>
+<p><strong>Nói ngắn:</strong> Cách một steering file <strong>được nạp</strong>: <code>always</code> (mọi phiên) · <code>fileMatch</code> (khi chạm file khớp pattern) · <code>manual</code> (bạn gọi) · <code>auto</code> (Kiro tự quyết theo <code>description</code>).</p>
+<p><strong>Bản chất:</strong> Đây là van tiết kiệm context: 8 file <code>always</code> = 8 file trả phí mọi lượt. <code>manual</code>/<code>auto</code> còn <strong>tự động thành slash command</strong> (<code>/&lt;filename&gt;</code>) — mẹo nhanh để gọi một quy trình theo yêu cầu.</p>
+<p><strong>Với giáo viên:</strong> Quy ước cố định → <code>always</code>. Quy trình chỉ dùng khi ra đề → <code>manual</code> để tự bấm. Checklist chấm bài → <code>fileMatch</code> với thư mục đề.</p>
+<p><strong>Trong Kiro:</strong> Chương 2. ❌ Key <code>inclusion_instruction</code> <strong>không tồn tại</strong>; <code>auto</code> <strong>bắt buộc</strong> có <code>name</code> + <code>description</code>.</p>
+<hr/>
+<h3 id="11-d-5-checkpoint">11-D.5 Checkpoint</h3>
+<p><strong>Nói ngắn:</strong> Mốc cho phép <strong>rewind cả codebase lẫn hội thoại</strong> về một điểm trước đó.</p>
+<p><strong>Bản chất:</strong> Khác “Revert” (chỉ trả lại file), checkpoint hoàn tác <strong>cả file lẫn context đã thêm</strong>. Đây là lưới an toàn khi hướng đi hoá ra sai.</p>
+<p><strong>Với giáo viên:</strong> Trước khi để Kiro sửa một hồ sơ đã duyệt, nắm chắc vị trí revert/checkpoint — rủi ro thật của việc dùng agent trên tài liệu quan trọng không nằm ở “AI viết dở” mà ở “sửa xong không biết đường về”.</p>
+<p><strong>Trong Kiro:</strong> <code>/docs/checkpoints.md</code>; Chương 7.2.</p>
+<hr/>
+<h3 id="11-d-6-file-va-folder">11-D.6 <code>#[[file:…]]</code> và <code>#[[folder:…]]</code></h3>
+<p><strong>Nói ngắn:</strong> Cú pháp <strong>tham chiếu file ngay trong steering</strong> — khác menu <code>#</code> trong ô chat (11-D.2).</p>
+<p><strong>Bản chất:</strong> <code>#[[file:./docs/spec.md]]</code>, có dải dòng <code>#[[file:x.ts:10-40]]</code>, và <code>#[[folder:y]]</code> cho cả thư mục. Đường dẫn resolve theo thư mục chứa file steering; không đọc được thì Kiro để lại <strong>marker “không resolve được”</strong>.</p>
+<p><strong>Với giáo viên:</strong> Muốn mọi phiên đều nhân danh Trường THCS Quỳnh Sơn mà không copy-paste? Trỏ steering tới một file hồ sơ duy nhất. <strong>Một nguồn, nhiều nơi dùng.</strong></p>
+<p><strong>Trong Kiro:</strong> Chương 2.</p>
+<hr/>
+<h3 id="11-d-7-agents-md">11-D.7 AGENTS.md</h3>
+<p><strong>Nói ngắn:</strong> File hướng dẫn <strong>tại gốc repo</strong>, Kiro nạp <strong>always</strong> — không có inclusion mode.</p>
+<p><strong>Bản chất:</strong> Cơ chế liên chuẩn (nhiều công cụ AI đọc <code>AGENTS.md</code>), nên nó là chỗ đặt quy tắc <strong>dùng chung được khi bạn đổi công cụ</strong>. ⚠️ Custom agent <strong>không tự kế thừa</strong> steering trong <code>.kiro/</code> (phải khai trong <code>resources</code>), nhưng <code>AGENTS.md</code> nằm ở tầng mặc định của repo.</p>
+<p><strong>Với giáo viên:</strong> Đây chính là file bạn đang đọc — toàn bộ kỷ luật pháp lý và phong cách làm việc của thư mục này sống ở đó.</p>
+<p><strong>Trong Kiro:</strong> Chương 2.5; <code>chat.disableInheritingDefaultResources</code> là núm ảnh hưởng tới việc kế thừa mặc định (Chương 5.4).</p>
+<hr/>
+<h3 id="11-d-8-skill">11-D.8 Skill</h3>
+<p><strong>Nói ngắn:</strong> Gói chỉ dẫn <strong>markdown có front matter</strong> (<code>name</code>, <code>description</code>) dạy agent một quy trình; nội dung chỉ nạp <strong>khi cần</strong>.</p>
+<p><strong>Bản chất:</strong> “Progressive loading”: lúc khởi động chỉ nạp <em>metadata</em>, đủ điều kiện mới nạp toàn văn → tiết kiệm context. Ở CLI, phần thân hỗ trợ placeholder <code>$ARGUMENTS</code>. Skill là <strong>văn bản chỉ dẫn, không tự chạy code</strong> — nhưng agent <em>có</em> tool <code>shell</code> thì sẽ chạy lệnh được ghi trong skill.</p>
+<p><strong>Với giáo viên:</strong> Một skill “Quy trình ra đề kiểm tra 45 phút” rẻ hơn nhiều so để nó <code>always</code> trong steering, vì chỉ tốn context những lần bạn thực sự ra đề.</p>
+<p><strong>Trong Kiro:</strong> <code>.kiro/skills/</code>; chuẩn mở Agent Skills; gọi bằng <code>/&lt;skill-name&gt;</code>; selector tool <code>skill</code>. Xem 12-G.</p>
+<hr/>
+<h3 id="11-d-9-memory">11-D.9 Memory</h3>
+<p><strong>Nói ngắn:</strong> Cơ chế Kiro <strong>mang thông tin hữu ích qua lại giữa các phiên</strong> về một dự án.</p>
+<p><strong>Bản chất:</strong> Khác context window (ngắn hạn, trong một phiên) và khác steering (luật do bạn viết), memory là những gì Kiro <em>ghi nhớ hộ bạn</em>. Có tính năng <strong>memory sync</strong> giữa các bề mặt (theo changelog).</p>
+<p><strong>Với giáo viên:</strong> ⚠️ <strong>Rủi ro riêng</strong>: memory có thể giữ lại chi tiết nhạy cảm từ một phiên trước. Nếu dán dữ liệu học sinh thật thì “nhớ” thành <strong>rò rỉ có khuếch đại</strong>. Hãy để hồ sơ quan trọng trong <strong>steering do bạn kiểm soát</strong>, và cân nhắc tắt/soát memory khi làm việc với dữ liệu cá nhân.</p>
+<p><strong>Trong Kiro:</strong> <code>/docs/memory.md</code>. ⚠️ Chi tiết cơ chế lưu/xoá <strong>chưa được đối chiếu</strong> trong Chương 9.</p>
+<hr/>
+<h3 id="11-d-10-front-matter">11-D.10 Front matter</h3>
+<p><strong>Nói ngắn:</strong> Khối khai báo nằm <strong>giữa hai dòng <code>---</code></strong> ở đầu file markdown — phần dành cho <strong>máy đọc</strong>, phần dưới khối mới là phần model đọc.</p>
+<p><strong>Bản chất:</strong> Kiro đọc front matter để quyết định <strong>nạp file này lúc nào và file đó là gì</strong>: steering khai <code>inclusion</code> (+ <code>name</code>/<code>description</code> khi <code>auto</code>), custom agent khai <code>name/description/tools/model/permissions/resources/mcpServers/hooks/welcomeMessage</code>, skill khai <code>name/description</code>. Vì là YAML nên <strong>nhạy indent</strong>: lệch một dấu cách là key biến mất, và Kiro <strong>không báo lỗi</strong> — file chỉ im lặng bị bỏ qua.</p>
+<p><strong>Với giáo viên:</strong> Khi “Kiro không nghe một file hướng dẫn”, việc số 1 là mở <strong>5 dòng đầu file</strong> soát <code>---</code>, tên key và chỗ thụt đầu dòng — trước khi nghi ngờ model kém.</p>
+<p><strong>Trong Kiro:</strong> Chương 2.2 (steering), 5.3 (agent), 12-G.1 (skill); bảng đường dẫn ở 12-F.1.</p>
+<hr/>
+<h3 id="11-d-11-glob-pattern">11-D.11 Glob pattern</h3>
+<p><strong>Nói ngắn:</strong> Cách viết tắt để chỉ <strong>một họ file</strong> thay vì liệt kê từng file: <code>**</code> = mọi cấp thư mục, <code>*</code> = mọi ký tự trong một cấp, <code>?</code> = đúng một ký tự, <code>{a,b}</code> = một trong hai.</p>
+<p><strong>Bản chất:</strong> Glob xuất hiện ở ba chỗ trong Kiro: <code>fileMatch</code> của steering, <code>match</code> trong rule của <code>permissions.yaml</code>, và <code>resources</code> của custom agent (<code>skill://.kiro/skills/*/SKILL.md</code>). Khác biệt hay làm hỏng việc: <code>thu-muc/*</code> <strong>chỉ file nằm ngay trong</strong> thư mục, còn <code>thu-muc/**</code> mới lấy <strong>cả cây thư mục con</strong>. ⚠️ Tài liệu không cam kết một engine glob cụ thể, nên <strong>đừng</strong> dùng cú pháp mở rộng ít gặp (negative class, POSIX class) cho rule bảo mật.</p>
+<p><strong>Với giáo viên:</strong> Muốn “mọi hồ sơ kiểm tra đều phải được duyệt”? Rule <code>fs_write</code> match <code>05_Kiem_Tra_Danh_Gia_Minh_Bach/**</code> — nhớ viết <code>**</code> nếu bạn có thư mục con theo từng lớp.</p>
+<p><strong>Trong Kiro:</strong> Chương 2.2, Chương 4 (matcher), Chương 5.3; liên quan 11-E.7.</p>
+<hr/>
+</section><section class="sec"><h2 id="11-e-cau-truc-va-ky-thuat">11-E — Cấu trúc và kỹ thuật</h2>
+<h3 id="11-e-1-prompt">11-E.1 Prompt</h3>
+<p><strong>Nói ngắn:</strong> Tin nhắn bạn gửi trong một lượt — chỉ sống trong <strong>một phiên</strong>.</p>
+<p><strong>Bản chất:</strong> Prompt giỏi vẫn thua steering: cái bạn gõ hôm nay biến mất khỏi ngữ cảnh khi compaction xảy ra; luật trong steering thì được nạp lại. Vì vậy nguyên tắc của sổ tay: <strong>thông tin lặp lại → đưa vào steering; thông tin riêng của việc này → để trong prompt</strong>.</p>
+<p><strong>Trong Kiro:</strong> Chương 2 vs Chương 7.</p>
+<hr/>
+<h3 id="11-e-2-headless-ci-chay-agent">11-E.2 Headless / CI chạy agent</h3>
+<p><strong>Nói ngắn:</strong> Chạy agent <strong>không có người ngồi trước màn hình</strong> — trong pipeline, script.</p>
+<p><strong>Bản chất:</strong> CLI dùng API key <code>KIRO_API_KEY</code> (dạng <code>ksk_…</code>) để xác thực ở chế độ này. ❌ Đây <strong>không</strong> phải BYOK: bạn không tự trả tiền model, không đổi được model nhà cung cấp khác. ⚠️ Ở headless, <strong>không ai trả lời prompt duyệt</strong> → sub-agent approval prompts bị <strong>từ chối</strong>; muốn chạy được phải duyệt trước bằng <code>permissions</code>.</p>
+<p><strong>Trong Kiro:</strong> Chương 6, và <code>/docs/cli/headless</code>.</p>
+<hr/>
+<h3 id="11-e-3-blocking-bang-exit-code">11-E.3 Blocking bằng exit code</h3>
+<p><strong>Nói ngắn:</strong> Hook dạng <code>command</code> chặn được hành động khi <strong>exit code 2</strong>; mã khác chỉ báo lỗi.</p>
+<p><strong>Bản chất:</strong> Chỉ áp dụng cho <code>PreToolUse</code>, <code>UserPromptSubmit</code>, <code>PreTaskExec</code>. Đây là cơ chế biến “đề nghị” thành “rào chắn” — ví dụ chính thức: chặn ghi file <code>*.env</code>.</p>
+<p><strong>Với giáo viên:</strong> “Đừng sửa file đã ký” nên là <strong>hook chặn</strong>, đừng chỉ là câu nói trong steering.</p>
+<p><strong>Trong Kiro:</strong> Chương 4.</p>
+<hr/>
+<h3 id="11-e-4-declarative-workflow">11-E.4 Declarative workflow</h3>
+<p><strong>Nói ngắn:</strong> <strong>Recipe JSON/YAML</strong> mô tả nhiều bước chạy <strong>nền</strong>, mỗi bước là một step session — khác workflow agent của một phiên chat.</p>
+<p><strong>Bản chất:</strong> Chạy bền, có cây step, theo dõi được, có watch/loop/branch/template/artifact. IDE ≥ 1.3 gọi bằng <code>/workflow-run</code>; CLI có họ lệnh <code>/workflow</code>. Khi workflows bật, Kiro delegate custom agent thành <strong>background workflow run</strong> để bạn tiếp tục hội thoại.</p>
+<p><strong>Với giáo viên:</strong> Hợp cho việc <strong>lặp theo mùa</strong>: cuối kỳ quét toàn bộ hồ sơ, sinh báo cáo. Đừng dùng cho việc bạn còn đổi ý giữa chừng — recipe là cái đã “khóa thành quy trình”.</p>
+<p><strong>Trong Kiro:</strong> <code>/docs/workflows.md</code>; ⚠️ chi tiết schema recipe <strong>chưa đối chiếu</strong> trong Chương 9.</p>
+<hr/>
+<h3 id="11-e-5-dag-do-thi-co-huong-khong-chu-trinh">11-E.5 DAG (đồ thị có hướng không chu trình)</h3>
+<p><strong>Nói ngắn:</strong> Cấu trúc “việc A phải xong trước việc B”, không có vòng lặp vô hạn.</p>
+<p><strong>Bản chất:</strong> Sub-agent lập <strong>toàn bộ DAG trước khi chạy</strong> và <em>“cannot be modified during execution”</em> — khác <code>tasks.md</code> của spec (sửa được, 11-C.3). Kiro còn cho phép <strong>review loop</strong>: <code>target</code> + <code>trigger</code> (≥ 4 ký tự) + <code>max_iterations</code> (1–10), cấm tự lặp và cấm vòng hai chiều.</p>
+<p><strong>Với giáo viên:</strong> Khi giao việc nhiều chặng cho sub-agent, hãy chốt phạm vi <strong>trước khi bấm gửi</strong> — giữa chừng thì mở phiên mới, đừng mong nó tự đổi kế hoạch.</p>
+<p><strong>Trong Kiro:</strong> Chương 5.6.</p>
+<hr/>
+<h3 id="11-e-6-property-based-test-correctness">11-E.6 Property-Based Test / Correctness</h3>
+<p><strong>Nói ngắn:</strong> Thay vì test vài ví dụ, bạn phát biểu <strong>tính chất phải luôn đúng</strong> và để máy sinh ca kiểm thử hàng loạt.</p>
+<p><strong>Bản chất:</strong> Kiro có hướng dẫn PBT riêng cho spec workflow, trạng thái <strong>IDE only</strong> trong bảng tính năng. Với giáo viên, cách dùng thực tế là “tính chất bất biến”: <em>tổng điểm toàn đề = 10</em>, <em>mỗi câu thuộc đúng một mức nhận biết/thông hiểu/vận dụng</em>, <em>số câu trắc nghiệm × điểm mỗi câu = tổng điểm phần trắc nghiệm</em>.</p>
+<p><strong>Với giáo viên:</strong> Đây là công cụ <strong>bắt lỗi số học của đề</strong> mà mắt người soát rất kém — nhưng ⚠️ <strong>chỉ có trên IDE</strong>, và đừng hứa hẹn nó tồn tại trên Web/Mobile trong hồ sơ.</p>
+<p><strong>Trong Kiro:</strong> Chương 3; <code>/docs/specs/correctness.md</code>.</p>
+<hr/>
+<h3 id="11-e-7-trigger-va-matcher">11-E.7 Trigger và matcher</h3>
+<p><strong>Nói ngắn:</strong> Mọi hệ tự động hoá đều gồm hai mảnh: <strong>trigger</strong> = “<em>khi nào chạy</em>”, <strong>matcher</strong> = “<em>và chỉ khi đối tượng khớp điều kiện này</em>”.</p>
+<p><strong>Bản chất:</strong> Trong hook v1, trigger là một <strong>chuỗi JSON</strong> (<code>SessionStart</code>, <code>Stop</code>, <code>UserPromptSubmit</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>PostFileCreate</code>, <code>PostFileSave</code>, <code>PostFileDelete</code>, <code>PreTaskExec</code>, <code>PostTaskExec</code>, và CLI V3 thêm <code>SubagentStop</code>, <code>SessionEnd</code>, <code>Manual</code>). Matcher <strong>so khớp trên những subject khác nhau tuỳ trigger</strong>: văn bản prompt, tên tool, hay đường dẫn file — có trigger <strong>không có gì để match</strong>. Hook <strong>không có matcher thì chạy mọi lần</strong> trigger bắn, nên quên matcher là nguyên nhân số một khiến hook “ngốn” hết phiên làm việc.</p>
+<p><strong>Với giáo viên:</strong> Trước khi nhờ AI viết hook, trả lời hai câu: “Việc gì vừa xảy ra?” và “Trường hợp nào tôi <strong>không</strong> muốn can thiệp?”. Nếu câu thứ hai không trả lời được, cái bạn cần là một <strong>steering</strong> (lời nhắc), không phải một hook (lệnh cưỡng chế).</p>
+<p><strong>Trong Kiro:</strong> Chương 4; bảng ánh xạ tên legacy → v1 ở 12-D.5; <code>Manual</code> không có đương lượng trong <code>.kiro.hook</code> cũ.</p>
+<hr/>
+<h3 id="11-e-8-stdin-stdout-exit-code-va-shell-command">11-E.8 stdin, stdout, exit code và shell command</h3>
+<p><strong>Nói ngắn:</strong> Ba kênh giao tiếp giữa Kiro và một dòng lệnh: <strong>dữ liệu vào</strong> (stdin), <strong>chữ in ra</strong> (stdout), <strong>số phận của lệnh</strong> (exit code).</p>
+<p><strong>Bản chất:</strong> Hook của Kiro <strong>nhận JSON qua stdin</strong> và báo hiệu bằng <strong>exit code</strong>: <code>0</code> = thành công, khác <code>0</code> = thất bại (Kiro ghi log làm cảnh báo), <strong><code>2</code> = chặn hành động</strong> — nhưng <strong>chỉ</strong> <code>PreToolUse</code>, <code>UserPromptSubmit</code>, <code>PreTaskExec</code> có khả năng chặn; exit 2 ở hook <code>Post*</code> <strong>quá muộn</strong> để ngăn. stdout của hook <strong>không điều khiển</strong> quyết định của agent.</p>
+<p><strong>Với giáo viên:</strong> Đây là chỗ biến “hướng dẫn nên làm” thành “máy không cho làm”. Nếu hook không chặn gì, kiểm tra đúng hai việc: trigger có phải <code>Pre*</code> không, và script có <strong>thực sự</strong> <code>exit 2</code> ở nhánh vi phạm (nhiều script chỉ <code>exit 1</code> rồi tưởng đã chặn).</p>
+<p><strong>Trong Kiro:</strong> Chương 4.4; liên quan 11-E.3 (blocking) và 12-D.5.</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-10.html"><small>← Trang trước · Chương 10</small>Chương 10 — Quản trị doanh nghiệp</a><a class="next" href="chuong-12.html"><small>Chương 12 · Trang tiếp →</small>Chương 12 — Từ điển thuật ngữ &amp; viết tắt</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

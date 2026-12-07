@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUY TRÌNH TEAM VỚI KIRO: Leader / BA / DEV, Git, review, adoption · Chương 8 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="⚠️ Hai chỗ tài liệu gốc dùng từ không khớp tài liệu Kiro: “team steering via MDM ” — Kiro gọi cơ chế quản lý tập trung là Enterprise Management / managed…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-8.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html" aria-current="page">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">08</span><p class="ch-eyebrow">Chương 8 · Quy trình tổ &amp; adoption</p><h1>QUY TRÌNH TEAM VỚI KIRO: Leader / BA / DEV, Git, review, adoption</h1><p class="ch-lead">⚠️ Hai chỗ tài liệu gốc dùng từ không khớp tài liệu Kiro: “team steering via MDM ” — Kiro gọi cơ chế quản lý tập trung là Enterprise Management / managed…</p><ul class="ch-meta"><li><b>12</b>mục</li><li><b>9</b>bảng</li><li><b>1</b>hộp lưu ý</li><li><b>7</b>khối mã</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#8-1-tong-quan-vai-tro" class="lvl2">8.1 Tổng quan vai trò</a><ul><li><a href="#tong-quan-vai-tro">Tổng quan vai trò</a></li></ul></li><li><a href="#8-2-flow-phoi-hop-chi-tiet-leader-ba-dev-review" class="lvl2">8.2 Flow phối hợp chi tiết (Leader → BA → DEV → Review)</a><ul><li><a href="#flow-phoi-hop-chi-tiet">Flow phối hợp chi tiết</a></li></ul></li><li><a href="#8-3-chi-tiet-trach-nhiem-tung-role" class="lvl2">8.3 Chi tiết trách nhiệm từng role</a><ul><li><a href="#chi-tiet-trach-nhiem-tung-role">Chi tiết trách nhiệm từng Role</a></li></ul></li><li><a href="#8-4-git-branching-strategy-khi-co-kiro" class="lvl2">8.4 Git branching strategy khi có Kiro</a><ul><li><a href="#git-branching-strategy-voi-kiro">Git Branching Strategy với Kiro</a></li></ul></li><li><a href="#8-5-checklist-review-theo-role" class="lvl2">8.5 Checklist review theo role</a><ul><li><a href="#checklist-review-theo-role">Checklist Review theo Role</a></li></ul></li><li><a href="#8-6-timeline-mau-cho-mot-feature-sprint-2-tuan" class="lvl2">8.6 Timeline mẫu cho một feature (sprint 2 tuần)</a><ul><li><a href="#vi-du-timeline-1-feature-2-week-sprint">Ví dụ Timeline 1 Feature (2-week sprint)</a></li></ul></li><li><a href="#8-7-bang-khi-nao-dung-gi" class="lvl2">8.7 Bảng khi nào dùng gì</a><ul></ul></li><li><a href="#8-8-cau-truc-thu-muc-kiro-tham-khao" class="lvl2">8.8 Cấu trúc thư mục .kiro/ tham khảo</a><ul></ul></li><li><a href="#8-9-team-adoption-strategy" class="lvl2">8.9 Team adoption strategy</a><ul></ul></li><li><a href="#8-10-dieu-phoi-cap-to-chuc-khi-nhieu-nguoi-cung-dung-mot-ho-so" class="lvl2">8.10 Điều phối cấp tổ chức (khi nhiều người cùng dùng một hồ sơ)</a><ul></ul></li><li><a href="#8-11-ban-dich-sang-boi-canh-to-chuyen-mon-pho-thong-viet-nam" class="lvl2">8.11 Bản dịch sang bối cảnh Tổ chuyên môn phổ thông Việt Nam</a><ul></ul></li><li><a href="#8-12-checklist-van-hanh-theo-vai-tro" class="lvl2">8.12 Checklist vận hành theo vai trò</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>spec-driven lifecycle</strong> → <a class="term-ref" href="chuong-11.html#11-c-1-spec-driven-development" title="Mở mục giải thích: 11-C.1">11-C.1</a> · <strong>artifact version-controlled</strong> → <a class="term-ref" href="chuong-11.html#11-a-4-code-oss-va-artefact-version-controlled" title="Mở mục giải thích: 11-A.4">11-A.4</a> · <strong>merge request</strong> → <a class="term-ref" href="chuong-12.html#12-c-bang-viet-tat-va-thuat-ngu-ky-thuat" title="Mở mục giải thích: 12-C">12-C</a> · <strong>Kiro reviewer</strong> → <a class="term-ref" href="chuong-11.html#11-a-8-kiro-reviewer" title="Mở mục giải thích: 11-A.8">11-A.8</a> · <strong>credit pooling / managed settings</strong> → <a class="term-ref" href="chuong-12.html#12-b-credit-goi-va-thanh-toan" title="Mở mục giải thích: 12-B">12-B</a>, 12-F.</p>
+</div></aside>
+</section><section class="sec"><h2 id="8-1-tong-quan-vai-tro">8.1 Tổng quan vai trò</h2>
+<h3 id="tong-quan-vai-tro">Tổng quan vai trò</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Trách nhiệm chính với Kiro</th>
+<th style="text-align: left;">Artifacts quản lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Role" style="text-align: left;"><strong>Team Leader</strong></td>
+<td data-label="Trách nhiệm chính với Kiro" style="text-align: left;">Thiết lập “luật chơi” — steering, hooks, custom agents, permissions</td>
+<td data-label="Artifacts quản lý" style="text-align: left;"><code>.kiro/steering/</code>, <code>.kiro/hooks/</code>, <code>.kiro/agents/</code>, <code>.kiro/settings/</code></td>
+</tr>
+<tr>
+<td data-label="Role" style="text-align: left;"><strong>BA</strong></td>
+<td data-label="Trách nhiệm chính với Kiro" style="text-align: left;">Định nghĩa requirements, validate với khách hàng</td>
+<td data-label="Artifacts quản lý" style="text-align: left;"><code>.kiro/specs/[feature]/requirements.md</code></td>
+</tr>
+<tr>
+<td data-label="Role" style="text-align: left;"><strong>DEV</strong></td>
+<td data-label="Trách nhiệm chính với Kiro" style="text-align: left;">Design, task planning, implementation</td>
+<td data-label="Artifacts quản lý" style="text-align: left;"><code>.kiro/specs/&lt;feature&gt;/design.md</code>, <code>tasks.md</code>, source code</td>
+</tr>
+<tr>
+<td data-label="Role" style="text-align: left;"><strong>QA / người review</strong></td>
+<td data-label="Trách nhiệm chính với Kiro" style="text-align: left;">Đối chiếu output với requirements đã duyệt</td>
+<td data-label="Artifacts quản lý" style="text-align: left;">Nhận xét MR, kết quả hook, PBT/Correctness (Chương 3)</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="8-2-flow-phoi-hop-chi-tiet-leader-ba-dev-review">8.2 Flow phối hợp chi tiết (Leader → BA → DEV → Review)</h2>
+<h3 id="flow-phoi-hop-chi-tiet">Flow phối hợp chi tiết</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 1: SETUP &amp; GOVERNANCE                          │
+│                    (Team Leader — 1 lần đầu + maintain)                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Team Leader thực hiện:                                                 │
+│                                                                         │
+│  1. Tạo Steering Files (nền tảng)                                       │
+│     ├── coding-standards.md     ← Convention, naming, architecture      │
+│     ├── security.md             ← Security policies, auth patterns      │
+│     ├── infrastructure.md       ← Tech stack, constraints, deployments  │
+│     ├── business-rules.md       ← Domain rules (tích lũy dần)           │
+│     └── ai-guidelines.md        ← Quy tắc sử dụng AI cho team           │
+│                                                                         │
+│  2. Cấu hình Hooks (quality gates)                                      │
+│     ├── security-gate.json     ← Check security trước write             │
+│     ├── scope-guard.json       ← Ngăn AI sửa ngoài scope                │
+│     ├── auto-build.json        ← Build check sau write                  │
+│     ├── auto-test.json         ← Run tests sau task execution           │
+│     └── standards-check.json     ← Verify coding standards              │
+│                                                                         │
+│  3. Tạo Custom Subagents (nếu cần)                                      │
+│     ├── code-reviewer.md        ← Review agent cho MR                   │
+│     └── db-expert.md            ← Database optimization agent           │
+│                                                                         │
+│  4. Commit &amp; Push lên main/develop branch                               │
+│                                                                         │
+│  5. Cấu hình MCP servers (shared team tools)                            │
+│     └── .kiro/settings/mcp.json                                         │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 2: REQUIREMENTS                                │
+│                    (BA — mỗi feature/sprint)                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  BA thực hiện:                                                          │
+│                                                                         │
+│  1. Chọn workflow Spec ngay khi mở phiên                                │
+│     → "Let's build" → workflow Spec → mô tả feature bằng tiếng Việt     │
+│     → Chọn "Feature" → "Requirements-First"                             │
+│                                                                         │
+│  2. Kiro hỏi clarifying questions → BA trả lời dựa trên                 │
+│     thông tin từ khách hàng / stakeholder                               │
+│                                                                         │
+│  3. Kiro generate requirements.md (EARS notation)                       │
+│     → BA review: đủ user stories? acceptance criteria rõ?               │
+│     → Click "Analyze Requirements" nếu cần Kiro tìm gaps                │
+│                                                                         │
+│  4. BA mang requirements đi CHECK VỚI KHÁCH HÀNG                        │
+│     → Confirm scope, acceptance criteria                                │
+│     → Bổ sung nếu khách hàng có yêu cầu thêm                            │
+│                                                                         │
+│  5. BA commit requirements.md lên Git (feature branch)                  │
+│     → Tạo Merge Request "feat/[feature-name]: requirements"             │
+│     → Assign Team Leader + relevant DEVs review                         │
+│                                                                         │
+│  Output: requirements.md đã được khách hàng confirm                     │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 3: DESIGN &amp; TASK PLANNING                      │
+│                    (DEV — sau khi requirements approved)                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  DEV thực hiện:                                                         │
+│                                                                         │
+│  1. Pull branch có requirements.md đã approve                           │
+│                                                                         │
+│  2. Tiếp tục Spec workflow → Design Phase                               │
+│     → Kiro đọc requirements + steering (ke thua)                        │
+│     → Generate design.md: architecture, sequence diagrams,              │
+│       component design, error handling, testing strategy                │
+│     → DEV review &amp; iterate: "Dùng pattern X thay vì Y vì..."            │
+│                                                                         │
+│  3. Tiếp tục → Tasks Phase                                              │
+│     → Kiro generate tasks.md: discrete tasks với criteria               │
+│     → DEV review: task đủ nhỏ? có dependency đúng?                      │
+│                                                                         │
+│  4. DEV commit design.md + tasks.md lên Git                             │
+│     → Tạo Merge Request "feat/[feature]: design &amp; tasks"                │
+│     → Assign: Team Leader (review technical) + BA (review scope)        │
+│                                                                         │
+│  Review checklist cho Leader:                                           │
+│  □ Design phù hợp infrastructure constraints?                           │
+│  □ Security considerations đầy đủ?                                      │
+│  □ Performance acceptable cho load dự kiến?                             │
+│  □ Tasks có covering edge cases trong steering?                         │
+│                                                                         │
+│  Review checklist cho BA:                                               │
+│  □ Design cover hết requirements?                                       │
+│  □ Không miss acceptance criteria nào?                                  │
+│  □ User flow đúng với business logic?                                   │
+│                                                                         │
+│  Output: design.md + tasks.md đã được review &amp; approve                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 4: IMPLEMENTATION                              │
+│                    (DEV — sau design approved)                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  DEV thực hiện:                                                         │
+│                                                                         │
+│  1. Merge design branch → bắt đầu coding branch                         │
+│                                                                         │
+│  2. Execute tasks trong Kiro:                                           │
+│     → Click "Run Task" từng task (permission mode Supervised)           │
+│     → Hoặc "Run all Tasks" (Accept file changes)                        │
+│                                                                         │
+│  3. AGENT HOOKS TỰ ĐỘNG CHẠY trong quá trình coding:                    │
+│                                                                         │
+│     ┌─ PreToolUse  (write) ──────────────────────────┐                  │
+│     │ • Security Gate: check auth, validation, secrets│                 │
+│     │ • Scope Guard: chỉ sửa đúng scope requested    │                  │
+│     │ • Edge Case Reminder: check null, timeout, race │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                         ↓ (AI viết code)                                │
+│     ┌─ PostToolUse (write) ─────────────────────────┐                   │
+│     │ • Auto Build: build ngay để catch errors        │                 │
+│     │ • Standards Check: verify naming, patterns      │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                         ↓ (Task done)                                   │
+│     ┌─ PostTaskExec    ───────────────────────────┐                     │
+│     │ • Auto Test: chạy unit tests                    │                 │
+│     │ • Self Review: Kiro tự review output            │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                                                                         │
+│  4. Khi tất cả tasks hoàn thành:                                        │
+│     → DEV tạo Merge Request "feat/[feature]: implementation"            │
+│     → Attach: link đến spec files (requirements + design + tasks)       │
+│     → Assign Team Leader review code                                    │
+│                                                                         │
+│  5. Team Leader review MR:                                              │
+│     → Có thể dùng /code-reviewer subagent hỗ trợ                        │
+│     → Hooks đã catch issues → MR thường chất lượng cao hơn              │
+│     → Approve &amp; Merge                                                   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 5: CONTINUOUS IMPROVEMENT                      │
+│                    (Toàn team — ongoing)                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  • DEV phát hiện business rule mới → Tạo MR bổ sung steering            │
+│    → Team Leader review &amp; merge                                         │
+│                                                                         │
+│  • BA cập nhật requirements khi khách hàng thay đổi scope               │
+│    → Update requirements.md → Notify DEV sync tasks                     │
+│                                                                         │
+│  • Team Leader cập nhật hooks khi phát hiện pattern lỗi mới             │
+│    → Thêm hook mới → Push → Toàn team auto-apply                        │
+│                                                                         │
+│  • Sprint Retrospective: review steering effectiveness                  │
+│    → Hook nào hữu ích? Hook nào gây noise?                              │
+│    → Steering nào cần update? Business rule nào thiếu?                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="8-3-chi-tiet-trach-nhiem-tung-role">8.3 Chi tiết trách nhiệm từng role</h2>
+<h3 id="chi-tiet-trach-nhiem-tung-role">Chi tiết trách nhiệm từng Role</h3>
+<h4 id="team-leader">👑 Team Leader</h4>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Giai đoạn</th>
+<th style="text-align: left;">Hành động</th>
+<th style="text-align: left;">Trong Kiro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Setup</strong></td>
+<td data-label="Hành động" style="text-align: left;">Tạo steering, hooks, custom agents</td>
+<td data-label="Trong Kiro" style="text-align: left;">Chat: “Tạo steering cho…” + bấm <strong>Generate Steering Docs</strong> cho bộ nền tảng</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Setup</strong></td>
+<td data-label="Hành động" style="text-align: left;">Commit <code>.kiro/</code> lên Git</td>
+<td data-label="Trong Kiro" style="text-align: left;"><code>git add .kiro/ &amp;&amp; git commit</code></td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review MR requirements từ BA</td>
+<td data-label="Trong Kiro" style="text-align: left;">Đọc requirements.md</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Design</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review MR design từ DEV</td>
+<td data-label="Trong Kiro" style="text-align: left;">Đọc design.md, check constraints</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Implementation</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review code MR từ DEV</td>
+<td data-label="Trong Kiro" style="text-align: left;"><code>/code-reviewer</code> (IDE: tên file thành slash command) hoặc <strong>Kiro reviewer</strong></td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Maintain</strong></td>
+<td data-label="Hành động" style="text-align: left;">Update hooks khi cần</td>
+<td data-label="Trong Kiro" style="text-align: left;">Sửa .hook.json, push</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Maintain</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review steering MRs từ DEV</td>
+<td data-label="Trong Kiro" style="text-align: left;">Approve new business rules</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prompt mẫu cho Team Leader:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code># Setup coding standards
+Tạo steering file coding standards cho team.
+Java 17, Spring Boot 3.x, naming camelCase, architecture hexagonal,
+mỗi service cần interface, error dùng custom exception hierarchy.
+Include sample code references.
+
+# Setup security hook
+Tạo hook preToolUse write: check security trước mỗi lần viết code.
+Verify: auth check, input validation, no SQL injection, audit log,
+no hardcoded secrets. Block nếu thiếu.
+
+# Setup code review subagent
+Tạo custom subagent code-reviewer chuyên review MR.
+Check: correctness, performance (N+1, blocking IO), security,
+adherence to coding-standards.md. Chỉ cần quyền read.</code><button class="code-copy" type="button">sao chép</button></pre>
+<h4 id="ba-business-analyst">📋 BA (Business Analyst)</h4>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Giai đoạn</th>
+<th style="text-align: left;">Hành động</th>
+<th style="text-align: left;">Trong Kiro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Mô tả feature trong Spec</td>
+<td data-label="Trong Kiro" style="text-align: left;">Chọn workflow <strong>Spec</strong> lúc mở phiên, rồi mô tả</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Trả lời clarifying questions</td>
+<td data-label="Trong Kiro" style="text-align: left;">Trả lời Kiro’s questions</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review &amp; approve requirements.md</td>
+<td data-label="Trong Kiro" style="text-align: left;">Click Approve hoặc iterate</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Analyze Requirements (tìm gaps)</td>
+<td data-label="Trong Kiro" style="text-align: left;">Click “Analyze Requirements”</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Requirements</strong></td>
+<td data-label="Hành động" style="text-align: left;">Commit &amp; tạo MR</td>
+<td data-label="Trong Kiro" style="text-align: left;">Push requirements.md</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Validation</strong></td>
+<td data-label="Hành động" style="text-align: left;">Check với khách hàng</td>
+<td data-label="Trong Kiro" style="text-align: left;">Offline (mang EARS notation đi confirm)</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Design Review</strong></td>
+<td data-label="Hành động" style="text-align: left;">Verify design cover requirements</td>
+<td data-label="Trong Kiro" style="text-align: left;">Review design.md trong MR</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prompt mẫu cho BA:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code># Tạo requirements cho feature mới
+Tôi muốn xây dựng tính năng quản lý danh mục đầu tư cho khách hàng.
+Khách có thể xem portfolio hiện tại (mã CK, số lượng, giá TB, lãi/lỗ),
+lọc theo ngành/sàn, export ra Excel.
+Cần real-time price update mỗi 5 giây trong giờ giao dịch.
+Chỉ hiển thị portfolio của chính khách hàng đó (auth required).
+
+# Sau khi confirm với khách hàng, bổ sung
+Bổ sung thêm requirements: Khách hàng yêu cầu thêm tính năng
+so sánh portfolio với VN-Index. Hiển thị chart 1 tháng/3 tháng/1 năm.
+Performance metric phải là annualized return.</code><button class="code-copy" type="button">sao chép</button></pre>
+<h4 id="dev-developer">💻 DEV (Developer)</h4>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Giai đoạn</th>
+<th style="text-align: left;">Hành động</th>
+<th style="text-align: left;">Trong Kiro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Design</strong></td>
+<td data-label="Hành động" style="text-align: left;">Tạo technical design từ requirements</td>
+<td data-label="Trong Kiro" style="text-align: left;">Tiếp tục Spec → Design phase</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Design</strong></td>
+<td data-label="Hành động" style="text-align: left;">Iterate design với Kiro</td>
+<td data-label="Trong Kiro" style="text-align: left;">“Dùng Redis cache thay vì DB query”</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Tasks</strong></td>
+<td data-label="Hành động" style="text-align: left;">Generate task list</td>
+<td data-label="Trong Kiro" style="text-align: left;">Tiếp tục Spec → Tasks phase</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Tasks</strong></td>
+<td data-label="Hành động" style="text-align: left;">Commit design + tasks, tạo MR</td>
+<td data-label="Trong Kiro" style="text-align: left;">Push, assign Leader + BA</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Code</strong></td>
+<td data-label="Hành động" style="text-align: left;">Execute tasks (Kiro viết code)</td>
+<td data-label="Trong Kiro" style="text-align: left;">Click Run Task / Run all Tasks</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Code</strong></td>
+<td data-label="Hành động" style="text-align: left;">Review output (Supervised mode)</td>
+<td data-label="Trong Kiro" style="text-align: left;">Accept/Reject từng hunk</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Code</strong></td>
+<td data-label="Hành động" style="text-align: left;">Commit code, tạo MR</td>
+<td data-label="Trong Kiro" style="text-align: left;">Push, assign Leader review</td>
+</tr>
+<tr>
+<td data-label="Giai đoạn" style="text-align: left;"><strong>Maintain</strong></td>
+<td data-label="Hành động" style="text-align: left;">Phát hiện business rule mới</td>
+<td data-label="Trong Kiro" style="text-align: left;">Tạo MR bổ sung steering</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prompt mẫu cho DEV:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code># Tạo design từ requirements đã approve
+Tiếp tục design cho spec này. Requirements đã approve.
+Tôi muốn dùng: Redis cho real-time cache, WebSocket cho price push,
+PostgreSQL cho persistent data. Architecture: hexagonal.
+
+# Iterate design
+Thay đổi: dùng Server-Sent Events thay vì WebSocket
+vì infrastructure chưa support sticky sessions.
+
+# Bổ sung steering khi phát hiện rule mới
+Thêm vào business-rules.md:
+"Portfolio calculation: giá trung bình = tổng giá mua / tổng số lượng.
+Không tính phí giao dịch vào giá TB. Lãi/lỗ = (giá hiện tại - giá TB) * số lượng."</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="8-4-git-branching-strategy-khi-co-kiro">8.4 Git branching strategy khi có Kiro</h2>
+<h3 id="git-branching-strategy-voi-kiro">Git Branching Strategy với Kiro</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>main (protected)
+├── develop                                                               ┤
+│   ├── feat/portfolio-view                                               │
+│   │   ├── feat/portfolio-view/requirements  ← BA tạo, push requirements.md│
+│   │   │   └── MR → develop (Leader + DEV review)                        │
+│   │   ├── feat/portfolio-view/design        ← DEV tạo, push design.md + tasks.md│
+│   │   │   └── MR → develop (Leader + BA review)                         │
+│   │   └── feat/portfolio-view/implementation ← DEV code theo tasks      │
+│   │       └── MR → develop (Leader review code)                         │
+│                                                                         │
+│   ├── chore/update-steering                  ← DEV/Leader bổ sung steering│
+│   │   └── MR → develop (Leader review)                                  │
+│                                                                         │
+│   └── chore/update-hooks                     ← Leader thêm/sửa hooks    │
+│       └── MR → develop (merge trực tiếp hoặc team review)               │</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="8-5-checklist-review-theo-role">8.5 Checklist review theo role</h2>
+<h3 id="checklist-review-theo-role">Checklist Review theo Role</h3>
+<p><strong>Team Leader reviewing Requirements MR:</strong></p>
+<ul class="task-list tasks tasks tasks tasks tasks">
+<li class="task"><label><input data-tid="c8-0" type="checkbox"/>Requirements cover đủ scope đã thống nhất?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-1" type="checkbox"/>EARS notation đúng format?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-2" type="checkbox"/>Có acceptance criteria rõ ràng cho mỗi story?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-3" type="checkbox"/>Không conflict với business rules trong steering?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-4" type="checkbox"/>Edge cases được nêu ra?</label></li>
+</ul>
+<p><strong>BA + Leader reviewing Design MR:</strong></p>
+<ul class="task-list tasks tasks tasks tasks tasks tasks">
+<li class="task"><label><input data-tid="c8-5" type="checkbox"/>Design cover tất cả requirements?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-6" type="checkbox"/>Phù hợp infrastructure constraints (steering)?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-7" type="checkbox"/>Security considerations đầy đủ?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-8" type="checkbox"/>Error handling cho mọi failure scenarios?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-9" type="checkbox"/>Performance acceptable?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-10" type="checkbox"/>Tasks đủ chi tiết và atomic?</label></li>
+</ul>
+<p><strong>Leader reviewing Implementation MR:</strong></p>
+<ul class="task-list tasks tasks tasks tasks tasks">
+<li class="task"><label><input data-tid="c8-11" type="checkbox"/>Code pass tất cả hooks (build, test, security)?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-12" type="checkbox"/>Không sửa ngoài scope tasks?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-13" type="checkbox"/>Test coverage đạt yêu cầu?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-14" type="checkbox"/>Tuân thủ coding standards?<br/>
+</label></li>
+<li class="task"><label><input data-tid="c8-15" type="checkbox"/>Documentation updated?</label></li>
+</ul>
+</section><section class="sec"><h2 id="8-6-timeline-mau-cho-mot-feature-sprint-2-tuan">8.6 Timeline mẫu cho một feature (sprint 2 tuần)</h2>
+<h3 id="vi-du-timeline-1-feature-2-week-sprint">Ví dụ Timeline 1 Feature (2-week sprint)</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Ngày</th>
+<th style="text-align: left;">Ai</th>
+<th style="text-align: left;">Làm gì</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 1</td>
+<td data-label="Ai" style="text-align: left;">BA</td>
+<td data-label="Làm gì" style="text-align: left;">Tạo Spec, viết requirements</td>
+<td data-label="Output" style="text-align: left;">requirements.md</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 2</td>
+<td data-label="Ai" style="text-align: left;">BA</td>
+<td data-label="Làm gì" style="text-align: left;">Check với khách hàng, finalize</td>
+<td data-label="Output" style="text-align: left;">MR requirements</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 3</td>
+<td data-label="Ai" style="text-align: left;">Leader</td>
+<td data-label="Làm gì" style="text-align: left;">Review &amp; approve requirements MR</td>
+<td data-label="Output" style="text-align: left;">Merged</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 3-4</td>
+<td data-label="Ai" style="text-align: left;">DEV</td>
+<td data-label="Làm gì" style="text-align: left;">Tạo design + tasks</td>
+<td data-label="Output" style="text-align: left;">design.md, tasks.md</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 5</td>
+<td data-label="Ai" style="text-align: left;">Leader+BA</td>
+<td data-label="Làm gì" style="text-align: left;">Review design MR</td>
+<td data-label="Output" style="text-align: left;">Approved &amp; merged</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 5-9</td>
+<td data-label="Ai" style="text-align: left;">DEV</td>
+<td data-label="Làm gì" style="text-align: left;">Implementation (Kiro + hooks)</td>
+<td data-label="Output" style="text-align: left;">Source code</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 9</td>
+<td data-label="Ai" style="text-align: left;">DEV</td>
+<td data-label="Làm gì" style="text-align: left;">Tạo MR code</td>
+<td data-label="Output" style="text-align: left;">Implementation MR</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 10</td>
+<td data-label="Ai" style="text-align: left;">Leader</td>
+<td data-label="Làm gì" style="text-align: left;">Review code MR (dùng subagent)</td>
+<td data-label="Output" style="text-align: left;">Approved &amp; merged</td>
+</tr>
+<tr>
+<td data-label="Ngày" style="text-align: left;">Day 10</td>
+<td data-label="Ai" style="text-align: left;">QA</td>
+<td data-label="Làm gì" style="text-align: left;">Testing trên staging</td>
+<td data-label="Output" style="text-align: left;">Bug reports (nếu có)</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="8-7-bang-khi-nao-dung-gi">8.7 Bảng khi nào dùng gì</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tình huống</th>
+<th style="text-align: left;">Tính năng Kiro</th>
+<th style="text-align: left;">Tên chính thức phải viết đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Hỏi nhanh, explore</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Phiên <strong>Default</strong> (không chọn workflow)</td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;"><em>“Vibe session” vẫn là chữ docs dùng</em>, nhưng không còn nút gạt Vibe/Spec</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Build feature phức tạp</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Workflow <strong>Spec</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;"><code>.kiro/specs/&lt;feature&gt;/</code></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Việc nhỏ cần tài liệu hoá nhanh</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Workflow <strong>Quick Spec</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">❌ không có “Quick Plan”</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Chỉ lập kế hoạch, chưa sửa gì</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Workflow <strong>Plan</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">read-only, <strong>không sinh file spec</strong></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">AI cần biết rules của cả dự án</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Steering <code>inclusion: always</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 2</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Rules chỉ cho 1 module</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Steering <code>inclusion: fileMatch</code> + <code>fileMatchPattern</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 2</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Context nạp khi cần</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Steering <code>inclusion: manual</code> → <code>#steering:&lt;file&gt;</code> hoặc <code>/&lt;filename&gt;</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 2, 7</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Auto-lint sau khi agent lưu file</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Hook <strong><code>PostFileSave</code></strong> + <code>action.type: "command"</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">❌ <code>fileEdited</code> / <code>runCommand</code></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Security check trước khi ghi</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Hook <strong><code>PreToolUse</code></strong> + <code>action.type: "agent"</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">❌ <code>preToolUse</code> / <code>askAgent</code></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Chặn hẳn hành động nguy hiểm</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Hook <code>PreToolUse</code> / <code>UserPromptSubmit</code> / <code>PreTaskExec</code> + <strong>exit code 2</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chỉ 3 trigger này chặn được</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Test sau mỗi spec task</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Hook <strong><code>PostTaskExec</code></strong> + <code>command</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">❌ <code>postTaskExecution</code></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Truy vấn DB / Jira / GitHub thật</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">MCP server</td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;"><code>.kiro/settings/mcp.json</code> (Chương 6)</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Parallelize các việc độc lập</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Sub-agent</td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 5</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Chuyên biệt hoá agent</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Custom agent <code>.kiro/agents/&lt;tên&gt;.md</code> <strong>hoặc</strong> <code>.json</code></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 5</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Nội dung nhạy cảm, duyệt từng phần</td>
+<td data-label="Tính năng Kiro" style="text-align: left;">Permission mode <strong>Supervised</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">Chương 7</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Sửa nhiều file một mạch, vẫn hỏi trước khi chạy lệnh</td>
+<td data-label="Tính năng Kiro" style="text-align: left;"><strong>Accept file changes</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">⚠️ tên cũ <strong>Autopilot</strong>, trước IDE 1.4.154</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Task dài, đã có <code>deny</code> rule bảo vệ</td>
+<td data-label="Tính năng Kiro" style="text-align: left;"><strong>Approve for me</strong></td>
+<td data-label="Tên chính thức phải viết đúng" style="text-align: left;">model phán phần rule không phủ</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="8-8-cau-truc-thu-muc-kiro-tham-khao">8.8 Cấu trúc thư mục .kiro/ tham khảo</h2>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>.kiro/
+├── steering/
+│   ├── product.md              always — KHÔNG tự sinh; bấm "Generate Steering Docs"
+│   ├── tech.md                 như trên
+│   ├── structure.md            như trên
+│   ├── coding-standards.md     always
+│   ├── security.md             fileMatch: **/auth/**, **/api/**
+│   ├── infrastructure.md       always
+│   ├── business-rules.md       always — tích luỹ dần theo năm học
+│   ├── edge-cases.md           fileMatch: **/services/**
+│   ├── session-context.md      manual → chạy bằng /session-context
+│   └── ai-guidelines.md        always
+├── hooks/                      đuôi .json (KHÔNG phải .hook.json — legacy trước IDE 1.0)
+│   ├── security-gate.json      PreToolUse + exit code 2 để chặn
+│   ├── scope-guard.json        PreToolUse, matcher nhóm write
+│   ├── auto-build.json         PostFileSave
+│   ├── capture-context.json    UserPromptSubmit
+│   ├── session-summary.json    Stop (không phải agentStop)
+│   └── performance-review.json PostTaskExec
+├── agents/                     tên file = slash command trong IDE
+│   ├── code-reviewer.md        → /code-reviewer
+│   ├── db-expert.json
+│   └── frontend-specialist.md
+├── settings/
+│   ├── mcp.json                workspace thắng global khi trùng tên server
+│   └── permissions.yaml        capability rules: fs_write, shell, mcp…
+├── skills/                     (nếu dùng Agent Skills — xem 12-G)
+└── specs/
+    ├── &lt;feature-name&gt;/
+    │   ├── requirements.md     Feature Spec — Requirements-First
+    │   ├── design.md
+    │   └── tasks.md
+    └── &lt;bug-name&gt;/
+        └── bugfix.md           luồng Bug Fix — không có requirements.md</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="8-9-team-adoption-strategy">8.9 Team adoption strategy</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Thời gian</th>
+<th style="text-align: left;">Nội dung</th>
+<th style="text-align: left;">Cột mốc <strong>nghiệm thu được</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phase" style="text-align: left;"><strong>1. Setup</strong></td>
+<td data-label="Thời gian" style="text-align: left;">Tuần 1–2</td>
+<td data-label="Nội dung" style="text-align: left;">Cài Kiro; <strong>bấm “Generate Steering Docs”</strong> để tạo bộ <code>product/tech/structure</code> (⚠️ Kiro <strong>không tự sinh</strong>); training cơ bản</td>
+<td data-label="Cột mốc nghiệm thu được" style="text-align: left;">Mỗi người mở được 1 phiên và <strong>chỉ ra được steering nào đang áp dụng</strong></td>
+</tr>
+<tr>
+<td data-label="Phase" style="text-align: left;"><strong>2. Governance</strong></td>
+<td data-label="Thời gian" style="text-align: left;">Tuần 2–4</td>
+<td data-label="Nội dung" style="text-align: left;">Steering <code>coding-standards</code>/<code>security</code>/<code>infrastructure</code> + <strong>3 hook chính</strong></td>
+<td data-label="Cột mốc nghiệm thu được" style="text-align: left;">Tạo cố ý 1 file sai chuẩn → hook <strong>báo hoặc chặn thật</strong> (không phải “hy vọng là chạy”)</td>
+</tr>
+<tr>
+<td data-label="Phase" style="text-align: left;"><strong>3. Optimization</strong></td>
+<td data-label="Thời gian" style="text-align: left;">Tuần 4–8</td>
+<td data-label="Nội dung" style="text-align: left;">Steering điều kiện (<code>fileMatch</code>, <code>auto</code>), tích luỹ business rules, template Spec, MCP</td>
+<td data-label="Cột mốc nghiệm thu được" style="text-align: left;">Đo: số lỗi bắt được ở hook <strong>trước</strong> khi vào MR</td>
+</tr>
+<tr>
+<td data-label="Phase" style="text-align: left;"><strong>4. Scale</strong></td>
+<td data-label="Thời gian" style="text-align: left;">Tuần 8+</td>
+<td data-label="Nội dung" style="text-align: left;">Quy trình đủ checkpoint; cấu hình dùng chung qua <strong>Enterprise Management / managed settings</strong>; thư viện hook đa dự án</td>
+<td data-label="Cột mốc nghiệm thu được" style="text-align: left;">Onboarding người mới ≤ 1 ngày nhờ <code>.kiro/</code> nằm trong repo</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong>Hai chỗ tài liệu gốc dùng từ không khớp tài liệu Kiro:</strong> <em>“team steering via <strong>MDM</strong>”</em> — Kiro gọi cơ chế quản lý tập trung là <strong>Enterprise Management / managed settings</strong> (MDM là khái niệm quản lý thiết bị, người đọc sẽ hiểu sai). Và <strong>“Full AI-DLC”</strong> là thuật ngữ tiếp thị — <strong>không</strong> đưa vào văn bản hành chính của nhà trường.</p>
+<p>📌 <strong>Adoption chết vì credit, không chết vì tính năng.</strong> Hãy đo từ hoá đơn của một sprint thật (metering tới <strong>0,01 credit</strong>, <strong>không cộng dồn</strong>, cảnh báo ở <strong>80%/100%</strong>) rồi mới nhân cho số người — Chương 1.4 và 12-B.</p>
+<hr/>
+</section><section class="sec"><h2 id="8-10-dieu-phoi-cap-to-chuc-khi-nhieu-nguoi-cung-dung-mot-ho-so">8.10 Điều phối cấp tổ chức (khi nhiều người cùng dùng một hồ sơ)</h2>
+<p>✅ Các khối sau có thật trong tài liệu Kiro Enterprise (mục lục <code>kiro.dev/llms.txt</code>, 07-12-2026). <strong>Chỉ nêu tên cơ chế — trước khi cam kết trong hồ sơ, phải đọc trang gốc và kiểm tra xem gói/tài khoản của đơn vị có mở được không.</strong></p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Nhu cầu</th>
+<th style="text-align: left;">Cơ chế Kiro</th>
+<th style="text-align: left;">Trang cần đọc trước khi ghi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Kiểm soát mức tiêu của từng người/nhóm</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>credit pooling</strong> + <em>manage usage limits</em> (user / group / profile)</td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/enterprise/credit-pooling/manage-usage-limits.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Biết pool sắp cạn</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>Monitor usage</strong> — mức dùng và dự báo hết</td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/enterprise/credit-pooling/monitor-usage.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Bắt cả team dùng chung steering/settings</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>Enterprise Management</strong> — publish thay đổi settings, xác nhận developer đã nhận</td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/enterprise/enterprise-management/getting-started.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Audit: ai prompt gì, dùng gì</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>Monitoring and tracking</strong> — dashboard, user activity reports, <strong>prompt logs</strong></td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/enterprise/monitor-and-track.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Kiểm server MCP được phép kết nối</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>MCP registry</strong> (IAM Identity Center) — entry của registry tự cấp OAuth</td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/mcp/registry.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Bắt buộc HTTPS / TLS inspection</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;">ghi rõ trong phần enterprise settings</td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;"><code>/docs/enterprise/settings.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhu cầu" style="text-align: left;">Tự review MR bằng agent</td>
+<td data-label="Cơ chế Kiro" style="text-align: left;"><strong>Kiro reviewer</strong> — trạng thái <strong>Preview</strong></td>
+<td data-label="Trang cần đọc trước khi ghi" style="text-align: left;">trang changelog + trang reviewer</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong>Ba điều không được khẳng định khi chưa có văn bản:</strong> (1) <strong>không có trần/quota spec nào được công bố</strong>; (2) <strong>không có tài liệu nào cho BYOK model</strong> — API key <code>ksk_…</code> là cho CI/headless trên CLI, không phải “tự trả tiền model”; (3) tính <strong>Plan / seat / khu vực</strong> thay đổi theo thời điểm → kiểm tra <code>kiro.dev/pricing</code> <strong>lúc lập hồ sơ</strong>, không lấy số trong sổ tay.</p>
+<p>📌 <strong><code>Kiro reviewer</code> vẫn là Preview</strong> → với hồ sơ sư phạm, xem nó là <strong>bản nháp thứ hai</strong>, người ký vẫn là giáo viên (AGENTS.md mục 4.5).</p>
+</section><section class="sec"><h2 id="8-11-ban-dich-sang-boi-canh-to-chuyen-mon-pho-thong-viet-nam">8.11 Bản dịch sang bối cảnh Tổ chuyên môn phổ thông Việt Nam</h2>
+<p>Sơ đồ 8.2 nói theo ngôn ngữ công nghệ phần mềm. Với một tổ chuyên môn, vai trò tương đương:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Vai trong 8.1</th>
+<th style="text-align: left;">Ai trong trường</th>
+<th style="text-align: left;">Artefact thật</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Vai trong 8.1" style="text-align: left;"><strong>Team Leader</strong></td>
+<td data-label="Ai trong trường" style="text-align: left;"><strong>Tổ trưởng chuyên môn</strong></td>
+<td data-label="Artefact thật" style="text-align: left;"><code>.kiro/steering/</code> của cả tổ (thể thức văn bản, căn cứ pháp lý, quy ước đặt tên hồ sơ), hook chặn sai thể thức</td>
+</tr>
+<tr>
+<td data-label="Vai trong 8.1" style="text-align: left;"><strong>BA</strong></td>
+<td data-label="Ai trong trường" style="text-align: left;">Giáo viên <strong>ra đề / chủ nhiệm</strong></td>
+<td data-label="Artefact thật" style="text-align: left;"><code>requirements.md</code> = ma trận + đặc tả + yêu cầu cần đạt đã duyệt với tổ</td>
+</tr>
+<tr>
+<td data-label="Vai trong 8.1" style="text-align: left;"><strong>DEV</strong></td>
+<td data-label="Ai trong trường" style="text-align: left;">Giáo viên <strong>soạn bài / làm học liệu</strong></td>
+<td data-label="Artefact thật" style="text-align: left;"><code>design.md</code> = kế hoạch bài dạy (4 hoạt động theo CV 5512), <code>tasks.md</code> = các file cần tạo</td>
+</tr>
+<tr>
+<td data-label="Vai trong 8.1" style="text-align: left;"><strong>QA</strong></td>
+<td data-label="Ai trong trường" style="text-align: left;">Người <strong>thẩm định</strong> trong sinh hoạt tổ</td>
+<td data-label="Artefact thật" style="text-align: left;">Nhận xét trên bản in, đối chiếu rubric đã công bố</td>
+</tr>
+<tr>
+<td data-label="Vai trong 8.1" style="text-align: left;"><strong>MR review</strong></td>
+<td data-label="Ai trong trường" style="text-align: left;"><strong>Sinh hoạt chuyên môn</strong></td>
+<td data-label="Artefact thật" style="text-align: left;">Mỗi học kỳ ≥ 1 buổi đọc chéo kế hoạch bài dạy trên repo</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 <strong>Git ở đây để làm gì, nói thẳng:</strong> để <strong>không mất bản</strong>, để <strong>nhìn lại được ai sửa gì lúc nào</strong>, và để <strong>tái sử dụng năm sau</strong>. Không cần <code>main</code>/<code>develop</code> hai tầng như 8.4 — với tổ 5–10 giáo viên, đủ là:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>chinh (protected — bản đã duyệt để in/dùng)
+├── soan/&lt;ten-bai&gt;          giáo viên soạn, Kiro sinh
+│   └── yeu cau gop y → merge vào chinh sau sinh ho to
+├── ho-so-dinh-ky/&lt;thang&gt;   de kiem tra + dap an + rubric
+└── dao-tao/&lt;nam-hoc&gt;       ban da "dong bang" de nam sau tai su dung</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ <strong>Dữ liệu học sinh không vào repo.</strong> Trước khi commit, kiểm tra file không chứa họ tên/SĐT/ảnh định danh — chuyển thành <code>HS01</code>, <code>HS02</code>… (Luật Bảo vệ dữ liệu cá nhân <code>91/2025/QH15</code>, AGENTS.md mục 2). Một hook <code>PreToolUse</code> matcher <code>write</code> + exit code 2 chặn file chứa cột họ tên là cách <strong>cưỡng chế</strong> tốt hơn lời nhắc.</p>
+</section><section class="sec"><h2 id="8-12-checklist-van-hanh-theo-vai-tro">8.12 Checklist vận hành theo vai trò</h2>
+<p><strong>Tổ trưởng / Team Leader</strong> - ✅ Bộ steering nền tảng + steering chuyên môn đã commit, đã có người khác dùng thử - ✅ 3 hook chính <strong>cháy thật</strong> (kiểm chứng bằng cách cố tình làm sai) - ✅ Ai cũng biết permission mode mình đang ở đâu và đổi thế nào - ✅ Quy ước branch + quy ước <strong>không commit dữ liệu cá nhân học sinh</strong> - ✅ Đầu mỗi học kỳ rà: hook nào gây nhiễu → tắt; steering nào thiếu → bổ sung</p>
+<p><strong>Giáo viên ra đề (BA)</strong> - ✅ Yêu cầu cần đạt lấy từ <code>01_Phap_Ly_Chuan_Bo_GDDT/</code>, không tự chế ngoài chương trình - ✅ Ma trận/đặc tả <strong>duyệt xong mới</strong> sinh đề (đừng để Kiro “thử luôn đề”) - ✅ Rubric 0,25đ <strong>công bố cho học sinh trước khi làm bài</strong> - ✅ Đưa requirements đi xác nhận với tổ trước khi chạy tasks</p>
+<p><strong>Giáo viên soạn bài (DEV)</strong> - ✅ Design bám 4 hoạt động (Khởi động – Hình thành kiến thức – Luyện tập – Vận dụng, CV 5512) - ✅ <code>Run all Tasks</code> chỉ chạy task <strong>required chưa xong</strong> — đừng tưởng nó làm lại tất cả - ✅ Nội dung nhạy cảm (đáp án, học sinh) → <strong>Supervised</strong>, duyệt từng hunk - ✅ Sau mỗi tiết dạy: 2 câu phản tư → ghi vào <code>SO_TAY_TRI_THUC_SU_PHAM.md</code></p>
+<p><strong>Cả tổ</strong> - ✅ Artefact nằm trong repo → kế hoạch/đặc tả là <strong>tài liệu chung</strong>, không phải file cá nhân - ✅ Mỗi cuối kỳ: xuất phiên bản <code>.md</code> của các phiên quan trọng để làm bằng chứng chuyên môn - ✅ Không ghi số hiệu văn bản chưa kiểm chứng (Chương 9) — <strong>một số hiệu sai phá cả hồ sơ</strong></p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-7.html"><small>← Trang trước · Chương 7</small>Chương 7 — Làm việc hàng ngày</a><a class="next" href="chuong-9.html"><small>Chương 9 · Trang tiếp →</small>Chương 9 — Nhật ký đối chiếu nguồn</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

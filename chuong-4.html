@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGENT HOOKS: biến thói quen thành dây chuyền tự động · Chương 4 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Agent hooks là trigger tự động thực thi agent prompts hoặc shell commands khi events cụ thể xảy ra. Loại bỏ nhu cầu yêu cầu thủ công các task routine.">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-4.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html" aria-current="page">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">04</span><p class="ch-eyebrow">Chương 4 · Hooks — dây chuyền tự động</p><h1>AGENT HOOKS: biến thói quen thành dây chuyền tự động</h1><p class="ch-lead">Agent hooks là trigger tự động thực thi agent prompts hoặc shell commands khi events cụ thể xảy ra. Loại bỏ nhu cầu yêu cầu thủ công các task routine.</p><ul class="ch-meta"><li><b>8</b>mục</li><li><b>7</b>bảng</li><li><b>5</b>hộp lưu ý</li><li><b>15</b>khối mã</li><li><b>1</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#4-1-ban-chat-hook-khac-gi-phim-tat-va-khac-gi-ci" class="lvl2">4.1 Bản chất hook — khác gì phím tắt và khác gì CI</a><ul><li><a href="#khai-niem">Khái niệm</a></li></ul></li><li><a href="#4-2-cac-loai-trigger-bang-day-du-da-doi-chieu-ten-chinh-thuc" class="lvl2">4.2 Các loại trigger (bảng đầy đủ, đã đối chiếu tên chính thức)</a><ul><li><a href="#matcher-xet-tren-cai-gi-va-trigger-nao-chan-duoc">Matcher xét trên cái gì, và trigger nào chặn được</a></li><li><a href="#bang-anh-xa-ten-trigger-cu-moi-khi-doc-ho-so-du-an-viet-tu-ide-0-x">Bảng ánh xạ tên trigger cũ → mới (khi đọc hồ sơ/dự án viết từ…</a></li></ul></li><li><a href="#4-3-hook-actions-va-cach-chon-tool-bi-anh-huong" class="lvl2">4.3 Hook actions và cách chọn tool bị ảnh hưởng</a><ul><li><a href="#hai-loai-action-ten-dung">Hai loại action (tên đúng)</a></li><li><a href="#tool-selector-viet-gi-trong-matcher">Tool selector — viết gì trong matcher</a></li></ul></li><li><a href="#4-4-cau-truc-file-hook-va-tung-truong" class="lvl2">4.4 Cấu trúc file hook và từng trường</a><ul><li><a href="#duong-dan-ten-file">Đường dẫn &amp; tên file</a></li><li><a href="#schema-day-du-dung-ten-truong">Schema đầy đủ (đúng tên trường)</a></li></ul></li><li><a href="#4-5-thuc-hanh-tao-hook-bang-ngon-ngu-tu-nhien-theo-tung-loai" class="lvl2">4.5 Thực hành: tạo hook bằng ngôn ngữ tự nhiên theo từng loại</a><ul><li><a href="#cach-tao-hook">Cách tạo Hook</a></li><li><a href="#prompt-mau-theo-loai-hook">Prompt mẫu theo loại Hook</a></li><li><a href="#output-mau-hook-duoc-generate-dung-schema-hien-hanh">Output mẫu — Hook được generate đúng schema hiện hành</a></li></ul></li><li><a href="#4-6-use-case-auto-verify-code-sau-moi-lan-luu" class="lvl2">4.6 Use case: auto-verify code sau mỗi lần lưu</a><ul></ul></li><li><a href="#4-7-sua-loi-hook-khong-trigger" class="lvl2">4.7 Sửa lỗi: hook không trigger</a><ul></ul></li><li><a href="#4-8-checklist-hooks" class="lvl2">4.8 Checklist Hooks</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>trigger</strong> và <strong>matcher</strong> (hai mảnh của mọi hook) → <a class="term-ref" href="chuong-11.html#11-e-7-trigger-va-matcher" title="Mở mục giải thích: 11-E.7">11-E.7</a> · <strong>tool selector / capability</strong> → <a class="term-ref" href="chuong-11.html#11-b-3-capability-based-permissions" title="Mở mục giải thích: 11-B.3">11-B.3</a> và 12-D.4 · <strong>stdin / stdout / exit code</strong> → <a class="term-ref" href="chuong-11.html#11-e-8-stdin-stdout-exit-code-va-shell-command" title="Mở mục giải thích: 11-E.8">11-E.8</a> · <strong>shell command</strong> → <a class="term-ref" href="chuong-11.html#11-e-8-stdin-stdout-exit-code-va-shell-command" title="Mở mục giải thích: 11-E.8">11-E.8</a> · <strong>credits</strong> → <a class="term-ref" href="chuong-1.html#1-4-gia-credit-va-gioi-han-theo-goi-so-lieu-kiem-chung-07-12-2026" title="Mở mục giải thích: 1.4">1.4</a> và 12-B · <strong>lint / format / CI</strong> → <a class="term-ref" href="chuong-11.html#11-e-2-headless-ci-chay-agent" title="Mở mục giải thích: 11-E.2">11-E.2</a> · <strong>sơ đồ file hook</strong> (<code>.json</code> / <code>.hook.json</code> / <code>.kiro.hook</code>) → <a class="term-ref" href="chuong-12.html#12-d-5-kiro-hooks-json-hook-json-kiro-hook-hook-trong-agent" title="Mở mục giải thích: 12-D.5">12-D.5</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="4-1-ban-chat-hook-khac-gi-phim-tat-va-khac-gi-ci">4.1 Bản chất hook — khác gì phím tắt và khác gì CI</h2>
+<h3 id="khai-niem">Khái niệm</h3>
+<p>Agent hooks là trigger tự động thực thi agent prompts hoặc shell commands khi events cụ thể xảy ra. Loại bỏ nhu cầu yêu cầu thủ công các task routine.</p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>🧭 <strong>Định vị cho nhanh (nói với đồng nghiệp)</strong>: - <strong>Phím tắt</strong> = người bấm, chạy khi người nhớ bấm. <strong>Hook</strong> = chạy khi <em>sự kiện</em> xảy ra, không cần ai nhớ. - <strong>CI/CD</strong> = kiểm tra <em>sau khi code đã push</em>, ở máy chủ khác, chi phí tính theo phút máy. <strong>Hook</strong> = kiểm tra <em>ngay trong phiên</em>, trên máy bạn, và <strong>có thể chặn trước khi agent kịp viết sai</strong> (<code>PreToolUse</code>). - <strong>Steering</strong> = “luật” (AI nên làm gì). <strong>Hook</strong> = “cảnh sát + dây chuyền” (tự động kiểm tra khi có biến cố). Steering không đảm bảo chạy; hook thì chạy chắc.</p>
+</div></aside>
+<p>⚠️ <strong>Hai hệ quả an toàn phải nói rõ với team trước khi bật hook</strong> (✅ nguồn chính thức): 1. <strong>Shell-command hooks chạy KHÔNG hỏi duyệt</strong>: tài liệu ghi hành vi là <em>“activates automatically - no manual prompting needed”</em> → một hook độc hại trong <code>.kiro/hooks/</code> = lệnh tuỳ ý trên máy bạn. <strong>Vì vậy: <code>.kiro/hooks/</code> phải được review như code production, không phải tài liệu.</strong> 2. <strong>Agent-prompt hooks TIÊU credit</strong> (mỗi lần fire là một vòng agent mới); <strong>command hooks thì không</strong>. Hook fire theo <code>PostFileSave</code> + bạn lưu file 200 lần/ngày = 200 vòng agent. Xem cách chọn loại ở 4.3.</p>
+</section><section class="sec"><h2 id="4-2-cac-loai-trigger-bang-day-du-da-doi-chieu-ten-chinh-thuc">4.2 Các loại trigger (bảng đầy đủ, đã đối chiếu tên chính thức)</h2>
+<p>❌ <strong>Tài liệu gốc dùng tên sai/không đầy đủ.</strong> Bảng dưới là <strong>danh sách chính thức hiện hành</strong> (nguồn: kiro.dev/docs/hooks/ và kiro.dev/docs/hooks/types/, kiểm tra 07-12-2026). Cột “chuỗi JSON” là giá trị viết trong <code>trigger</code>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Nhóm</th>
+<th style="text-align: left;">Trigger (tên chính thức)</th>
+<th style="text-align: left;">Chuỗi JSON</th>
+<th style="text-align: left;">Khi nào chạy</th>
+<th style="text-align: left;">Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><strong>Phiên &amp; hội thoại</strong></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Prompt Submit</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>UserPromptSubmit</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi user gửi prompt</td>
+<td data-label="Use case" style="text-align: left;">Thêm context; <strong>chặn</strong> prompt ngoài phạm vi (CLI 3.7+)</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Agent Stop</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>Stop</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi agent kết thúc một turn</td>
+<td data-label="Use case" style="text-align: left;">Review code, format, compile</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Session Start</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>SessionStart</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi phiên mới bắt đầu</td>
+<td data-label="Use case" style="text-align: left;">Nạp trạng thái công việc, nhắc quy ước</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Session End</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>SessionEnd</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi phiên kết thúc</td>
+<td data-label="Use case" style="text-align: left;">Tóm tắt, ghi <code>session-context.md</code></td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Subagent Stop</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>SubagentStop</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi <strong>subagent</strong> dừng</td>
+<td data-label="Use case" style="text-align: left;">Kiểm tra kết quả subagent — ⚠️ <strong>CLI V3 only</strong></td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Pre / Post Compaction</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PreCompact</code>, <code>PostCompact</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Trước/sau khi nén context</td>
+<td data-label="Use case" style="text-align: left;">Cứu ngữ cảnh quan trọng trước khi bị tóm tắt — IDE 1.4.121+/CLI 3.1.0+</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><strong>Tool</strong></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Pre Tool Use</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PreToolUse</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;"><strong>Trước</strong> khi agent gọi tool</td>
+<td data-label="Use case" style="text-align: left;">Security gate, scope guard (chặn trước khi hỏng)</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Permission Request</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PermissionRequest</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Khi đang có hộp thoại xin duyệt</td>
+<td data-label="Use case" style="text-align: left;">Tự trả lời bằng script — <strong>không</strong> thắng được <code>deny</code> của policy; IDE 1.4.236+/CLI 3.4.0+</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Post Tool Use</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PostToolUse</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;"><strong>Sau</strong> khi agent gọi tool</td>
+<td data-label="Use case" style="text-align: left;">Auto-test, lint, verify</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><strong>File</strong></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">File Create</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PostFileCreate</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Agent <strong>tạo</strong> file mới</td>
+<td data-label="Use case" style="text-align: left;">Generate boilerplate, thêm header</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">File Save</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PostFileSave</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Agent <strong>sửa/lưu</strong> file</td>
+<td data-label="Use case" style="text-align: left;">Lint, format, cập nhật tài liệu</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">File Delete</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PostFileDelete</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Agent <strong>xoá</strong> file</td>
+<td data-label="Use case" style="text-align: left;">Dọn tham chiếu tới file đã mất</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><strong>Spec task</strong></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Pre Task Execution</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PreTaskExec</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Trước một spec task</td>
+<td data-label="Use case" style="text-align: left;">Validate điều kiện đầu — <strong>chặn được</strong></td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Post Task Execution</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>PostTaskExec</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Sau một spec task</td>
+<td data-label="Use case" style="text-align: left;">Test, format, thông báo</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><strong>Người dùng</strong></td>
+<td data-label="Trigger (tên chính thức)" style="text-align: left;">Manual</td>
+<td data-label="Chuỗi JSON" style="text-align: left;"><code>Manual</code></td>
+<td data-label="Khi nào chạy" style="text-align: left;">Bạn chủ động gọi</td>
+<td data-label="Use case" style="text-align: left;">⚠️ xem ghi chú dưới — <strong>không tạo mới được trong IDE</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Toàn bộ chuỗi JSON trên đã xác nhận</strong> tại kiro.dev/docs/ide/whats-new-v1/hooks.md (bảng “Available triggers”, kiểm tra 07-12-2026). Lưu ý tên <strong>không</strong> đối xứng: file/task triggers đều mang tiền tố <strong><code>Post</code></strong> (<code>PostFileCreate</code>, <code>PostFileSave</code>, <code>PostFileDelete</code>) trừ <code>PreTaskExec</code>; còn <code>PreToolUse</code>/<code>PostToolUse</code> thì giữ nguyên.</p>
+<p>⚠️ <strong><code>Manual</code> có bề mặt rất hẹp</strong>: IDE <strong>không tạo được</strong> hook Manual trong schema v1 — <em>“You can’t create a new Manual-trigger Hook in the v1 schema”</em>; hook <code>userTriggered</code> cũ vẫn chạy nhưng bị dán nhãn <strong>legacy</strong>. CLI V3 <strong>nhận diện và liệt kê</strong> <code>Manual</code> nhưng <strong><code>/hooks</code> không có lệnh gọi</strong>. Web thì chọn được <strong>Manual</strong> khi tạo hook ở <strong>Agent Config &gt; Hooks</strong>. ✅ <strong>Thay thế chính thức cho “workflow gọi khi cần”</strong>: tạo <strong>steering file <code>inclusion: manual</code></strong> trong <code>.kiro/steering/</code> → chạy như <strong><code>/&lt;filename&gt;</code> slash command</strong>.</p>
+<h3 id="matcher-xet-tren-cai-gi-va-trigger-nao-chan-duoc">Matcher xét trên cái gì, và trigger nào chặn được</h3>
+<p>✅ Bảng IDE v1 (nguồn: kiro.dev/docs/ide/whats-new-v1/hooks.md):</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Trigger</th>
+<th style="text-align: left;"><code>matcher</code> so khớp</th>
+<th style="text-align: center;">Chặn được?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>SessionStart</code></td>
+<td data-label="matcher so khớp" style="text-align: left;">—</td>
+<td data-label="Chặn được?" style="text-align: center;">No</td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>Stop</code></td>
+<td data-label="matcher so khớp" style="text-align: left;">—</td>
+<td data-label="Chặn được?" style="text-align: center;">No</td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>UserPromptSubmit</code></td>
+<td data-label="matcher so khớp" style="text-align: left;"><strong>nội dung prompt</strong></td>
+<td data-label="Chặn được?" style="text-align: center;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>PreTaskExec</code></td>
+<td data-label="matcher so khớp" style="text-align: left;">—</td>
+<td data-label="Chặn được?" style="text-align: center;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>PostTaskExec</code></td>
+<td data-label="matcher so khớp" style="text-align: left;">—</td>
+<td data-label="Chặn được?" style="text-align: center;">No</td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>PreToolUse</code></td>
+<td data-label="matcher so khớp" style="text-align: left;"><strong>tên tool</strong></td>
+<td data-label="Chặn được?" style="text-align: center;"><strong>Yes</strong></td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>PostToolUse</code></td>
+<td data-label="matcher so khớp" style="text-align: left;">tên tool</td>
+<td data-label="Chặn được?" style="text-align: center;">No</td>
+</tr>
+<tr>
+<td data-label="Trigger" style="text-align: left;"><code>PostFileCreate</code> / <code>PostFileSave</code> / <code>PostFileDelete</code></td>
+<td data-label="matcher so khớp" style="text-align: left;"><strong>đường dẫn file</strong></td>
+<td data-label="Chặn được?" style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Quy tắc chặn (nguyên văn ý nghĩa):</strong> command action <strong>exit code 2</strong> mới chặn được event, và <strong>chỉ</strong> trên <code>PreToolUse</code>, <code>UserPromptSubmit</code>, <code>PreTaskExec</code>. <em>“Any other non-zero exit code is treated as an error, not a block.”</em> → Ví dụ chính thức: <strong>chặn ghi file <code>*.env</code></strong>.</p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>🧠 <strong>Hệ quả thiết kế quan trọng:</strong> hook <strong>sau</strong> hành động (<code>PostToolUse</code>, <code>PostFileSave</code>, <code>PostTaskExec</code>) <strong>không hoàn tác được</strong> — bạn chỉ có thể <strong>báo lỗi để agent sửa tiếp</strong>. Muốn <strong>ngăn</strong> thì phải đặt gate ở <strong><code>Pre*</code></strong> hoặc <strong><code>UserPromptSubmit</code></strong>.</p>
+</div></aside>
+<p>🚫 <strong>Hai trigger KHÔNG tồn tại</strong> dù nhiều bản hướng dẫn trên mạng ghi: ❌ <code>fileEdited</code> (đúng là <strong>File Save / <code>PostFileSave</code></strong>), ❌ trigger kiểu <em>“new workspace / onboarding”</em> (gần nhất là <code>SessionStart</code>).</p>
+<p>📌 <strong>Bẫy mà tài liệu gốc bỏ sót</strong> (✅ nguyên văn): <em>“File triggers respond only to changes made by <strong>the agent</strong>. Manual editor changes do <strong>not</strong> trigger File Create, File Save, or File Delete hooks.”</em> → Nếu bạn tự sửa file bằng editor, hook file <strong>không chạy</strong>. Muốn chặn lỗi khi người tự lưu thì vẫn phải dùng lint/format của editor hoặc CI.</p>
+<h3 id="bang-anh-xa-ten-trigger-cu-moi-khi-doc-ho-so-du-an-viet-tu-ide-0-x">Bảng ánh xạ tên trigger cũ → mới (khi đọc hồ sơ/dự án viết từ IDE 0.x)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tên cũ (<code>when.type</code>)</th>
+<th style="text-align: left;">Tên v1</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Tên cũ</th>
+<th style="text-align: left;">Tên v1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>agentSpawn</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>SessionStart</code></td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"><code>fileCreated</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PostFileCreate</code></td>
+</tr>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>agentStop</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>Stop</code></td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"><code>fileEdited</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PostFileSave</code></td>
+</tr>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>promptSubmit</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>UserPromptSubmit</code></td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"><code>fileDeleted</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PostFileDelete</code></td>
+</tr>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>preToolUse</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PreToolUse</code></td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"><code>preTaskExecution</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PreTaskExec</code></td>
+</tr>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>postToolUse</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PostToolUse</code></td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"><code>postTaskExecution</code></td>
+<td data-label="Tên v1" style="text-align: left;"><code>PostTaskExec</code></td>
+</tr>
+<tr>
+<td data-label="Tên cũ ( when.type )" style="text-align: left;"><code>userTriggered</code></td>
+<td data-label="Tên v1" style="text-align: left;">❌ không có tương đương v1</td>
+<td style="text-align: left;"></td>
+<td data-label="Tên cũ" style="text-align: left;"></td>
+<td data-label="Tên v1" style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ Regex chuyển nguyên vẹn; cấu trúc cũ <strong><code>when</code>/<code>then</code></strong> → mới <strong><code>trigger</code>/<code>matcher</code>/<code>action</code></strong>. <strong>IDE migrate giúp</strong>: mở <strong>Agent Hooks panel</strong> → bấm <strong>upgrade badge</strong> trên từng hook legacy. (CLI 2.x: <code>/upgrade-agent</code>.)</p>
+<p>📌 <strong>Hook không phải có mặt ở mọi nơi</strong>: Web chỉ có <em>Prompt Submit, Agent Stop, Session Start, Pre/Post Tool Use</em>; <strong>Mobile không có hooks</strong>; một số trigger (file, task) chỉ IDE + CLI V3.</p>
+</section><section class="sec"><h2 id="4-3-hook-actions-va-cach-chon-tool-bi-anh-huong">4.3 Hook actions và cách chọn tool bị ảnh hưởng</h2>
+<h3 id="hai-loai-action-ten-dung">Hai loại action (tên đúng)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><code>action.type</code></th>
+<th style="text-align: left;">Trường nội dung kèm theo</th>
+<th style="text-align: left;">Chi phí</th>
+<th style="text-align: left;">Dùng khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="action.type" style="text-align: left;"><code>"agent"</code></td>
+<td data-label="Trường nội dung kèm theo" style="text-align: left;"><code>action.prompt</code></td>
+<td data-label="Chi phí" style="text-align: left;">⚠️ <strong>tiêu credit</strong> (chạy một vòng agent mới)</td>
+<td data-label="Dùng khi" style="text-align: left;">Cần <em>suy nghĩ</em>: review logic, kiểm tra nghiệp vụ, viết tiếp tài liệu</td>
+</tr>
+<tr>
+<td data-label="action.type" style="text-align: left;"><code>"command"</code></td>
+<td data-label="Trường nội dung kèm theo" style="text-align: left;"><code>action.command</code></td>
+<td data-label="Chi phí" style="text-align: left;">Không tiêu credit</td>
+<td data-label="Dùng khi" style="text-align: left;">Cần <em>máy làm</em>: <code>npm run lint</code>, <code>pytest</code>, <code>git diff</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ Nguyên văn schema: <em>“<code>hooks[].action.type</code> … <code>"command"</code> (shell command) or <code>"agent"</code> (inject prompt)”</em>. ❌ <strong>Sửa tài liệu gốc</strong>: tên <code>askAgent</code> và <code>runCommand</code> <strong>không phải</strong> giá trị của schema.</p>
+<p>🧪 <strong>Dữ liệu hook nhận được</strong>: event JSON được đưa vào <strong>STDIN</strong> của command → viết script phân tích file nào vừa bị sửa, diff ra sao, rồi quyết định thoát 0/không 0.</p>
+<h3 id="tool-selector-viet-gi-trong-matcher">Tool selector — viết gì trong <code>matcher</code></h3>
+<p>Tài liệu chính thức chia <strong>hai namespace khác nhau</strong>, hay bị nhầm:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Dùng trong</th>
+<th style="text-align: left;">Giá trị hợp lệ</th>
+<th style="text-align: left;">Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Dùng trong" style="text-align: left;"><strong><code>matcher</code> của hook</strong> (Pre/Post Tool Use)</td>
+<td data-label="Giá trị hợp lệ" style="text-align: left;">tool ID chính xác · <strong>category</strong>: <code>read</code>, <code>write</code>, <code>shell</code>, <code>web</code>, <code>spec</code>, <code>subagent</code>, <code>context</code> · <strong>source selector</strong>: <code>@builtin</code>, <code>@mcp</code>, <code>@powers</code>, <code>@&lt;server&gt;</code>, <code>@&lt;server&gt;/&lt;tool&gt;</code> · <strong>regex</strong> · wildcard <code>*</code>/<code>?</code> (chỉ file JSON — <em>editor của IDE từ chối</em>)</td>
+<td data-label="Ví dụ" style="text-align: left;"><code>"write"</code> · <code>"@mcp"</code> · <code>"^mcp_git_status$"</code> · <code>"mcp_git_*"</code></td>
+</tr>
+<tr>
+<td data-label="Dùng trong" style="text-align: left;"><strong><code>permissions</code></strong> (file <code>permissions.yaml</code>)</td>
+<td data-label="Giá trị hợp lệ" style="text-align: left;"><strong>capability</strong> + <strong>glob</strong>, không phải regex: <code>fs_read</code>, <code>fs_write</code>, <code>shell</code>, <code>web_fetch</code>, <code>web_search</code>, <code>mcp</code>, <code>subagent</code>, <code>skill</code>, <code>power</code>, <code>context</code>, <code>diagnostics</code>, <code>sandbox_network</code> + meta <code>all</code>/<code>builtin</code>/<code>filesystem</code>; effect <code>allow</code>/<code>ask</code>/<code>deny</code></td>
+<td data-label="Ví dụ" style="text-align: left;"><code>fs_write</code> + <code>**/*.ts</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong>Ba lỗi chết người khi copy ví dụ trên mạng:</strong> 1. ❌ <code>@mcp.*sql.*</code> <strong>không khớp gì cả</strong> — regex của hook chạy trên <strong>ID đã làm sạch, không có <code>@</code></strong>. Dạng đúng: <strong><code>mcp_.*sql.*</code></strong> hoặc <code>@&lt;server&gt;</code>. 2. ❌ <code>fs_read</code> / <code>grep</code> <strong>không phải</strong> tool ID hay category cho hook (đó là <em>capability</em> của permissions). Muốn bắt tool đọc file: dùng category <strong><code>read</code></strong> hoặc ID <strong><code>read_file</code> / <code>grep_search</code></strong>. 3. ❌ Với <strong>file events</strong>, <code>matcher</code> là <strong>regex trên đường dẫn</strong>, <strong>không phải glob</strong> → <code>"**/*.ts"</code> <strong>sai</strong> cho <code>File Save</code>; hãy dùng <code>".*\\.ts$"</code>. (Glob <code>**/*.ts</code> chỉ đúng trong <code>permissions.match</code>.) 4. ✅ Muốn khớp <strong>chính xác</strong> thì <strong>neo regex</strong>: <code>^...$</code>.</p>
+<p>🔎 <strong>ID tool MCP có dạng</strong> <code>mcp_&lt;server&gt;_&lt;tool&gt;</code> (chữ thường, đã làm sạch); tên tool <strong>dài quá 64 ký tự (tính cả prefix)</strong> hoặc <strong>description rỗng / vượt 10.000 ký tự</strong> sẽ <strong>không pass validate</strong> — nghĩa là server lỗi sẽ hiện ra ngay khi thêm, không âm thầm.</p>
+</section><section class="sec"><h2 id="4-4-cau-truc-file-hook-va-tung-truong">4.4 Cấu trúc file hook và từng trường</h2>
+<h3 id="duong-dan-ten-file">Đường dẫn &amp; tên file</h3>
+<p>✅ Mỗi hook là <strong>một file JSON độc lập</strong>: <code>.kiro/hooks/&lt;id&gt;.json</code> (workspace) — <em>“Naming: Any <code>.json</code> filename works”</em>. ❌ <strong>Sửa tài liệu gốc</strong>: đuôi <strong><code>.hook.json</code> là định dạng legacy trước IDE 1.0</strong>, không phải chuẩn hiện hành. 📌 <strong>Global hooks tại <code>~/.kiro/hooks/</code> — ⚠️ chỉ CLI V3</strong>, không phải IDE.</p>
+<h3 id="schema-day-du-dung-ten-truong">Schema đầy đủ (đúng tên trường)</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint sau khi agent sửa file TypeScript",
+      "description": "Chạy eslint để bắt lỗi style ngay trong phiên",
+      "trigger": "PostFileSave",
+      "matcher": ".*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx eslint \"$KIRO_FILE_PATH\" --fix"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Trường</th>
+<th style="text-align: left;">Bắt buộc</th>
+<th style="text-align: left;">Ý nghĩa</th>
+<th style="text-align: left;">Bẫy hay gặp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>version</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;"><strong><code>"v1"</code></strong> — ❌ không phải <code>"1.0.0"</code></td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Copy ví dụ cũ có <code>"version": "1.0.0"</code> → hook không hoạt động</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>hooks[]</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">✅</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Mảng, <strong>một file khai báo được nhiều hook</strong></td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Tài liệu gốc cho mỗi file một object đơn lẻ</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>name</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">*</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Nhãn hiển thị</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">—</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>description</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Giải thích cho người đọc</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Nên ghi <em>tại sao</em>, giúp review nhanh</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>trigger</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">✅</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Chuỗi ở bảng 4.2 (PascalCase)</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">❌ <code>promptSubmit</code>/<code>agentStop</code>/<code>fileEdited</code></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>matcher</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Lọc phạm vi: tool ID/category/selector/regex; <strong>file event = regex đường dẫn</strong></td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">❌ glob <code>**/*.ts</code> ở đây</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>action.type</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">✅</td>
+<td data-label="Ý nghĩa" style="text-align: left;"><code>"command"</code> hoặc <code>"agent"</code></td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">❌ <code>askAgent</code>/<code>runCommand</code></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>action.command</code> / <code>action.prompt</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Nội dung theo loại action</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Đặt sai cặp → bỏ trống, không chạy</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>timeout</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;"><strong>giây</strong>, mặc định <strong>60</strong>; <code>0</code> = không giới hạn</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">⚠️ bản inline/CLI 2.x dùng <code>timeout_ms</code> mặc định <strong>30000 ms</strong></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>enabled</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;">Tạm tắt mà không xoá file</td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Debug bằng cách bật/tắt, đừng xoá</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>confirm</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">—</td>
+<td data-label="Ý nghĩa" style="text-align: left;"><code>{question, confirmCommand, options:[{id,label,run}]}</code> — <strong>chỉ</strong> áp dụng cho <strong>command hook loại <code>Stop</code></strong></td>
+<td data-label="Bẫy hay gặp" style="text-align: left;">Dùng để bắt người xác nhận trước khi agent kết thúc</td>
+</tr>
+</tbody>
+</table></div>
+<p>📏 <strong>Giới hạn chính thức liên quan tới hook</strong>: output hook <strong>dài hơn 3.000 ký tự</strong> sẽ được <strong>đổ ra file</strong> thay vì nhét thẳng vào context (CLI 3.6+); review loop của sub-agent đặt <code>max_iterations</code> trong khoảng <strong>1–10</strong>; text của trigger phải <strong>≥ 4 ký tự</strong>. ❌ <strong>Không có</strong> tài liệu nào nói trần số hook mỗi project — đừng ghi con số bịa vào hồ sơ.</p>
+<hr/>
+</section><section class="sec"><h2 id="4-5-thuc-hanh-tao-hook-bang-ngon-ngu-tu-nhien-theo-tung-loai">4.5 Thực hành: tạo hook bằng ngôn ngữ tự nhiên theo từng loại</h2>
+<h3 id="cach-tao-hook">Cách tạo Hook</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Cách 1: Kiro Panel → Agent Hooks → "+" → "Ask Kiro to create a hook"
+        → Mô tả bằng ngôn ngữ tự nhiên → Review → Save Hook
+
+Cách 2: Chat trực tiếp → Kiro tạo file .json trong .kiro/hooks/
+
+Cách 3: Command Palette (Cmd+Shift+P) → "Kiro: Open Kiro Hook UI"
+        → "Manually create a hook" → Điền form</code><button class="code-copy" type="button">sao chép</button></pre>
+<h3 id="prompt-mau-theo-loai-hook">Prompt mẫu theo loại Hook</h3>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>✍️ <strong>Khi mô tả bằng ngôn ngữ tự nhiên, hãy gọi đúng tên sự kiện</strong> (<code>PreToolUse</code>, <code>PostToolUse</code>, <code>File Save</code>, <code>Session End</code>, <code>Post Task Execution</code>) và <strong>nói rõ muốn <em>chặn trước</em> hay <em>kiểm tra sau</em></strong>. Kiro sinh file <code>.json</code> theo schema 4.4 — đừng tin tên sự kiện viết thường.</p>
+</div></aside>
+<p><strong>🔒 Security Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook PreToolUse với matcher "write": trước khi agent viết code,
+kiểm tra không có hardcoded credentials, API keys, hoặc connection strings.
+Nếu phát hiện, yêu cầu dùng environment variables.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook File Save cho các file đường dẫn chứa /trading/ hoặc /transaction/:
+mỗi khi agent sửa file, verify code tuân thủ T+2 settlement,
+margin limits, và có audit logging.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p> <strong>🧪 Auto-test Hooks:</strong></p><figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image4.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image4.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook File Save với matcher regex ".*src/.*\\.ts$":
+tự động chạy 'npm run test:affected' để test file liên quan.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook PostToolUse cho category "write": sau khi agent viết code,
+chạy 'dotnet build --no-restore' và báo kết quả.
+Nếu build fail, yêu cầu agent fix.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>📐 Code Quality Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook File Save cho file .ts và .tsx:
+tự động chạy 'prettier --write' trên đúng file đó.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook PreToolUse cho "write": nhắc agent CHỈ sửa code liên quan
+trực tiếp đến yêu cầu user, KHÔNG refactor hay format code xung quanh.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>🧠 Knowledge Capture Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook Agent Stop: khi agent hoàn thành, review cuộc hội thoại.
+Nếu user cung cấp business rules mới, hỏi có muốn lưu vào
+.kiro/steering/business-rules.md không.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook Session End: tóm tắt session vừa hoàn thành,
+update .kiro/steering/session-context.md với: tasks done,
+tasks pending, key decisions.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>⚡ Performance Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook File Save cho đường dẫn chứa /repository/ hoặc /service/:
+review code cho N+1 queries, missing index, blocking I/O,
+missing pagination. Flag bất kỳ concern nào.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>📝 Documentation Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook Post Task Execution: sau mỗi spec task hoàn thành,
+update README.md với các thay đổi mới.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>🔍 Edge Case Hooks:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook PreToolUse cho "write": trước khi viết code vào service/handler,
+nhắc check null inputs, timeout handling, concurrent access,
+và business edge cases trong steering.</code><button class="code-copy" type="button">sao chép</button></pre>
+<h3 id="output-mau-hook-duoc-generate-dung-schema-hien-hanh">Output mẫu — Hook được generate <strong>đúng schema hiện hành</strong></h3>
+<p>❌ Bản gốc sinh ra <code>version: "1.0.0"</code> + <code>when/then</code> + <code>.hook.json</code> — <strong>cả ba đều là định dạng cũ</strong>. ✅ Bản đúng:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Test on Save",
+      "description": "Chạy test cho phần bị ảnh hưởng mỗi khi agent sửa file TypeScript",
+      "trigger": "PostFileSave",
+      "matcher": ".*(^|/)src/.*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:affected 2&gt;&amp;1 | tail -20"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>→ File lưu tại <code>.kiro/hooks/auto-test-on-save.json</code> (đuôi <code>.json</code> là đủ; Kiro không yêu cầu <code>.hook.json</code>).</p>
+<p>📌 <strong>Vì sao <code>matcher</code> ở đây là regex chứ không phải <code>src/**/*.ts</code></strong>: với <strong>file event</strong>, Kiro so <strong>đường dẫn bằng regex</strong> (4.2–4.3). Glob <code>**/*.ts</code> chỉ dùng được trong <code>permissions</code>.</p>
+<hr/>
+</section><section class="sec"><h2 id="4-6-use-case-auto-verify-code-sau-moi-lan-luu">4.6 Use case: auto-verify code sau mỗi lần lưu</h2>
+<p><strong>Vấn đề</strong>: AI không kiểm tra code chạy thực tế.</p>
+<p><strong>Giải pháp</strong>: hook <code>PostToolUse</code> (category <code>write</code>) chạy build/test bằng <strong>command</strong> action — cố ý <strong>không</strong> dùng <code>agent</code> action để khỏi tiêu credit cho một việc máy làm được.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Build",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "npm run build 2&gt;&amp;1 | tail -20" },
+      "timeout": 180
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>🧩 <strong>Nâng cấp thực tế</strong>: command chỉ trả về log. Muốn agent <strong>tự sửa</strong> khi build fail, thêm hook thứ hai <code>PostToolUse</code> với <code>action.type: "agent"</code> và prompt <em>“Nếu output có ‘error TS’, sửa đúng lỗi đó, không đổi kiến trúc”</em>. Đây là chỗ duy nhất nên chấp nhận tiêu credit, vì nó thay bạn một vòng debugging.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="4-7-sua-loi-hook-khong-trigger">4.7 Sửa lỗi: hook không trigger</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>1. JSON hợp lệ</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Mở file để kiểm tra syntax; nhớ schema là <code>{"version":"v1","hooks":[ … ]}</code> chứ không phải object đơn</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>2. <code>trigger</code> đúng chính tả</strong></td>
+<td data-label="Nội dung" style="text-align: left;">PascalCase: <code>PostFileSave</code>, <code>PreToolUse</code>, <code>Stop</code>, <code>UserPromptSubmit</code>… ❌ <code>fileEdited</code>, <code>promptSubmit</code></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>3. <code>matcher</code> đúng loại</strong></td>
+<td data-label="Nội dung" style="text-align: left;">File event = <strong>regex</strong>; tool event = tool ID/category/selector; glob <code>**/*.ts</code> <strong>không</strong> hoạt động ở đây</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>4. Category đúng tên</strong></td>
+<td data-label="Nội dung" style="text-align: left;"><code>read</code>, <code>write</code>, <code>shell</code>, <code>web</code>, <code>spec</code>, <code>subagent</code>, <code>context</code> (chữ thường) — ❌ <code>fsWrite</code>, <code>webSearch</code></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>5. <code>enabled: true</code></strong></td>
+<td data-label="Nội dung" style="text-align: left;">Kiểm tra trong Kiro panel → <strong>Agent Hooks</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>6. Bề mặt có hỗ trợ không</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Mobile <strong>không</strong> có hooks; Web chỉ 5 loại; <code>SubagentStop</code> và global <code>~/.kiro/hooks/</code> chỉ <strong>CLI V3</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>7. Ai đã sửa file?</strong></td>
+<td data-label="Nội dung" style="text-align: left;">File trigger <strong>chỉ</strong> chạy khi <strong>agent</strong> sửa; bạn tự lưu trong editor thì hook không fire</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>8. <code>action.type</code> có khớp nội dung?</strong></td>
+<td data-label="Nội dung" style="text-align: left;"><code>"command"</code> đi với <code>action.command</code>; <code>"agent"</code> đi với <code>action.prompt</code>; đặt lẫn thì hook im lặng</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>9. <code>timeout</code> quá ngắn</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Mặc định 60 giây; build lâu thì phải tăng (hoặc đặt <code>0</code>)</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="4-8-checklist-hooks">4.8 Checklist Hooks</h2>
+<ul>
+<li>✅ Prompt ngắn gọn, focused <strong>1 mục đích</strong></li>
+<li>✅ <strong>Test bằng <code>Manual</code> trigger trước</strong> khi để hook chạy tự động</li>
+<li>✅ Ưu tiên <code>action.type: "command"</code> cho việc máy làm được → <strong>không tiêu credit</strong>; dành <code>"agent"</code> cho việc cần suy nghĩ</li>
+<li>✅ <strong>Giới hạn output</strong> của command (<code>tail -20</code>, <code>head -50</code>) — output &gt;3.000 ký tự bị đổ ra file, và log dài làm loãng context</li>
+<li>✅ Đặt <code>description</code> ghi rõ <strong>tại sao</strong> có hook này (team review <code>.kiro/hooks/</code> nhanh hơn nhiều)</li>
+<li>❌ <strong>Avoid hook chains phức tạp</strong> (A → B → C): khó truy nguyên khi hỏng</li>
+<li>❌ <strong>Không quá nhiều hooks</strong> → mỗi lần agent sửa file là một đoàn tàu chạy, workflow chậm hẳn</li>
+<li>⚠️ <code>PreToolUse</code>: cẩn thận <strong>circular dependency</strong> (hook sửa file → lại kích hook file)</li>
+<li>⚠️ <strong>An toàn</strong>: shell-command hook chạy <strong>không hỏi duyệt</strong>. Coi <code>.kiro/hooks/</code> như code — bắt buộc qua review khi commit.</li>
+</ul>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-3.html"><small>← Trang trước · Chương 3</small>Chương 3 — Specs — làm từ đặc tả</a><a class="next" href="chuong-5.html"><small>Chương 5 · Trang tiếp →</small>Chương 5 — Custom agents — giao việc</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

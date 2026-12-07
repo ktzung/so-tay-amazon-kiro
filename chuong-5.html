@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUBAGENTS: giao việc cho nhiều agent cùng lúc · Chương 5 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Sub-agent là agent phụ được agent chính tự spawn để nhận một mảnh việc, chạy trong context window riêng , rồi trả kết quả về agent chính khi xong. Toàn bộ vòng…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-5.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html" aria-current="page">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">05</span><p class="ch-eyebrow">Chương 5 · Custom agents — giao việc</p><h1>SUBAGENTS: giao việc cho nhiều agent cùng lúc</h1><p class="ch-lead">Sub-agent là agent phụ được agent chính tự spawn để nhận một mảnh việc, chạy trong context window riêng , rồi trả kết quả về agent chính khi xong. Toàn bộ vòng…</p><ul class="ch-meta"><li><b>9</b>mục</li><li><b>12</b>bảng</li><li><b>3</b>hộp lưu ý</li><li><b>13</b>khối mã</li><li><b>1</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#5-1-ban-chat-subagent-va-vi-sao-context-rieng-lai-quan-trong" class="lvl2">5.1 Bản chất subagent và vì sao context riêng lại quan trọng</a><ul><li><a href="#khai-niem">Khái niệm</a></li><li><a href="#vi-sao-context-rieng-la-gia-tri-that-khong-phai-mau-me">Vì sao context riêng là giá trị thật, không phải màu mè</a></li></ul></li><li><a href="#5-2-bon-sub-agent-co-san-cua-kiro" class="lvl2">5.2 Bốn sub-agent có sẵn của Kiro</a><ul></ul></li><li><a href="#5-3-khai-bao-custom-agent-file-dinh-dang-thuoc-tinh" class="lvl2">5.3 Khai báo custom agent: file, định dạng, thuộc tính</a><ul><li><a href="#vi-tri-file">Vị trí file</a></li><li><a href="#thuoc-tinh-dang-ap-dung-ide-1-0-cli-v3">Thuộc tính đang áp dụng (IDE 1.0 / CLI V3)</a></li><li><a href="#truong-cu-cua-cli-2-x-khong-con-duoc-doc">Trường cũ của CLI 2.x — không còn được đọc</a></li><li><a href="#hai-namespace-nguon-cua-loi-agent-khong-chiu-dung-tool">Hai namespace — nguồn của lỗi “agent không chịu dùng tool”</a></li></ul></li><li><a href="#5-4-sub-agent-ke-thua-gi-bi-co-lap-gi" class="lvl2">5.4 Sub-agent kế thừa gì, bị cô lập gì</a><ul><li><a href="#bon-he-qua-thuc-hanh">Bốn hệ quả thực hành</a></li><li><a href="#gioi-han-kich-thuoc-resources-con-so-that">Giới hạn kích thước resources (con số thật)</a></li></ul></li><li><a href="#5-5-cach-goi-sub-agent-tu-dong-prompt-va-slash-command-chi-ide" class="lvl2">5.5 Cách gọi sub-agent: tự động, prompt, và slash command (chỉ IDE)</a><ul><li><a href="#xem-sub-agent-dang-lam-gi">Xem sub-agent đang làm gì</a></li></ul></li><li><a href="#5-6-song-song-dag-phu-thuoc-va-vong-lap-review" class="lvl2">5.6 Song song, DAG phụ thuộc, và vòng lặp review</a><ul><li><a href="#song-song">Song song</a></li><li><a href="#task-dependencies-dag">Task dependencies (DAG)</a></li><li><a href="#review-loops">Review loops</a></li></ul></li><li><a href="#5-7-thuc-hanh-prompts-dung-ngay-va-custom-agent-mau" class="lvl2">5.7 Thực hành: prompts dùng ngay và custom agent mẫu</a><ul><li><a href="#giao-viec-song-song-khong-can-tao-custom-agent">Giao việc song song — không cần tạo custom agent</a></li><li><a href="#ba-custom-agent-mau-cho-ho-so-su-pham">Ba custom agent mẫu cho hồ sơ sư phạm</a></li><li><a href="#prompt-tao-custom-agent-dung-tao-file-tay">Prompt tạo custom agent (đừng tạo file tay)</a></li></ul></li><li><a href="#5-8-khac-phuc-su-co" class="lvl2">5.8 Khắc phục sự cố</a><ul></ul></li><li><a href="#5-9-checklist-subagents" class="lvl2">5.9 Checklist Subagents</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>agent / sub-agent</strong> → <a class="term-ref" href="chuong-11.html#11-a-2-agent-chat-session-sub-agent" title="Mở mục giải thích: 11-A.2">11-A.2</a> · <strong>context window</strong> → <a class="term-ref" href="chuong-11.html#11-d-1-context-window-va-compaction" title="Mở mục giải thích: 11-D.1">11-D.1</a> · <strong>context isolation</strong> → <a class="term-ref" href="chuong-11.html#11-d-3-context-isolation" title="Mở mục giải thích: 11-D.3">11-D.3</a> · <strong>orchestrator</strong> → <a class="term-ref" href="chuong-11.html#11-a-5-orchestrator" title="Mở mục giải thích: 11-A.5">11-A.5</a> · <strong>DAG (đồ thị phụ thuộc)</strong> → <a class="term-ref" href="chuong-11.html#11-e-5-dag-do-thi-co-huong-khong-chu-trinh" title="Mở mục giải thích: 11-E.5">11-E.5</a> · <strong>permissions / capability</strong> → <a class="term-ref" href="chuong-11.html#11-b-3-capability-based-permissions" title="Mở mục giải thích: 11-B.3">11-B.3</a> · <strong>steering</strong> → <a class="term-ref" href="chuong-11.html#11-a-3-steering-va-workflow-agent" title="Mở mục giải thích: 11-A.3">11-A.3</a> · <strong>MCP</strong> → <a class="term-ref" href="chuong-11.html#11-c-4-mcp-model-context-protocol" title="Mở mục giải thích: 11-C.4">11-C.4</a> · <strong>credit</strong> → <a class="term-ref" href="chuong-12.html#12-b-credit-goi-va-thanh-toan" title="Mở mục giải thích: 12-B">12-B</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="5-1-ban-chat-subagent-va-vi-sao-context-rieng-lai-quan-trong">5.1 Bản chất subagent và vì sao context riêng lại quan trọng</h2>
+<h3 id="khai-niem">Khái niệm</h3>
+<p>Sub-agent là agent phụ được agent chính <strong>tự spawn</strong> để nhận một mảnh việc, chạy trong <strong>context window riêng</strong>, rồi <strong>trả kết quả</strong> về agent chính khi xong. Toàn bộ vòng đời diễn ra trong một lượt chat của bạn — bạn không mở cửa sổ mới.</p>
+<p>Bốn bước Kiro mô tả (nguồn: kiro.dev/docs/custom-agents/subagents.md, kiểm tra 07-12-2026):</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bước</th>
+<th style="text-align: left;">Chuyện gì xảy ra</th>
+<th style="text-align: left;">Điều thầy/cô nên làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>1. Task assignment</strong></td>
+<td data-label="Chuyện gì xảy ra" style="text-align: left;">Bạn mô tả task, hoặc agent chính tự nhận ra việc đáng giao</td>
+<td data-label="Điều thầy/cô nên làm" style="text-align: left;">Viết mô tả <strong>cụ thể, tự-contained</strong> (sub-agent không thấy đoạn chat trước)</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>2. Agent selection</strong></td>
+<td data-label="Chuyện gì xảy ra" style="text-align: left;">Kiro chọn cấu hình agent dựa trên task và các agent khả dụng + trường <code>description</code></td>
+<td data-label="Điều thầy/cô nên làm" style="text-align: left;">Đặt <code>description</code> nêu rõ <em>khi nào dùng tôi</em></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>3. Isolated execution</strong></td>
+<td data-label="Chuyện gì xảy ra" style="text-align: left;">Sub-agent chạy với context, tools, permissions riêng</td>
+<td data-label="Điều thầy/cô nên làm" style="text-align: left;">Đừng hỏi “nãy giờ tôi nói gì?” — sub-agent không biết</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>4. Result return</strong></td>
+<td data-label="Chuyện gì xảy ra" style="text-align: left;">Kết quả được tổng hợp trả về agent chính</td>
+<td data-label="Điều thầy/cô nên làm" style="text-align: left;">Yêu cầu định dạng đầu ra ngay trong prompt</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vi-sao-context-rieng-la-gia-tri-that-khong-phai-mau-me">Vì sao context riêng là giá trị thật, không phải màu mè</h3>
+<ul>
+<li><strong>Không pollute context của phiên chính.</strong> Một lệnh “đọc 40 file để tóm tắt” nếu chạy trực tiếp sẽ ngốn phần lớn context window của phiên đang soạn kế hoạch dạy học. Giao cho sub-agent → phiên chính chỉ nhận <strong>bản tóm tắt</strong>, còn 40 file nằm trong context của sub-agent rồi giải phóng (11-D.1).</li>
+<li><strong>Song song hoá việc độc lập.</strong> Ba module không liên quan → ba sub-agent chạy cùng lúc thay vì tuần tự.</li>
+<li><strong>Chuyên biệt hoá quyền hạn.</strong> Sub-agent review chỉ được cấp <code>tools: ["read"]</code> → không thể sửa file, kể cả khi prompt khuyến khích nó “sửa luôn cho tiện”.</li>
+</ul>
+<aside class="cal cal-core"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="none" r="3.3" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="currentColor" r="1"></circle></svg></span><span>Mục tiêu</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Nguyên tắc chọn việc để giao:</strong> giao việc <strong>đọc/nhiều/độc lập/không cần nhớ đoạn chat hiện tại</strong>. Giữ lại phiên chính việc <strong>có hội thoại</strong> (đang cùng thầy/cô cân nhắc phương án) và việc <strong>cần Specs</strong> (trạng thái Spec bị cô lập ở sub-agent — xem 5.4).</p>
+</div></aside>
+</section><section class="sec"><h2 id="5-2-bon-sub-agent-co-san-cua-kiro">5.2 Bốn sub-agent có sẵn của Kiro</h2>
+<p>✅ <strong>Không cần tạo, không cần cấu hình</strong> — agent chính tự dùng khi thấy phù hợp:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Sub-agent</th>
+<th style="text-align: left;">Chức năng (theo tài liệu chính thức)</th>
+<th style="text-align: left;">Ghi chú phải biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Sub-agent" style="text-align: left;"><strong>Context gathering</strong></td>
+<td data-label="Chức năng (theo tài liệu chính thức)" style="text-align: left;">Khám phá cấu trúc project, thu thập file và context liên quan</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Đây là sub-agent chạy ngầm mỗi khi Kiro “đọc repo”</td>
+</tr>
+<tr>
+<td data-label="Sub-agent" style="text-align: left;"><strong>General purpose</strong></td>
+<td data-label="Chức năng (theo tài liệu chính thức)" style="text-align: left;">Xử lý task song song đủ loại, dùng cấu hình agent mặc định</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Mặc định khi bạn chỉ nói “run subagents to…”</td>
+</tr>
+<tr>
+<td data-label="Sub-agent" style="text-align: left;"><strong>Validation</strong></td>
+<td data-label="Chức năng (theo tài liệu chính thức)" style="text-align: left;">Kiểm tra thay đổi đã hoàn thành so với <strong>yêu cầu ban đầu</strong> của bạn</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">⚠️ “rolling out gradually” — chưa chắc có trên mọi phiên bản; CLI 2.x/Web có thể chưa</td>
+</tr>
+<tr>
+<td data-label="Sub-agent" style="text-align: left;"><strong>Introspect</strong></td>
+<td data-label="Chức năng (theo tài liệu chính thức)" style="text-align: left;">Trả lời câu hỏi <strong>về chính Kiro</strong> từ tài liệu Kiro</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Chỉ có trên <strong>CLI V3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ <strong>Sai phổ biến:</strong> sổ tay gốc chỉ liệt kê 2 sub-agent có sẵn (Context gathering, General purpose). Danh sách chính thức hiện là <strong>4</strong>.</p>
+<p>📌 <strong>Đừng nhầm hai danh sách.</strong> “Agent” trong Kiro có hai vai trò khác nhau:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Vai trò</th>
+<th style="text-align: left;">Là gì</th>
+<th style="text-align: left;">Danh sách hiện hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Vai trò" style="text-align: left;"><strong>Primary agent</strong> (agent bạn chọn để mở phiên)</td>
+<td data-label="Là gì" style="text-align: left;">Người đối thoại trực tiếp với bạn</td>
+<td data-label="Danh sách hiện hành" style="text-align: left;">Default, Spec, Quick Spec, Bug Fix, Plan, Guide, Help</td>
+</tr>
+<tr>
+<td data-label="Vai trò" style="text-align: left;"><strong>Sub-agent</strong> (agent được spawn để làm một mảnh việc)</td>
+<td data-label="Là gì" style="text-align: left;">Chạy ngầm, trả kết quả cho agent chính</td>
+<td data-label="Danh sách hiện hành" style="text-align: left;">4 ở bảng trên + <strong>mọi custom agent</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Bất kỳ custom agent nào cũng có thể chạy như sub-agent</strong> — không có loại file “subagent riêng”. File khai báo chỉ là file agent.</p>
+</section><section class="sec"><h2 id="5-3-khai-bao-custom-agent-file-dinh-dang-thuoc-tinh">5.3 Khai báo custom agent: file, định dạng, thuộc tính</h2>
+<h3 id="vi-tri-file">Vị trí file</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Scope</th>
+<th style="text-align: left;">Đường dẫn</th>
+<th style="text-align: left;">Dùng khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Scope" style="text-align: left;"><strong>Workspace</strong></td>
+<td data-label="Đường dẫn" style="text-align: left;"><code>.kiro/agents/&lt;tên&gt;.md</code> <strong>hoặc</strong> <code>.kiro/agents/&lt;tên&gt;.json</code> (hỗ trợ thư mục lồng bên trong)</td>
+<td data-label="Dùng khi" style="text-align: left;">Agent của dự án, commit vào repo để cả team dùng</td>
+</tr>
+<tr>
+<td data-label="Scope" style="text-align: left;"><strong>Global / user</strong></td>
+<td data-label="Đường dẫn" style="text-align: left;"><code>~/.kiro/agents/&lt;tên&gt;.md</code> <code>.json</code></td>
+<td data-label="Dùng khi" style="text-align: left;">Agent cá nhân dùng cho mọi project</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Hai định dạng, một schema.</strong> Markdown dùng <strong>YAML front matter</strong> chứa cấu hình, <strong>phần thân</strong> là system prompt. JSON chứa system prompt trong trường <code>prompt</code>. Chọn Markdown khi prompt dài và muốn đọc như văn xuôi; chọn JSON khi cấu hình sinh tự động.</p>
+<p>📌 <code>prompt</code> cũng nhận <strong><code>file://</code> URI</strong> → giữ prompt dài ở file riêng, vẫn version-controlled. Đường dẫn tương đối resolve theo <strong>thư mục chứa file cấu hình agent</strong> (<code>file://./prompt.md</code> = cùng thư mục; <code>file://../shared/prompt.md</code> = thư mục cha).</p>
+<h3 id="thuoc-tinh-dang-ap-dung-ide-1-0-cli-v3">Thuộc tính đang áp dụng (IDE 1.0 / CLI V3)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Thuộc tính</th>
+<th style="text-align: left;">Bắt buộc</th>
+<th style="text-align: left;">Mặc định</th>
+<th style="text-align: left;">Ý nghĩa &amp; cạm bẫy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>name</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">lấy từ <strong>tên file</strong></td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">Dùng để định danh/hiển thị</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>description</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">trường quyết định <strong>Kiro tự chọn agent lúc nào</strong> → viết theo “dùng khi…”</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>prompt</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">system prompt (JSON); ở file <code>.md</code> thì viết ở thân file</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>tools</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;"><strong>agent thấy &amp; gọi được gì</strong> — nhận <em>selector</em> (<code>read</code>, <code>write</code>, <code>shell</code>, <code>web</code>, <code>@mcp</code>, <code>@builtin</code>, <code>@server</code>, <code>@server/tool</code>, <code>*</code>)</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>excludedTools</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">loại bỏ tool cụ thể <strong>dù <code>tools</code> đã cho phép</strong></td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>permissions</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;"><strong>tool được phép làm gì</strong> — nhận <em>capability</em> (<code>fs_read</code>, <code>fs_write</code>, <code>shell</code>, <code>mcp</code>, <code>subagent</code>, <code>web_fetch</code>, <code>web_search</code>…) với <code>match</code> + <code>effect</code> = <code>allow</code>/<code>ask</code>/<code>deny</code></td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>resources</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;"><code>file://…</code>, <code>skill://…</code>, hoặc object <code>{"type":"knowledgeBase", …}</code></td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>mcpServers</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">khai báo MCP server <strong>riêng cho agent này</strong> (schema như Chương 6)</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>includeMcpJson</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;"><code>true</code> → nạp luôn server từ <code>~/.kiro/settings/mcp.json</code> và <code>&lt;cwd&gt;/.kiro/settings/mcp.json</code></td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>includePowers</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;"><code>true</code> → nạp powers đã cài trong IDE</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>model</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">model đang chọn</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">model ID — xem cảnh báo dưới</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>hooks</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">hook <strong>nội tuyến, chỉ thuộc về profile này</strong> (CLI V3)</td>
+</tr>
+<tr>
+<td data-label="Thuộc tính" style="text-align: left;"><code>welcomeMessage</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa &amp; cạm bẫy" style="text-align: left;">câu chào hiện khi chuyển sang agent</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong><code>name</code> không bắt buộc</strong> — tài liệu gốc ghi “BẮT BUỘC” là quá mạnh. Nếu bỏ trống, Kiro lấy tên file.</p>
+<h3 id="truong-cu-cua-cli-2-x-khong-con-duoc-doc">Trường cũ của CLI 2.x — không còn được đọc</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Trường</th>
+<th style="text-align: left;">Số phận ở CLI V3 / IDE 1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>toolsSettings</code></td>
+<td data-label="Số phận ở CLI V3 / IDE 1.0" style="text-align: left;">⚠️ <strong>bị bỏ qua</strong> → chuyển sang <code>permissions</code></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>allowedTools</code></td>
+<td data-label="Số phận ở CLI V3 / IDE 1.0" style="text-align: left;">⚠️ bị bỏ qua → <code>/upgrade-agent</code> chuyển thành quy tắc allow theo capability</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>toolAliases</code></td>
+<td data-label="Số phận ở CLI V3 / IDE 1.0" style="text-align: left;">❌ không thuộc schema V3 → dùng full tool selector</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>keyboardShortcut</code></td>
+<td data-label="Số phận ở CLI V3 / IDE 1.0" style="text-align: left;">❌ không thuộc schema V3</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Có lệnh di trú:</strong> <code>/upgrade-agent</code> quét <code>.kiro/agents/</code> và <code>~/.kiro/agents/</code>, <strong>backup</strong> bản gốc thành <code>&lt;filename&gt;.json.bak</code> rồi chuyển tại chỗ; <code>/upgrade-agent diagnostics</code> xem lại các warning. Profile chứa trường trust cũ mà chưa convert sẽ bị <strong>bỏ qua / fallback sang agent khác</strong>.</p>
+<h3 id="hai-namespace-nguon-cua-loi-agent-khong-chiu-dung-tool">Hai namespace — nguồn của lỗi “agent không chịu dùng tool”</h3>
+<p>✅ Tài liệu chính thức nói rõ: <code>tools</code> và <code>permissions</code> <strong>dùng tên khác nhau</strong>.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>tools       →  "read", "write", "shell", "web", "@mcp", "@builtin", "@git", "@rust-analyzer/check_code", "*"
+permissions →  capability: "fs_read", "fs_write", "shell", "web_fetch", "web_search", "mcp", "subagent", "skill", "power", "context", "diagnostics", "sandbox_network"
+               + meta-capability: "all", "builtin", "filesystem"</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>❌ <strong>Bốn lỗi chết người khi copy-paste cấu hình:</strong></p>
+<ol type="1">
+<li>Viết <code>permissions: [{capability: "read"}]</code> → <code>read</code> là <strong>selector của <code>tools</code></strong>, không phải capability. Đúng phải là <code>fs_read</code>.</li>
+<li>Viết <code>tools: ["fs_read", "execute_bash"]</code> → đó là <strong>tên tool CLI 2.x</strong>; selector hiện hành là <code>read</code>, <code>shell</code>.</li>
+<li>Viết <code>@mcp.*sql.*</code> → selector không theo cú pháp regex; đúng là <code>@&lt;server&gt;</code> hoặc <code>@&lt;server&gt;/&lt;tool&gt;</code>.</li>
+<li>Muốn agent <strong>được spawn sub-agent</strong> mà quên <code>"subagent"</code> trong <code>tools</code> → orchestrator tự mất khả năng giao việc. (Ngoại lệ: đã có <code>@builtin</code> hoặc <code>*</code>.)</li>
+</ol>
+<p>📌 <strong>Quy tắc chọn <code>tools</code> cho hồ sơ sư phạm:</strong> agent chỉ soạn thảo văn bản → <code>tools: ["read"]</code> + <code>permissions</code> allow ghi vào một thư mục duy nhất. Agent tạo học liệu HTML → thêm <code>write</code>. Hạn chế cấp <code>shell</code> cho agent dạy học; nếu bắt buộc, dùng <code>permissions.rules</code> với <code>match: ["python3 *"]</code> và <code>effect: "deny"</code> cho <code>rm -rf *</code>, <code>sudo *</code>.</p>
+</section><section class="sec"><h2 id="5-4-sub-agent-ke-thua-gi-bi-co-lap-gi">5.4 Sub-agent kế thừa gì, bị cô lập gì</h2>
+<p>✅ Bảng chính thức (kiểm tra 07-12-2026):</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Chung</strong> với agent chính</th>
+<th style="text-align: left;"><strong>Cô lập</strong> theo từng sub-agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Chung với agent chính" style="text-align: left;">Steering files</td>
+<td data-label="Cô lập theo từng sub-agent" style="text-align: left;">Lịch sử hội thoại</td>
+</tr>
+<tr>
+<td data-label="Chung với agent chính" style="text-align: left;">MCP servers</td>
+<td data-label="Cô lập theo từng sub-agent" style="text-align: left;">Context window</td>
+</tr>
+<tr>
+<td data-label="Chung với agent chính" style="text-align: left;">Quyền truy cập file trong workspace</td>
+<td data-label="Cô lập theo từng sub-agent" style="text-align: left;"><strong>Trạng thái Spec</strong></td>
+</tr>
+<tr>
+<td data-label="Chung với agent chính" style="text-align: left;">Cấu hình Permissions</td>
+<td data-label="Cô lập theo từng sub-agent" style="text-align: left;"><strong>Hook triggers</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bon-he-qua-thuc-hanh">Bốn hệ quả thực hành</h3>
+<p><strong>1. Hooks CÓ chạy trong sub-agent — nhưng trigger cô lập.</strong> ❌ Tài liệu gốc ghi “Hooks KHÔNG trigger trong subagents” là sai. Đúng: sub-agent có <strong>không gian trigger riêng</strong>, nên hook <code>SessionEnd</code> của phiên chính không bắt được lúc sub-agent xong việc. ✅ Muốn bắt sự kiện “sub-agent đã xong” → dùng trigger <strong><code>SubagentStop</code></strong> (Chương 4).</p>
+<p><strong>2. Spec state bị cô lập ≠ “không truy cập được Specs”.</strong> ❌ “Subagents KHÔNG có access Specs” phát biểu quá tuyệt đối. Đúng: sub-agent <strong>không chia sẻ trạng thái tiến độ</strong> của Spec đang chạy. Hệ quả thực tế: <strong>đừng giao việc “thực hiện tasks.md” cho sub-agent</strong> — nó không thấy task nào đã tick, dễ làm trùng hoặc phá thứ tự phụ thuộc.</p>
+<p><strong>3. Steering: mặc định được kế thừa, có núm tắt.</strong> ✅ “By default, custom agents inherit default resources (steering files, skills, and <code>AGENTS.md</code>)”. Núm điều khiển: setting <strong><code>chat.disableInheritingDefaultResources</code></strong> (kiểu Boolean, mặc định <code>false</code>, scope global hoặc workspace-overridable):</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>kiro-cli settings chat.disableInheritingDefaultResources true
+# hoặc chỉ cho workspace hiện tại
+kiro-cli settings --workspace chat.disableInheritingDefaultResources true</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ Khi bật <code>true</code>: <strong>custom agent mất steering/skills/AGENTS.md</strong>, còn <strong>built-in agent luôn kế thừa bất kể setting</strong>. 📌 Trang steering lại gợi ý muốn có steering thì khai <code>resources: ["file://.kiro/steering/**/*.md"]</code> — hai cách nói khác nhau giữa các trang, phụ thuộc phiên bản. <strong>Thực nghiệm trên máy thầy/cô trước khi ghi vào hồ sơ</strong>; cách an toàn nhất là nêu tường minh trong <code>resources</code>.</p>
+<p><strong>4. Permissions: kết quả nghiêm ngặt hơn thắng.</strong> ✅ Ở CLI V3 và IDE, <strong>mỗi</strong> tool call của sub-agent bị kiểm tra bởi <strong>hai</strong> policy: policy của phiên cha (<code>permissions.yaml</code> user + workspace, <code>permissions</code> của agent cha, các approve đã cho trong phiên) <strong>và</strong> <code>permissions</code> của chính sub-agent.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tình huống</th>
+<th style="text-align: left;">Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Một bên có <code>deny</code></td>
+<td data-label="Kết quả" style="text-align: left;">Bị chặn</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Một bên có <code>ask</code></td>
+<td data-label="Kết quả" style="text-align: left;">Bạn bị hỏi</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Phiên cha <strong>không có rule</strong> nào, sub-agent có <code>allow</code></td>
+<td data-label="Kết quả" style="text-align: left;"><strong>Vẫn bị hỏi</strong></td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Muốn <code>allow</code> của sub-agent có hiệu lực không hỏi</td>
+<td data-label="Kết quả" style="text-align: left;">Đẩy rule đó lên <strong>agent cha</strong>, hoặc <code>~/.kiro/settings/permissions.yaml</code>, hoặc <code>permissions.yaml</code> của workspace</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 <code>allow</code> của sub-agent chỉ tự chạy <strong>khi agent đó là agent cấp cao nhất</strong> (top-level) — ví dụ <code>kiro-cli chat --agent &lt;name&gt;</code>. Cờ <code>--trust-all-tools</code> duyệt hộ sub-agent, <strong>nhưng <code>deny</code> vẫn thắng</strong>. 📌 <strong>Đọc file trong thư mục hiện tại được auto-approve</strong>; đọc <strong>ngoài</strong> cwd vẫn bị hỏi. Sub-agent non-interactive không hỏi được → fail fast. 📌 <strong>Giới hạn tool của sub-agent chỉnh ở file cấu hình của chính nó</strong>, không phải ở agent cha.</p>
+<h3 id="gioi-han-kich-thuoc-resources-con-so-that">Giới hạn kích thước <code>resources</code> (con số thật)</h3>
+<p>✅ CLI ≥ 3.1.0 và IDE ≥ 1.4.86:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Giới hạn</th>
+<th style="text-align: left;">Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Giới hạn" style="text-align: left;">Số file <code>file://</code> một agent nạp</td>
+<td data-label="Giá trị" style="text-align: left;">tối đa <strong>32</strong></td>
+</tr>
+<tr>
+<td data-label="Giới hạn" style="text-align: left;">Tổng ký tự các file đó</td>
+<td data-label="Giá trị" style="text-align: left;">tối đa <strong>100.000</strong></td>
+</tr>
+<tr>
+<td data-label="Giới hạn" style="text-align: left;">Mỗi file</td>
+<td data-label="Giá trị" style="text-align: left;">tối đa <strong>50.000 ký tự</strong> (cắt + chèn marker) và <strong>1 MiB</strong> (vượt là <strong>không nạp</strong>, để lại marker)</td>
+</tr>
+<tr>
+<td data-label="Giới hạn" style="text-align: left;">Khi chạm trần</td>
+<td data-label="Giá trị" style="text-align: left;">Kiro <strong>dừng ở file đầu tiên không vừa</strong>, không nạp các file sau</td>
+</tr>
+<tr>
+<td data-label="Giới hạn" style="text-align: left;"><code>file://</code> của sub-agent</td>
+<td data-label="Giá trị" style="text-align: left;">Nếu sub-agent <strong>khai báo riêng</strong> → nạp của nó <strong>thay cho</strong> của agent cha. Nếu <strong>không khai báo</strong> → <strong>kế thừa</strong> <code>file://</code> của agent cha</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="cal cal-example"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M2.9 10h14.2M10 2.8c2.4 2.2 3.6 4.6 3.6 7.2S12.4 15 10 17.2C7.6 15 6.4 12.6 6.4 10S7.6 5 10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></span><span>Bối cảnh Việt Nam</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Liên hệ thực tế:</strong> một <code>resources: ["file://06_Kho_Tri_Thuc_Va_Kinh_Nghiem_GV/**/*.md"]</code> trông rất hợp lý nhưng <strong>sẽ âm thầm cắt</strong> khi kho tri thức vượt 100.000 ký tự. Với kho lớn → dùng <strong><code>{"type":"knowledgeBase", …}</code></strong> (nạp theo truy vấn, có <code>indexType: "best"|"fast"</code> và <code>autoUpdate</code>).</p>
+</div></aside>
+</section><section class="sec"><h2 id="5-5-cach-goi-sub-agent-tu-dong-prompt-va-slash-command-chi-ide">5.5 Cách gọi sub-agent: tự động, prompt, và slash command (chỉ IDE)</h2>
+<p>✅ <strong>Bốn năng lực có trên cả 4 bề mặt</strong> (IDE · CLI · Web · Mobile): automatic invocation, explicit invocation, custom agent làm sub-agent, parallel execution.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Cách</th>
+<th style="text-align: left;">Viết thế nào</th>
+<th style="text-align: left;">Bề mặt</th>
+<th style="text-align: left;">Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>Tự động</strong></td>
+<td data-label="Viết thế nào" style="text-align: left;">Không cần nói gì — agent chính tự giao việc khi thấy lợi ích song song / cách ly context / tool chuyên biệt</td>
+<td data-label="Bề mặt" style="text-align: left;">IDE · CLI · Web · Mobile</td>
+<td data-label="Ghi chú" style="text-align: left;">Dựa vào trường <code>description</code></td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>Thủ công qua prompt</strong></td>
+<td data-label="Viết thế nào" style="text-align: left;"><code>Use the code-reviewer agent to analyze src/auth/ for security issues</code></td>
+<td data-label="Bề mặt" style="text-align: left;">IDE · CLI · Web · Mobile</td>
+<td data-label="Ghi chú" style="text-align: left;">✅ Trang subagents dùng chữ “<strong>agent</strong>”</td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>Slash command</strong></td>
+<td data-label="Viết thế nào" style="text-align: left;"><code>/code-reviewer Review the changes in src/auth/ for security issues</code></td>
+<td data-label="Bề mặt" style="text-align: left;"><strong>IDE</strong></td>
+<td data-label="Ghi chú" style="text-align: left;">✅ Có thật: <strong>tên file (bỏ phần mở rộng) thành tên lệnh</strong> — <code>code-reviewer.md</code> <em>hoặc</em> <code>.json</code> → <code>/code-reviewer</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Trong IDE, mọi agent đều tự động xuất hiện trong menu <code>/</code></strong> — không cần đăng ký thủ công. Menu <code>/</code> gộp ba nguồn, phân biệt bằng icon: <code>#</code> = steering file, 🤖 = agent, 🌐 = skill. ✅ <strong>Hai built-in sub-agent cũng gọi trực tiếp được</strong>: <code>/context-gatherer How does the authentication flow work in this project?</code> và <code>/general-task-execution …</code>. Phe duyệt lại chính thức: “<strong>normally invoked automatically by the main agent</strong>, but you can invoke them directly when you want explicit control”. ✅ <strong>Sub-agent chạy như sub-agent hay như agent chính đều được.</strong> Gọi <code>/code-reviewer</code> = bạn tự tay chọn; nói “use the code-reviewer agent” = cùng một cấu hình chạy theo đường khác.</p>
+<p>❌ <strong>CLI KHÔNG có slash command riêng cho từng custom agent.</strong> Khác biệt được nêu rõ: <strong>IDE built-in commands nạp nội dung vào context</strong> (steering, agent persona) vì IDE đã có GUI cho model picker/context/history; <strong>CLI built-in commands điều khiển chính phiên chat</strong> (<code>/clear</code>, <code>/model</code>, <code>/compact</code>, <code>/plan</code>, <code>/spec</code>). Vì vậy <code>/clear</code> hay <code>/model</code> <strong>không xuất hiện</strong> trong menu <code>/</code> của IDE, còn <code>/bug-fix</code>, <code>/architecture-selection</code> <strong>không có</strong> ở CLI.</p>
+<p>⚠️ Ba lưu ý khi dùng slash command trong IDE: 1. <code>/architecture-selection</code>, <code>/quick-spec</code>, <code>/bug-fix</code> <strong>chỉ có trong Spec session</strong>. Trong <strong>Vibe session</strong>, chúng <strong>không hiện trong menu <code>/</code>, gõ vào cũng không nạp instructions</strong>. 2. Muốn steering hiện trong menu <code>/</code> → file phải đặt <code>inclusion: manual</code> hoặc <code>inclusion: auto</code> (Chương 2). 3. Tên lệnh đến từ <strong>tên file</strong> → đặt tên ngắn, rõ, không dấu cách (<code>review-de-kiem-tra</code>, không phải <code>Review De Check</code>).</p>
+<p>📌 <strong>Trên CLI:</strong> <code>kiro-cli agent list</code> liệt kê agent đã nhận diện; <code>kiro-cli chat --agent &lt;name&gt;</code> chạy agent như agent chính. Nếu bạn gọi tên agent <strong>không tồn tại</strong>, phiên <strong>báo lỗi chứ không âm thầm fallback</strong> về default.</p>
+<h3 id="xem-sub-agent-dang-lam-gi">Xem sub-agent đang làm gì</h3>
+<p>✅ CLI: <strong>Ctrl+G</strong> mở execution monitor (xem tool call và output từng sub-agent mà không ngắt chat) → <strong>Ctrl+D / Ctrl+U</strong> chuyển giữa các sub-agent → <strong>q</strong> về chat chính. ✅ IDE có Workflow bật: việc delegate chạy như <strong>background workflow run</strong>, bạn tiếp tục làm việc khác và theo dõi ở bảng <strong>Workflows</strong>. Nếu workflows <strong>tắt</strong>: agent chính chờ tới khi <strong>tất cả</strong> sub-agent xong mới đi tiếp. 📌 CLI ≥ 2.34, mục <strong>Workflow use</strong> trong <code>/settings features</code> chọn tần suất: <em>Only when asked</em> / <em>Only for large tasks</em> / <em>As much as possible</em>. 📌 Mỗi phiên sub-agent <strong>ghi lại ID phiên cha</strong> để truy vết; xoá phiên cha (CLI ≥ 3.7) sẽ xoá luôn các phiên sub-agent của nó sau khi việc đang chạy kết thúc.</p>
+</section><section class="sec"><h2 id="5-6-song-song-dag-phu-thuoc-va-vong-lap-review">5.6 Song song, DAG phụ thuộc, và vòng lặp review</h2>
+<h3 id="song-song">Song song</h3>
+<p>✅ Sub-agent chạy song song, độc lập. Dùng cho: refactor nhiều file cùng lúc, nghiên cứu nhiều chủ đề song song, chạy nhiều luồng phân tích độc lập, fetch nhiều ticket một lượt.</p>
+<h3 id="task-dependencies-dag">Task dependencies (DAG)</h3>
+<p>✅ Agent chính <strong>lập toàn bộ đồ thị trước</strong>, rồi chạy theo thứ tự: việc độc lập → song song; việc có phụ thuộc → chờ.</p>
+<p>⚠️ <strong>“Task graphs are planned upfront and cannot be modified during execution.”</strong> Đồ thị chốt <strong>trước khi sub-agent đầu tiên chạy</strong>. Đây là khác biệt lớn so với Specs (tasks.md chỉnh được giữa đường — Chương 3) → nếu thầy/cô còn đổi ý giữa chừng, đừng khoá vào DAG.</p>
+<h3 id="review-loops">Review loops</h3>
+<p>✅ Một giai đoạn có thể <strong>quay lại</strong> giai đoạn trước khi kết quả chưa đạt (reviewer trả bài cho implementer). Pipeline lặp gồm:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Khóa</th>
+<th style="text-align: left;">Ý nghĩa</th>
+<th style="text-align: left;">Ràng buộc đã công bố</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Khóa" style="text-align: left;"><code>target</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">giai đoạn chạy lại</td>
+<td data-label="Ràng buộc đã công bố" style="text-align: left;">không được là <strong>chính nó</strong></td>
+</tr>
+<tr>
+<td data-label="Khóa" style="text-align: left;"><code>trigger</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">đoạn text trong output kích hoạt vòng lặp</td>
+<td data-label="Ràng buộc đã công bố" style="text-align: left;">dài <strong>tối thiểu 4 ký tự</strong></td>
+</tr>
+<tr>
+<td data-label="Khóa" style="text-align: left;"><code>max_iterations</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">trần an toàn</td>
+<td data-label="Ràng buộc đã công bố" style="text-align: left;">từ <strong>1 đến 10</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ Vòng lặp <strong>hai chiều A → B → A</strong> bị từ chối.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Implement the feature, then have a reviewer check it and send it back
+for fixes until it passes (trigger: NEEDS_CHANGES)</code><button class="code-copy" type="button">sao chép</button></pre>
+</section><section class="sec"><h2 id="5-7-thuc-hanh-prompts-dung-ngay-va-custom-agent-mau">5.7 Thực hành: prompts dùng ngay và custom agent mẫu</h2>
+<h3 id="giao-viec-song-song-khong-can-tao-custom-agent">Giao việc song song — không cần tạo custom agent</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Run subagents to analyze the authentication module, payment module,
+and notification module in parallel. For each module, identify:
+entry points, dependencies, external integrations, and potential issues.
+Trả kết quả dạng bảng: module | finding | mức rủi ro | file liên quan.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Dùng subagent đọc tất cả test files và tóm tắt test coverage hiện tại cho
+từng module. Mỗi module tối đa 5 dòng, kèm số test đã tìm thấy.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Use subagents to fetch and summarize these 5 Jira tickets in parallel:
+ABC-123, ABC-124, ABC-125, ABC-126, ABC-127.</code><button class="code-copy" type="button">sao chép</button></pre>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image5.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image5.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<h3 id="ba-custom-agent-mau-cho-ho-so-su-pham">Ba custom agent mẫu cho hồ sơ sư phạm</h3>
+<p>✅ Cả ba dùng schema hiện hành. Điểm chung: <strong>không cấp <code>shell</code></strong>, <code>description</code> viết theo “dùng khi…”, steering để Kiro tự kế thừa.</p>
+<p><strong>1) <code>ket-noi-chuyen-mon.md</code> — dò điểm nghẽn kiến thức trong bảng điểm ẩn danh</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>---
+name: ket-noi-chuyen-mon
+description: Dùng khi cần phân tích bảng điểm hoặc phiếu trả lời đã ẩn danh (HS01, HS02…) để tìm câu nhiều em sai nhất và nhóm học sinh cần phụ đạo. Chỉ đọc, không sửa file.
+tools: ["read"]
+model: claude-sonnet-4.6
+permissions:
+  rules:
+    - capability: fs_read
+      match: ["05_Kiem_Tra_Danh_Gia_Minh_Bach/**"]
+      effect: allow
+welcomeMessage: "Đưa tôi file CSV điểm đã ẩn danh nhé."
+---
+
+Bạn là tổ trưởng chuyên môn phụ trách phân tích dữ liệu đánh giá.
+
+## Nhiệm vụ
+- Xác định tối đa 5 câu hỏi có tỉ lệ sai cao nhất, kèm tỉ lệ % và lỗi điển hình.
+- Xếp học sinh thành 3 nhóm: cần bồi dưỡng, theo sát, nâng cao — chỉ dùng mã HS.
+- Đề xuất 1 hoạt động phụ đạo 15 phút cho mỗi điểm nghẽn, bám CTGDPT 2018.
+
+## Ràng buộc
+- TUYỆT ĐỐI không bịa số liệu: nếu file thiếu cột, báo thiếu rồi dừng.
+- Không suy ra danh tính học sinh; không yêu cầu họ tên/SĐT.
+- Ghi rõ đây là bản phân tích để giáo viên duyệt, không phải kết luận chính thức.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>2) <code>ho-so-ky-thuat.md</code> — soát thể thức văn bản</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>---
+name: ho-so-ky-thuat
+description: Dùng khi cần soát thể thức một văn bản sư phạm (đầu đề, quốc hiệu, tên đề, căn cứ pháp lý) theo quy định hiện hành trước khi in.
+tools: ["read"]
+model: claude-sonnet-4.6
+---
+
+Bạn là người soát thể thức văn bản trường THCS.
+
+## Checklist
+1. Đầu đề chỉ 2 dòng: `SỞ GIÁO DỤC VÀ ĐÀO TẠO &lt;TỈNH&gt;` → `TRƯỜNG &lt;TÊN TRƯỜNG&gt;`, in hoa.
+2. Không xuất hiện dòng "PHÒNG GD&amp;ĐT …" (đã bỏ cấp huyện từ 01/7/2025).
+3. Có `ĐỀ CHÍNH THỨC` ở giữa trang nếu là đề kiểm tra.
+4. Mọi số hiệu văn bản phải nằm trong `01_Phap_Ly_Chuan_Bo_GDDT/`; số không kiểm chứng được → đề nghị bổ sung văn bản gốc, không giữ lại.
+
+## Đầu ra
+Bảng: vị trí | hiện trạng | cần sửa | căn cứ. Kết luận: ĐẠT / CẦN SỬA.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>3) <code>hoc-lieu-3d.md</code> — học liệu trực quan chạy được ngay</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "name": "hoc-lieu-3d",
+  "description": "Dùng khi cần tạo mô phỏng/game học tập HTML tự chạy cho môn Tự nhiên (Toán, KHTN, Công nghệ, Địa lí).",
+  "tools": ["read", "write"],
+  "model": "claude-sonnet-4.6",
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["04_Hoc_Lieu_So_Va_Sang_Tao/San_Pham_Cua_Toi/**"], "effect": "allow" }
+    ]
+  }
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Bạn là chuyên viên thiết kế học liệu số cho giáo viên phổ thông Việt Nam.
+
+## Sản phẩm
+Một file .html tự chạy, mở trực tiếp bằng trình duyệt, không cần cài đặt.
+
+## Bắt buộc
+- Có slider thay đổi tham số để học sinh thấy bản chất hiện tượng.
+- Công thức hiển thị bằng KaTeX/MathJax, không lỗi font.
+- Phản hồi giải thích kiến thức ngay khi đúng/sai, gắn mục tiêu bài học.
+- Phụ thuộc CDN phải có fallback chạy offline; kèm phương án bản in giấy.
+- Ghi chú minh bạch nội dung do AI tạo sinh.</code><button class="code-copy" type="button">sao chép</button></pre>
+<h3 id="prompt-tao-custom-agent-dung-tao-file-tay">Prompt tạo custom agent (đừng tạo file tay)</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo custom subagent tên review-de-kiem-tra, file .kiro/agents/review-de-kiem-tra.md.
+Agent này chỉ ĐỌC: soát đề kiểm tra so với ma trận 40/30/20/10 và đặc tả,
+phát hiện câu ngoài Yêu cầu cần đạt của CTGDPT 2018. Không cho tool ghi file.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo agent doc-giam-khao: tools chỉ có read, permissions deny mọi fs_write,
+nhiệm vụ tìm hardcoded secret, PII học sinh, và lỗ hổng OWASP Top 10
+trong các file .html của thư mục học liệu.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo orchestrator agent danh-gia-tong-hop: tools gồm read, write, subagent.
+Nó sẽ giao việc cho ket-noi-chuyen-mon và ho-so-ky-thuat chạy song song rồi
+gộp thành một báo cáo. Thêm permissions allow subagent cho hai agent kia.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 Sau khi tạo: <strong>chạy lại/khởi động phiên mới</strong>, xác nhận agent đã được nhận (CLI: <code>kiro-cli agent list</code>), rồi gọi tường minh một lần để thử trước khi tin vào chế độ tự động.</p>
+</section><section class="sec"><h2 id="5-8-khac-phuc-su-co">5.8 Khắc phục sự cố</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Triệu chứng</th>
+<th style="text-align: left;">Nguyên nhân thường gặp</th>
+<th style="text-align: left;">Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Sub-agent không khởi động</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Mô tả task mơ hồ, không actionable</td>
+<td data-label="Cách xử lý" style="text-align: left;">Viết lại: phạm vi + đầu ra + giới hạn dòng</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">“Unknown agent”</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Sai tên, hoặc agent đặt sai scope</td>
+<td data-label="Cách xử lý" style="text-align: left;"><code>kiro-cli agent list</code>; kiểm tra <code>.kiro/agents/</code> vs <code>~/.kiro/agents/</code></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Agent không chịu dùng MCP tool</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Thiếu <code>@server</code>/<code>@server/tool</code> trong <code>tools</code>, hoặc quên <code>includeMcpJson: true</code></td>
+<td data-label="Cách xử lý" style="text-align: left;">Thêm selector; xem <code>mcpServers</code> đúng schema Chương 6</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Agent cha không spawn được sub-agent</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Quên <code>"subagent"</code> trong <code>tools</code></td>
+<td data-label="Cách xử lý" style="text-align: left;">Thêm <code>subagent</code> (hoặc <code>subagent/&lt;tên&gt;</code> để giới hạn)</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Liên tục bị hỏi duyệt</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;"><code>allow</code> của sub-agent không có hiệu lực khi làm sub-agent</td>
+<td data-label="Cách xử lý" style="text-align: left;">Đẩy rule lên agent cha / <code>permissions.yaml</code> user / workspace</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Kết quả thiếu, làm trùng việc</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Task nằm giữa chừng bị đổi</td>
+<td data-label="Cách xử lý" style="text-align: left;">Đồ thị khoá trước khi chạy → chốt phạm vi từ đầu, hoặc dùng Specs</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;"><code>resources</code> bị cắt im lặng</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Vượt 32 file / 100.000 ký tự / 1 MiB mỗi file</td>
+<td data-label="Cách xử lý" style="text-align: left;">Thu hẹp glob, hoặc dùng <code>knowledgeBase</code></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Steering không ảnh hưởng tới agent</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Setting <code>chat.disableInheritingDefaultResources = true</code>, hoặc file steering sai định dạng</td>
+<td data-label="Cách xử lý" style="text-align: left;">Kiểm tra setting; xem checklist “Steering không được load” ở 2.14</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;">Hook không chạy như mong đợi trong sub-agent</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Trigger cô lập theo sub-agent</td>
+<td data-label="Cách xử lý" style="text-align: left;">Dùng <code>SubagentStop</code>; đặt hook đúng scope</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng" style="text-align: left;"><code>model:</code> không nhận</td>
+<td data-label="Nguyên nhân thường gặp" style="text-align: left;">Model ID đã hết vòng đời hoặc không khả dụng</td>
+<td data-label="Cách xử lý" style="text-align: left;"><code>/model</code> để xem danh sách; <strong><code>claude-sonnet-4</code> hết hiệu lực 14-10-2026</strong> → dùng <code>claude-sonnet-4.6</code>. Khi model unavailable, <strong>prompt đầu tiên có thể fail</strong> thay vì tự fallback</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="5-9-checklist-subagents">5.9 Checklist Subagents</h2>
+<p><strong>Trước khi giao việc</strong> - ✅ Task <strong>đọc nhiều / độc lập / không cần nhớ đoạn chat hiện tại</strong> - ✅ Mô tả self-contained, nêu định dạng đầu ra - ✅ Không giao phần đang chạy của Specs (trạng thái Spec bị cô lập)</p>
+<p><strong>Khi khai báo agent</strong> - ✅ File <code>.kiro/agents/&lt;tên&gt;.md</code> hoặc <code>.json</code>; scope workspace hay global đã chủ đích - ✅ <code>description</code> viết theo “dùng khi…” để chế độ tự động chọn đúng - ✅ <code>tools</code> dùng <strong>selector</strong>, <code>permissions</code> dùng <strong>capability</strong> — không lẫn - ✅ Cần spawn sub-agent → có <code>subagent</code> trong <code>tools</code> - ✅ <code>model</code> còn vòng đời; biết rằng unavailable có thể làm fail prompt đầu - ✅ Chỉ cấp <code>write</code>/<code>shell</code> khi thật sự cần, kèm <code>permissions.rules</code> hẹp - ✅ Cấu hình nằm trong repo (<code>.kiro/agents/</code>) để team chia sẻ; CLI 2.x cũ → chạy <code>/upgrade-agent</code></p>
+<p><strong>Khi vận hành</strong> - ✅ Gọi tường minh một lần để nghiệm thu trước khi dựa vào auto-select - ✅ CLI dùng Ctrl+G theo dõi; IDE theo dõi ở Workflows - ✅ Kiểm tra <strong>credit</strong> — nhiều sub-agent song song = nhiều lượt model (Chương 12-B) - ✅ IDE: đặt tên file agent thật gọn vì <strong>tên file thành slash command</strong> (<code>/review-de-kiem-tra</code>); CLI thì không - ❌ Đừng tin rằng sub-agent thấy lịch sử hội thoại của phiên chính</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-4.html"><small>← Trang trước · Chương 4</small>Chương 4 — Hooks — dây chuyền tự động</a><a class="next" href="chuong-6.html"><small>Chương 6 · Trang tiếp →</small>Chương 6 — MCP — cắm hệ thống thật</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

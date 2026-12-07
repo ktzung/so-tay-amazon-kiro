@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu &amp; câu lệnh · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Toàn bộ khối câu lệnh và cấu hình trong sổ tay, lọc theo chương và sao chép được.">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/mau-cau-lenh.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html" aria-current="page">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main"><section class="page-head"><div class="wrap"><p class="ch-eyebrow">Thư viện mẫu</p><h1>78 khối câu lệnh &amp; cấu hình, chép được ngay</h1><p class="ch-lead">Mọi khối mã trong sổ tay được gom lại đây theo chương, giữ nguyên dấu cách và xuống dòng. Chỗ nào in nghiêng trong khung là <em>chỗ thầy/cô phải thay</em> (tên trường, tên lớp, tên tệp). Đọc ngữ cảnh trước khi dán — đừng dùng mẫu mình chưa hiểu.</p></div></section><section class="lib"><div class="wrap"><div class="lib-tools"><input id="q" type="search" placeholder="Lọc: hook, steering, model, credit…" autocomplete="off"><select id="chsel"><option value="">Mọi chương</option><option value="ch-2">Chương 2 · Steering — bộ nhớ của dự án</option><option value="ch-3">Chương 3 · Specs — làm từ đặc tả</option><option value="ch-4">Chương 4 · Hooks — dây chuyền tự động</option><option value="ch-5">Chương 5 · Custom agents — giao việc</option><option value="ch-6">Chương 6 · MCP — cắm hệ thống thật</option><option value="ch-7">Chương 7 · Làm việc hàng ngày</option><option value="ch-8">Chương 8 · Quy trình tổ &amp; adoption</option><option value="ch-9">Chương 9 · Nhật ký đối chiếu nguồn</option><option value="ch-12">Chương 12 · Từ điển thuật ngữ &amp; viết tắt</option></select></div><p class="lib-count" id="pcount">78 câu lệnh</p><div id="plib"><h3 class="lib-ch" id="ch-2"><span class="lib-ch-n">Chương 2</span><span class="lib-ch-t">Steering — bộ nhớ của dự án</span><span class="lib-ch-c">16 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="2" data-search="bang che do (dung ten khoa, dung dieu kien) ---
+inclusion: filematch
+filematchpattern: ["**/*.ts", "**/*.tsx", "**/tsconfig.*.json"]
+---
+
+---
+inclusion: auto
+name: api-design
+description: rest api design patterns and conventions. use when creating or modifying api endpoints.
+---"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Bảng chế độ (đúng tên khoá, đúng điều kiện)</h3><div class="ptext">---
+inclusion: fileMatch
+fileMatchPattern: ["**/*.ts", "**/*.tsx", "**/tsconfig.*.json"]
+---
+
+---
+inclusion: auto
+name: api-design
+description: REST API design patterns and conventions. Use when creating or modifying API endpoints.
+---</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#bang-che-do-dung-ten-khoa-dung-dieu-kien">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="file references #[[file:api/openapi.yaml]]                       # ca file
+#[[file:src/auth/login.tsx:40-85]]               # chi dong 40-85
+#[[file:src/examples/servicetemplate.cs]]
+#[[folder:src/components/ui]]                    # liet ke thu muc (1 cap)"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>File References</h3><div class="ptext">#[[file:api/openapi.yaml]]                       # cả file
+#[[file:src/auth/Login.tsx:40-85]]               # chỉ dòng 40-85
+#[[file:src/examples/ServiceTemplate.cs]]
+#[[folder:src/components/ui]]                    # liệt kê thư mục (1 cấp)</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#file-references">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="cach 1: auto-generate foundational steering buoc 1: mo kiro panel (click bieu tuong ghost o sidebar trai)
+buoc 2: tim section "agent steering"
+buoc 3: click nut "generate steering docs" (hoac nut + → "foundation steering files")
+buoc 4: kiro tu dong phan tich project → tao product.md, tech.md, structure.md"><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Bước 1: Mở Kiro Panel (click biểu tượng Ghost ở sidebar trái)
+Bước 2: Tìm section "Agent Steering"
+Bước 3: Click nút "Generate Steering Docs" (hoặc nút + → "Foundation steering files")
+Bước 4: Kiro tự động phân tích project → tạo product.md, tech.md, structure.md</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="cach 1: auto-generate foundational steering tao mot steering file cho coding standards cua project nay.
+project dung java spring boot, naming convention: camelcase cho methods,
+pascalcase cho classes. moi service phai co interface.
+error handling dung custom exception. sql dung parameterized queries.
+inclusion: always."><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Tạo một steering file cho coding standards của project này.
+Project dùng Java Spring Boot, naming convention: camelCase cho methods,
+PascalCase cho classes. Mỗi service phải có interface.
+Error handling dùng custom exception. SQL dùng parameterized queries.
+Inclusion: always.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="cach 1: auto-generate foundational steering tao steering file chua business rules cho module thanh toan.
+quy tac: refund chi trong 24h, giao dich tren 100 trieu can otp,
+settlement cycle la t+2, margin ratio toi da 50%.
+inclusion: filematch cho **/payment/**, **/transaction/**"><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Tạo steering file chứa business rules cho module thanh toán.
+Quy tắc: refund chỉ trong 24h, giao dịch trên 100 triệu cần OTP,
+settlement cycle là T+2, margin ratio tối đa 50%.
+Inclusion: fileMatch cho **/payment/**, **/transaction/**</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="cach 1: auto-generate foundational steering tao steering file mo ta ha tang hien tai: windows server 2019,
+.net framework 4.8, sql server 2017, deploy manual qua rdp.
+khong duoc de xuat docker, microservices, hoac .net core.
+inclusion: always."><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Tạo steering file mô tả hạ tầng hiện tại: Windows Server 2019,
+.NET Framework 4.8, SQL Server 2017, deploy manual qua RDP.
+KHÔNG được đề xuất Docker, microservices, hoặc .NET Core.
+Inclusion: always.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="cach 1: auto-generate foundational steering tao steering file cho security standards. yeu cau: moi api phai co
+jwt auth, input validation bat buoc, sensitive data encrypt aes-256,
+audit log cho moi write operation.
+inclusion: filematch cho **/auth/**, **/api/**, **/trading/**"><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Tạo steering file cho security standards. Yêu cầu: mọi API phải có
+JWT auth, input validation bắt buộc, sensitive data encrypt AES-256,
+audit log cho mọi write operation.
+Inclusion: fileMatch cho **/auth/**, **/api/**, **/trading/**</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="cach 1: auto-generate foundational steering tao steering file liet ke edge cases can xu ly trong services:
+- null/empty inputs → tra loi ro rang
+- concurrent access → kiem tra race condition
+- timeout external service → retry 3 lan, fallback
+- so hoa don trung → reject, ghi log
+inclusion: filematch cho **/services/**, **/handlers/**"><p class="lib-meta"><span class="lib-num">08</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 1: Auto-generate Foundational Steering</h3><div class="ptext">Tạo steering file liệt kê edge cases cần xử lý trong services:
+- Null/empty inputs → trả lỗi rõ ràng
+- Concurrent access → kiểm tra race condition
+- Timeout external service → retry 3 lần, fallback
+- Số hóa đơn trùng → reject, ghi log
+Inclusion: fileMatch cho **/services/**, **/handlers/**</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-1-auto-generate-foundational-steering">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="cach 3: tu kiro panel (manual) 1. kiro panel → agent steering → click "+"
+2. chon scope: workspace hoac global
+3. dat ten (vi du: api-standards.md)
+4. viet noi dung bang markdown
+5. click "refine" de kiro cai thien (chi workspace)"><p class="lib-meta"><span class="lib-num">09</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách 3: Từ Kiro Panel (Manual)</h3><div class="ptext">1. Kiro Panel → Agent Steering → click "+"
+2. Chọn scope: Workspace hoặc Global
+3. Đặt tên (ví dụ: api-standards.md)
+4. Viết nội dung bằng markdown
+5. Click "Refine" để Kiro cải thiện (chỉ workspace)</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#cach-3-tu-kiro-panel-manual">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="2.9 use case: tich luy domain knowledge tu dong {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "capture business context",
+      "description": "cuoi phien, hoi co nen luu quy tac nghiep vu moi vao steering khong",
+      "trigger": "stop",
+      "action": {
+        "type": "agent",
+        "prompt": "review the conversation. if the user provided business rules, domain logic, system constraints, or edge cases, ask if they want to save it "><p class="lib-meta"><span class="lib-num">10</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: tích lũy domain knowledge tự động</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture Business Context",
+      "description": "Cuối phiên, hỏi có nên lưu quy tắc nghiệp vụ mới vào steering không",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the conversation. If the user provided business rules, domain logic, system constraints, or edge cases, ASK if they want to save it to .kiro/steering/business-rules.md."
+      }
+    },
+    {
+      "name": "Detect New Business Context",
+      "description": "Trong phiên, nhắc ngay khi phát hiện quy tắc mới",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "agent",
+        "prompt": "If the user's message contains NEW business rules not already in steering files, add a tip: '💡 Nói \"lưu vào steering\" nếu muốn Kiro nhớ lâu dài.'"
+      }
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-9-use-case-tich-luy-domain-knowledge-tu-dong">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="2.10 use case: enforce coding standards cho ca team &lt;!-- .kiro/steering/coding-standards.md --&gt;
+---
+inclusion: always
+---
+
+# coding standards
+
+## naming
+- class: pascalcase · method: camelcase · cot/truong db: snake_case
+
+## architecture
+controller → service → repository (khong "phim tat" bang cach goi thang repository tu controller)
+
+## sql
+always parameterized queries — khong noi chuoi sql
+
+## code mau de bat chuoc
+#[[file:src/examples/servicetem"><p class="lib-meta"><span class="lib-num">11</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: enforce coding standards cho cả team</h3><div class="ptext">&lt;!-- .kiro/steering/coding-standards.md --&gt;
+---
+inclusion: always
+---
+
+# Coding Standards
+
+## Naming
+- Class: PascalCase · Method: camelCase · Cột/trường DB: snake_case
+
+## Architecture
+Controller → Service → Repository (không "phím tắt" bằng cách gọi thẳng Repository từ Controller)
+
+## SQL
+ALWAYS parameterized queries — KHÔNG nối chuỗi SQL
+
+## Code mẫu để bắt chước
+#[[file:src/examples/ServiceTemplate.cs]]
+#[[file:src/examples/RepositoryTemplate.cs]]</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-10-use-case-enforce-coding-standards-cho-ca-team">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="2.10 use case: enforce coding standards cho ca team {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "standards check",
+      "trigger": "posttooluse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "verify the code just written follows .kiro/steering/coding-standards.md. check naming, architecture pattern, error handling. chi bao lech chuan, khong tu refactor phan khac."
+      }
+    }
+  ]
+}"><p class="lib-meta"><span class="lib-num">12</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: enforce coding standards cho cả team</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Standards Check",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "Verify the code just written follows .kiro/steering/coding-standards.md. Check naming, architecture pattern, error handling. Chỉ báo lệch chuẩn, KHÔNG tự refactor phần khác."
+      }
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-10-use-case-enforce-coding-standards-cho-ca-team">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="2.11 use case: security policy cho he thong tai chinh &lt;!-- .kiro/steering/security.md --&gt;
+---
+inclusion: filematch
+filematchpattern: ["**/trading/**", "**/transaction/**", "**/auth/**"]
+---
+
+# security requirements
+
+- moi api: authentication + authorization (khong co endpoint "tam open")
+- input validation cho **all** user inputs
+- sql: always parameterized, never concatenation
+- sensitive data: aes-256 at rest, tls 1.3 in transit
+- audit logging cho"><p class="lib-meta"><span class="lib-num">13</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: security policy cho hệ thống tài chính</h3><div class="ptext">&lt;!-- .kiro/steering/security.md --&gt;
+---
+inclusion: fileMatch
+fileMatchPattern: ["**/trading/**", "**/transaction/**", "**/auth/**"]
+---
+
+# Security Requirements
+
+- Mọi API: authentication + authorization (không có endpoint "tạm open")
+- Input validation cho **ALL** user inputs
+- SQL: ALWAYS parameterized, NEVER concatenation
+- Sensitive data: AES-256 at rest, TLS 1.3 in transit
+- Audit logging cho mọi data mutation</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-11-use-case-security-policy-cho-he-thong-tai-chinh">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="2.11 use case: security policy cho he thong tai chinh {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "security gate",
+      "trigger": "pretooluse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "before writing: 1) input validation? 2) auth checks? 3) no hardcoded secrets? 4) audit logging? 5) encrypted sensitive data? neu thieu bat ky muc nao, noi ro va sua truoc khi ghi file."
+      }
+    }
+  ]
+}"><p class="lib-meta"><span class="lib-num">14</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: security policy cho hệ thống tài chính</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Security Gate",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "agent",
+        "prompt": "Before writing: 1) Input validation? 2) Auth checks? 3) No hardcoded secrets? 4) Audit logging? 5) Encrypted sensitive data? Nếu thiếu bất kỳ mục nào, nói rõ và sửa trước khi ghi file."
+      }
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-11-use-case-security-policy-cho-he-thong-tai-chinh">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="2" data-search="2.12 use case: rang buoc ha tang de ai khong de xuat sai &lt;!-- .kiro/steering/infrastructure.md --&gt;
+---
+inclusion: always
+---
+
+# infrastructure constraints
+
+## dang dung (chi duoc de xuat trong danh sach nay)
+windows server 2019 · .net framework 4.8 · sql server 2017 · iis
+
+## khong de xuat
+docker · kubernetes · microservices · .net core/5/6/7/8 · ef core
+
+## khong dung
+entity framework, dapper → dung ado.net + raw sql
+
+## deploy
+manual qua rdp, **khong "><p class="lib-meta"><span class="lib-num">15</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: ràng buộc hạ tầng để AI không đề xuất sai</h3><div class="ptext">&lt;!-- .kiro/steering/infrastructure.md --&gt;
+---
+inclusion: always
+---
+
+# Infrastructure Constraints
+
+## ĐANG DÙNG (chỉ được đề xuất trong danh sách này)
+Windows Server 2019 · .NET Framework 4.8 · SQL Server 2017 · IIS
+
+## KHÔNG ĐỀ XUẤT
+Docker · Kubernetes · microservices · .NET Core/5/6/7/8 · EF Core
+
+## KHÔNG DÙNG
+Entity Framework, Dapper → dùng ADO.NET + raw SQL
+
+## DEPLOY
+Manual qua RDP, **không có CI/CD** → mọi hướng dẫn dạng "thêm vào pipeline" là vô nghĩa
+
+## KỸ THUẬT PHỤ
+Logging: log4net · DI: không có (manual instantiation)
+
+&gt; Vì sao CẤM: team vận hành 2 người, không có registry, không có pipeline.
+&gt; Khi nào được xét lại: khi có hạ tầng staging và người vận hành thứ ba.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-12-use-case-rang-buoc-ha-tang-de-ai-khong-de-xuat-sai">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="2" data-search="2.13 use case: conditional context cho du an nhieu he thong &lt;!-- .kiro/steering/hsx-integration.md --&gt;
+---
+inclusion: filematch
+filematchpattern: ["**/gateway/**", "**/integration/**"]
+---
+
+# hsx/hnx integration
+
+## protocol
+fix 4.4, persistent tcp, heartbeat 30s
+
+## timeout &amp; retry
+5s/message, 3 retries — khong doi ma khong co phe duyet cua kien truc su
+
+## error codes
+#[[file:docs/hsx-error-codes.md]]
+
+## quy tac bat buoc cho moi external call
+timeout + "><p class="lib-meta"><span class="lib-num">16</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: conditional context cho dự án nhiều hệ thống</h3><div class="ptext">&lt;!-- .kiro/steering/hsx-integration.md --&gt;
+---
+inclusion: fileMatch
+fileMatchPattern: ["**/gateway/**", "**/integration/**"]
+---
+
+# HSX/HNX Integration
+
+## Protocol
+FIX 4.4, persistent TCP, heartbeat 30s
+
+## Timeout &amp; retry
+5s/message, 3 retries — KHÔNG đổi mà không có phê duyệt của kiến trúc sư
+
+## Error codes
+#[[file:docs/hsx-error-codes.md]]
+
+## Quy tắc bắt buộc cho mọi external call
+timeout + retry + circuit breaker + fallback</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-2.html#2-13-use-case-conditional-context-cho-du-an-nhieu-he-thong">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-3"><span class="lib-ch-n">Chương 3</span><span class="lib-ch-t">Specs — làm từ đặc tả</span><span class="lib-ch-c">11 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="3" data-search="cau truc 3 file cot loi .kiro/specs/&lt;feature-name&gt;/
+├── requirements.md   ← user stories + acceptance criteria (ears notation)
+│                       (bugfix spec dung bugfix.md thay cho requirements.md)
+├── design.md         ← kien truc, sequence diagrams, components
+└── tasks.md          ← ke hoach trien khai voi discrete tasks, co trang thai tung task"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cấu trúc 3 file cốt lõi</h3><div class="ptext">.kiro/specs/&lt;feature-name&gt;/
+├── requirements.md   ← User stories + acceptance criteria (EARS notation)
+│                       (Bugfix Spec dùng bugfix.md thay cho requirements.md)
+├── design.md         ← Kiến trúc, sequence diagrams, components
+└── tasks.md          ← Kế hoạch triển khai với discrete tasks, có trạng thái từng task</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#cau-truc-3-file-cot-loi">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="3" data-search="3.2 quy trinh ba giai doan requirements → design → tasks ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│ requirements │ ──→ │    design    │ ──→ │    tasks     │
+│              │     │              │     │              │
+│ can build gi│     │ build the nao│     │ tung buoc    │
+└──────────────┘     └──────────────┘     └──────────────┘"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Quy trình ba giai đoạn requirements → design → tasks</h3><div class="ptext">┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│ Requirements │ ──→ │    Design    │ ──→ │    Tasks     │
+│              │     │              │     │              │
+│ CẦN BUILD GÌ│     │ BUILD THẾ NÀO│     │ TỪNG BƯỚC    │
+└──────────────┘     └──────────────┘     └──────────────┘</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#3-2-quy-trinh-ba-giai-doan-requirements-design-tasks">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="3" data-search="3.4 ears notation — viet yeu cau de may kiem chung duoc when [condition/event]
+the system shall [expected behavior]
+
+vi du chinh thuc:
+when a user submits a form with invalid data
+the system shall display validation errors next to the relevant fields"><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>EARS notation — viết yêu cầu để máy kiểm chứng được</h3><div class="ptext">WHEN [condition/event]
+THE SYSTEM SHALL [expected behavior]
+
+Ví dụ chính thức:
+WHEN a user submits a form with invalid data
+THE SYSTEM SHALL display validation errors next to the relevant fields</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#3-4-ears-notation-viet-yeu-cau-de-may-kiem-chung-duoc">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="3" data-search="3.4 ears notation — viet yeu cau de may kiem chung duoc when [condition]            then the system [incorrect behavior]   ← loi hien tai
+when [condition]            the system shall [correct behavior]    ← sau khi sua
+when [condition]            the system shall continue to [behavior] ← phai giu nguyen"><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>EARS notation — viết yêu cầu để máy kiểm chứng được</h3><div class="ptext">WHEN [condition]            THEN the system [incorrect behavior]   ← lỗi hiện tại
+WHEN [condition]            THE SYSTEM SHALL [correct behavior]    ← sau khi sửa
+WHEN [condition]            THE SYSTEM SHALL CONTINUE TO [behavior] ← phải giữ nguyên</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#3-4-ears-notation-viet-yeu-cau-de-may-kiem-chung-duoc">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="3" data-search="prompt mau — feature spec (requirements-first) toi muon xay dung tinh nang dang nhap bang otp qua sms.
+user nhap so dien thoai, nhan otp, verify va duoc cap jwt token.
+otp co hieu luc 5 phut, toi da 3 lan nhap sai."><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu — Feature Spec (Requirements-First)</h3><div class="ptext">Tôi muốn xây dựng tính năng đăng nhập bằng OTP qua SMS.
+User nhập số điện thoại, nhận OTP, verify và được cấp JWT token.
+OTP có hiệu lực 5 phút, tối đa 3 lần nhập sai.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#prompt-mau-feature-spec-requirements-first">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="3" data-search="prompt mau — feature spec (requirements-first) xay dung he thong margin call alert cho cong ty chung khoan.
+khi margin ratio &lt; 130%, gui canh bao qua sms + push notification.
+khi &lt; 100%, tu dong force sell.
+integrate voi sms gateway fpt va mobile app.
+backend: spring boot, db: postgresql, queue: rabbitmq."><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu — Feature Spec (Requirements-First)</h3><div class="ptext">Xây dựng hệ thống margin call alert cho công ty chứng khoán.
+Khi margin ratio &lt; 130%, gửi cảnh báo qua SMS + push notification.
+Khi &lt; 100%, tự động force sell.
+Integrate với SMS gateway FPT và mobile app.
+Backend: Spring Boot, DB: PostgreSQL, Queue: RabbitMQ.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#prompt-mau-feature-spec-requirements-first">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="3" data-search="prompt mau — feature spec (requirements-first) refactor module payment tu monolithic sang event-driven.
+hien tai code nam trong paymentcontroller.java (2000 dong).
+tach thanh: paymentservice, refundservice, notificationservice.
+dung domain events qua spring applicationevent."><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu — Feature Spec (Requirements-First)</h3><div class="ptext">Refactor module payment từ monolithic sang event-driven.
+Hiện tại code nằm trong PaymentController.java (2000 dòng).
+Tách thành: PaymentService, RefundService, NotificationService.
+Dùng domain events qua Spring ApplicationEvent.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#prompt-mau-feature-spec-requirements-first">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="3" data-search="prompt mau — quick spec (nhanh nhat, khong gate) quick spec: them dark mode toggle vao app react.
+luu preference vao localstorage, apply css variables,
+default theo system preference."><p class="lib-meta"><span class="lib-num">08</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu — Quick Spec (nhanh nhất, không gate)</h3><div class="ptext">Quick Spec: Thêm dark mode toggle vào app React.
+Lưu preference vào localStorage, apply CSS variables,
+default theo system preference.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#prompt-mau-quick-spec-nhanh-nhat-khong-gate">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="3" data-search="prompt mau — bugfix spec bug: khi 2 user dat lenh mua cung luc ma chi con 100 shares,
+ca 2 deu thanh cong nhung tong shares ban ra vuot available.
+expected: 1 lenh thanh cong, 1 bi reject "insufficient shares".
+environment: production, xay ra luc 9h sang peak trading."><p class="lib-meta"><span class="lib-num">09</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu — Bugfix Spec</h3><div class="ptext">Bug: Khi 2 user đặt lệnh mua cùng lúc mà chỉ còn 100 shares,
+cả 2 đều thành công nhưng tổng shares bán ra vượt available.
+Expected: 1 lệnh thành công, 1 bị reject "Insufficient shares".
+Environment: Production, xảy ra lúc 9h sáng peak trading.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#prompt-mau-bugfix-spec">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="3" data-search="3.7 use case: spec-driven cho feature phuc tap spec prompt: "dat lenh mua co phieu"
+
+→ requirements (ears — dang when … the system shall …):
+  when khach dat lenh mua, the system shall kiem tra so du &gt;= gia tri + phi
+  when lenh duoc gui,   the system shall lock so tien (pessimistic lock)
+  when gateway timeout &gt; 5s, the system shall retry 3 lan voi exponential backoff
+  when lenh bi reject,  the system shall unlock tien va ghi audit log
+
+→ de"><p class="lib-meta"><span class="lib-num">10</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: spec-driven cho feature phức tạp</h3><div class="ptext">Spec prompt: "Đặt lệnh mua cổ phiếu"
+
+→ Requirements (EARS — dạng WHEN … THE SYSTEM SHALL …):
+  WHEN khách đặt lệnh mua, THE SYSTEM SHALL kiểm tra số dư &gt;= giá trị + phí
+  WHEN lệnh được gửi,   THE SYSTEM SHALL lock số tiền (pessimistic lock)
+  WHEN gateway timeout &gt; 5s, THE SYSTEM SHALL retry 3 lần với exponential backoff
+  WHEN lệnh bị reject,  THE SYSTEM SHALL unlock tiền VÀ ghi audit log
+
+→ Design:
+  Pattern: Saga | DB: PostgreSQL advisory locks | Queue: RabbitMQ DLQ
+
+→ Tasks: 6 tasks với acceptance criteria</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#3-7-use-case-spec-driven-cho-feature-phuc-tap">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="3" data-search="context mat giua cac phien {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session summary",
+      "trigger": "sessionend",
+      "action": {
+        "type": "agent",
+        "prompt": "summarize: completed tasks, pending tasks, key decisions. update .kiro/steering/session-context.md"
+      }
+    }
+  ]
+}"><p class="lib-meta"><span class="lib-num">11</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Context mất giữa các phiên</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session Summary",
+      "trigger": "SessionEnd",
+      "action": {
+        "type": "agent",
+        "prompt": "Summarize: completed tasks, pending tasks, key decisions. Update .kiro/steering/session-context.md"
+      }
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-3.html#context-mat-giua-cac-phien">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-4"><span class="lib-ch-n">Chương 4</span><span class="lib-ch-t">Hooks — dây chuyền tự động</span><span class="lib-ch-c">15 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="4" data-search="schema day du (dung ten truong) {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "lint sau khi agent sua file typescript",
+      "description": "chay eslint de bat loi style ngay trong phien",
+      "trigger": "postfilesave",
+      "matcher": ".*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx eslint \"$kiro_file_path\" --fix"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Schema đầy đủ (đúng tên trường)</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint sau khi agent sửa file TypeScript",
+      "description": "Chạy eslint để bắt lỗi style ngay trong phiên",
+      "trigger": "PostFileSave",
+      "matcher": ".*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx eslint \"$KIRO_FILE_PATH\" --fix"
+      },
+      "timeout": 60,
+      "enabled": true
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#schema-day-du-dung-ten-truong">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="cach tao hook cach 1: kiro panel → agent hooks → "+" → "ask kiro to create a hook"
+        → mo ta bang ngon ngu tu nhien → review → save hook
+
+cach 2: chat truc tiep → kiro tao file .json trong .kiro/hooks/
+
+cach 3: command palette (cmd+shift+p) → "kiro: open kiro hook ui"
+        → "manually create a hook" → dien form"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cách tạo Hook</h3><div class="ptext">Cách 1: Kiro Panel → Agent Hooks → "+" → "Ask Kiro to create a hook"
+        → Mô tả bằng ngôn ngữ tự nhiên → Review → Save Hook
+
+Cách 2: Chat trực tiếp → Kiro tạo file .json trong .kiro/hooks/
+
+Cách 3: Command Palette (Cmd+Shift+P) → "Kiro: Open Kiro Hook UI"
+        → "Manually create a hook" → Điền form</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#cach-tao-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook pretooluse voi matcher "write": truoc khi agent viet code,
+kiem tra khong co hardcoded credentials, api keys, hoac connection strings.
+neu phat hien, yeu cau dung environment variables."><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook PreToolUse với matcher "write": trước khi agent viết code,
+kiểm tra không có hardcoded credentials, API keys, hoặc connection strings.
+Nếu phát hiện, yêu cầu dùng environment variables.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="prompt mau theo loai hook tao hook file save cho cac file duong dan chua /trading/ hoac /transaction/:
+moi khi agent sua file, verify code tuan thu t+2 settlement,
+margin limits, va co audit logging."><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook File Save cho các file đường dẫn chứa /trading/ hoặc /transaction/:
+mỗi khi agent sửa file, verify code tuân thủ T+2 settlement,
+margin limits, và có audit logging.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook file save voi matcher regex ".*src/.*\\.ts$":
+tu dong chay 'npm run test:affected' de test file lien quan."><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook File Save với matcher regex ".*src/.*\\.ts$":
+tự động chạy 'npm run test:affected' để test file liên quan.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="prompt mau theo loai hook tao hook posttooluse cho category "write": sau khi agent viet code,
+chay 'dotnet build --no-restore' va bao ket qua.
+neu build fail, yeu cau agent fix."><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook PostToolUse cho category "write": sau khi agent viết code,
+chạy 'dotnet build --no-restore' và báo kết quả.
+Nếu build fail, yêu cầu agent fix.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook file save cho file .ts va .tsx:
+tu dong chay 'prettier --write' tren dung file do."><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook File Save cho file .ts và .tsx:
+tự động chạy 'prettier --write' trên đúng file đó.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="prompt mau theo loai hook tao hook pretooluse cho "write": nhac agent chi sua code lien quan
+truc tiep den yeu cau user, khong refactor hay format code xung quanh."><p class="lib-meta"><span class="lib-num">08</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook PreToolUse cho "write": nhắc agent CHỈ sửa code liên quan
+trực tiếp đến yêu cầu user, KHÔNG refactor hay format code xung quanh.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook agent stop: khi agent hoan thanh, review cuoc hoi thoai.
+neu user cung cap business rules moi, hoi co muon luu vao
+.kiro/steering/business-rules.md khong."><p class="lib-meta"><span class="lib-num">09</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook Agent Stop: khi agent hoàn thành, review cuộc hội thoại.
+Nếu user cung cấp business rules mới, hỏi có muốn lưu vào
+.kiro/steering/business-rules.md không.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="prompt mau theo loai hook tao hook session end: tom tat session vua hoan thanh,
+update .kiro/steering/session-context.md voi: tasks done,
+tasks pending, key decisions."><p class="lib-meta"><span class="lib-num">10</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook Session End: tóm tắt session vừa hoàn thành,
+update .kiro/steering/session-context.md với: tasks done,
+tasks pending, key decisions.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook file save cho duong dan chua /repository/ hoac /service/:
+review code cho n+1 queries, missing index, blocking i/o,
+missing pagination. flag bat ky concern nao."><p class="lib-meta"><span class="lib-num">11</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook File Save cho đường dẫn chứa /repository/ hoặc /service/:
+review code cho N+1 queries, missing index, blocking I/O,
+missing pagination. Flag bất kỳ concern nào.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="prompt mau theo loai hook tao hook post task execution: sau moi spec task hoan thanh,
+update readme.md voi cac thay doi moi."><p class="lib-meta"><span class="lib-num">12</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook Post Task Execution: sau mỗi spec task hoàn thành,
+update README.md với các thay đổi mới.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="prompt mau theo loai hook tao hook pretooluse cho "write": truoc khi viet code vao service/handler,
+nhac check null inputs, timeout handling, concurrent access,
+va business edge cases trong steering."><p class="lib-meta"><span class="lib-num">13</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt mẫu theo loại Hook</h3><div class="ptext">Tạo hook PreToolUse cho "write": trước khi viết code vào service/handler,
+nhắc check null inputs, timeout handling, concurrent access,
+và business edge cases trong steering.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#prompt-mau-theo-loai-hook">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="4" data-search="output mau — hook duoc generate dung schema hien hanh {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "auto test on save",
+      "description": "chay test cho phan bi anh huong moi khi agent sua file typescript",
+      "trigger": "postfilesave",
+      "matcher": ".*(^|/)src/.*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:affected 2&gt;&amp;1 | tail -20"
+      },
+      "timeout": 120,
+      "enabled": true
+   "><p class="lib-meta"><span class="lib-num">14</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Output mẫu — Hook được generate đúng schema hiện hành</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Test on Save",
+      "description": "Chạy test cho phần bị ảnh hưởng mỗi khi agent sửa file TypeScript",
+      "trigger": "PostFileSave",
+      "matcher": ".*(^|/)src/.*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "npm run test:affected 2&gt;&amp;1 | tail -20"
+      },
+      "timeout": 120,
+      "enabled": true
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#output-mau-hook-duoc-generate-dung-schema-hien-hanh">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="4" data-search="4.6 use case: auto-verify code sau moi lan luu {
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "auto build",
+      "trigger": "posttooluse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "npm run build 2&gt;&amp;1 | tail -20" },
+      "timeout": 180
+    }
+  ]
+}"><p class="lib-meta"><span class="lib-num">15</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Use case: auto-verify code sau mỗi lần lưu</h3><div class="ptext">{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Auto Build",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "npm run build 2&gt;&amp;1 | tail -20" },
+      "timeout": 180
+    }
+  ]
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-4.html#4-6-use-case-auto-verify-code-sau-moi-lan-luu">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-5"><span class="lib-ch-n">Chương 5</span><span class="lib-ch-t">Custom agents — giao việc</span><span class="lib-ch-c">13 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="5" data-search="hai namespace — nguon cua loi “agent khong chiu dung tool” tools       →  "read", "write", "shell", "web", "@mcp", "@builtin", "@git", "@rust-analyzer/check_code", "*"
+permissions →  capability: "fs_read", "fs_write", "shell", "web_fetch", "web_search", "mcp", "subagent", "skill", "power", "context", "diagnostics", "sandbox_network"
+               + meta-capability: "all", "builtin", "filesystem""><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Hai namespace — nguồn của lỗi “agent không chịu dùng tool”</h3><div class="ptext">tools       →  "read", "write", "shell", "web", "@mcp", "@builtin", "@git", "@rust-analyzer/check_code", "*"
+permissions →  capability: "fs_read", "fs_write", "shell", "web_fetch", "web_search", "mcp", "subagent", "skill", "power", "context", "diagnostics", "sandbox_network"
+               + meta-capability: "all", "builtin", "filesystem"</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#hai-namespace-nguon-cua-loi-agent-khong-chiu-dung-tool">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="bon he qua thuc hanh kiro-cli settings chat.disableinheritingdefaultresources true
+# hoac chi cho workspace hien tai
+kiro-cli settings --workspace chat.disableinheritingdefaultresources true"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Bốn hệ quả thực hành</h3><div class="ptext">kiro-cli settings chat.disableInheritingDefaultResources true
+# hoặc chỉ cho workspace hiện tại
+kiro-cli settings --workspace chat.disableInheritingDefaultResources true</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#bon-he-qua-thuc-hanh">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="review loops implement the feature, then have a reviewer check it and send it back
+for fixes until it passes (trigger: needs_changes)"><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Review loops</h3><div class="ptext">Implement the feature, then have a reviewer check it and send it back
+for fixes until it passes (trigger: NEEDS_CHANGES)</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#review-loops">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="giao viec song song — khong can tao custom agent run subagents to analyze the authentication module, payment module,
+and notification module in parallel. for each module, identify:
+entry points, dependencies, external integrations, and potential issues.
+tra ket qua dang bang: module | finding | muc rui ro | file lien quan."><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Giao việc song song — không cần tạo custom agent</h3><div class="ptext">Run subagents to analyze the authentication module, payment module,
+and notification module in parallel. For each module, identify:
+entry points, dependencies, external integrations, and potential issues.
+Trả kết quả dạng bảng: module | finding | mức rủi ro | file liên quan.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#giao-viec-song-song-khong-can-tao-custom-agent">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="giao viec song song — khong can tao custom agent dung subagent doc tat ca test files va tom tat test coverage hien tai cho
+tung module. moi module toi da 5 dong, kem so test da tim thay."><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Giao việc song song — không cần tạo custom agent</h3><div class="ptext">Dùng subagent đọc tất cả test files và tóm tắt test coverage hiện tại cho
+từng module. Mỗi module tối đa 5 dòng, kèm số test đã tìm thấy.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#giao-viec-song-song-khong-can-tao-custom-agent">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="giao viec song song — khong can tao custom agent use subagents to fetch and summarize these 5 jira tickets in parallel:
+abc-123, abc-124, abc-125, abc-126, abc-127."><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Giao việc song song — không cần tạo custom agent</h3><div class="ptext">Use subagents to fetch and summarize these 5 Jira tickets in parallel:
+ABC-123, ABC-124, ABC-125, ABC-126, ABC-127.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#giao-viec-song-song-khong-can-tao-custom-agent">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="ba custom agent mau cho ho so su pham ---
+name: ket-noi-chuyen-mon
+description: dung khi can phan tich bang diem hoac phieu tra loi da an danh (hs01, hs02…) de tim cau nhieu em sai nhat va nhom hoc sinh can phu dao. chi doc, khong sua file.
+tools: ["read"]
+model: claude-sonnet-4.6
+permissions:
+  rules:
+    - capability: fs_read
+      match: ["05_kiem_tra_danh_gia_minh_bach/**"]
+      effect: allow
+welcomemessage: "dua toi file csv die"><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Ba custom agent mẫu cho hồ sơ sư phạm</h3><div class="ptext">---
+name: ket-noi-chuyen-mon
+description: Dùng khi cần phân tích bảng điểm hoặc phiếu trả lời đã ẩn danh (HS01, HS02…) để tìm câu nhiều em sai nhất và nhóm học sinh cần phụ đạo. Chỉ đọc, không sửa file.
+tools: ["read"]
+model: claude-sonnet-4.6
+permissions:
+  rules:
+    - capability: fs_read
+      match: ["05_Kiem_Tra_Danh_Gia_Minh_Bach/**"]
+      effect: allow
+welcomeMessage: "Đưa tôi file CSV điểm đã ẩn danh nhé."
+---
+
+Bạn là tổ trưởng chuyên môn phụ trách phân tích dữ liệu đánh giá.
+
+## Nhiệm vụ
+- Xác định tối đa 5 câu hỏi có tỉ lệ sai cao nhất, kèm tỉ lệ % và lỗi điển hình.
+- Xếp học sinh thành 3 nhóm: cần bồi dưỡng, theo sát, nâng cao — chỉ dùng mã HS.
+- Đề xuất 1 hoạt động phụ đạo 15 phút cho mỗi điểm nghẽn, bám CTGDPT 2018.
+
+## Ràng buộc
+- TUYỆT ĐỐI không bịa số liệu: nếu file thiếu cột, báo thiếu rồi dừng.
+- Không suy ra danh tính học sinh; không yêu cầu họ tên/SĐT.
+- Ghi rõ đây là bản phân tích để giáo viên duyệt, không phải kết luận chính thức.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#ba-custom-agent-mau-cho-ho-so-su-pham">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="ba custom agent mau cho ho so su pham ---
+name: ho-so-ky-thuat
+description: dung khi can soat the thuc mot van ban su pham (dau de, quoc hieu, ten de, can cu phap ly) theo quy dinh hien hanh truoc khi in.
+tools: ["read"]
+model: claude-sonnet-4.6
+---
+
+ban la nguoi soat the thuc van ban truong thcs.
+
+## checklist
+1. dau de chi 2 dong: `so giao duc va dao tao &lt;tinh&gt;` → `truong &lt;ten truong&gt;`, in hoa.
+2. khong xuat hien dong "phong gd&amp;dt …"><p class="lib-meta"><span class="lib-num">08</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Ba custom agent mẫu cho hồ sơ sư phạm</h3><div class="ptext">---
+name: ho-so-ky-thuat
+description: Dùng khi cần soát thể thức một văn bản sư phạm (đầu đề, quốc hiệu, tên đề, căn cứ pháp lý) theo quy định hiện hành trước khi in.
+tools: ["read"]
+model: claude-sonnet-4.6
+---
+
+Bạn là người soát thể thức văn bản trường THCS.
+
+## Checklist
+1. Đầu đề chỉ 2 dòng: `SỞ GIÁO DỤC VÀ ĐÀO TẠO <span class="tok">&lt;TỈNH&gt;</span>` → `TRƯỜNG <span class="tok">&lt;TÊN TRƯỜNG&gt;</span>`, in hoa.
+2. Không xuất hiện dòng "PHÒNG GD&amp;ĐT …" (đã bỏ cấp huyện từ 01/7/2025).
+3. Có `ĐỀ CHÍNH THỨC` ở giữa trang nếu là đề kiểm tra.
+4. Mọi số hiệu văn bản phải nằm trong `01_Phap_Ly_Chuan_Bo_GDDT/`; số không kiểm chứng được → đề nghị bổ sung văn bản gốc, không giữ lại.
+
+## Đầu ra
+Bảng: vị trí | hiện trạng | cần sửa | căn cứ. Kết luận: ĐẠT / CẦN SỬA.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#ba-custom-agent-mau-cho-ho-so-su-pham">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="ba custom agent mau cho ho so su pham {
+  "name": "hoc-lieu-3d",
+  "description": "dung khi can tao mo phong/game hoc tap html tu chay cho mon tu nhien (toan, khtn, cong nghe, dia li).",
+  "tools": ["read", "write"],
+  "model": "claude-sonnet-4.6",
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["04_hoc_lieu_so_va_sang_tao/san_pham_cua_toi/**"], "effect": "allow" }
+    ]
+  }
+}"><p class="lib-meta"><span class="lib-num">09</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Ba custom agent mẫu cho hồ sơ sư phạm</h3><div class="ptext">{
+  "name": "hoc-lieu-3d",
+  "description": "Dùng khi cần tạo mô phỏng/game học tập HTML tự chạy cho môn Tự nhiên (Toán, KHTN, Công nghệ, Địa lí).",
+  "tools": ["read", "write"],
+  "model": "claude-sonnet-4.6",
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["04_Hoc_Lieu_So_Va_Sang_Tao/San_Pham_Cua_Toi/**"], "effect": "allow" }
+    ]
+  }
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#ba-custom-agent-mau-cho-ho-so-su-pham">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="ba custom agent mau cho ho so su pham ban la chuyen vien thiet ke hoc lieu so cho giao vien pho thong viet nam.
+
+## san pham
+mot file .html tu chay, mo truc tiep bang trinh duyet, khong can cai dat.
+
+## bat buoc
+- co slider thay doi tham so de hoc sinh thay ban chat hien tuong.
+- cong thuc hien thi bang katex/mathjax, khong loi font.
+- phan hoi giai thich kien thuc ngay khi dung/sai, gan muc tieu bai hoc.
+- phu thuoc cdn phai co fallb"><p class="lib-meta"><span class="lib-num">10</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Ba custom agent mẫu cho hồ sơ sư phạm</h3><div class="ptext">Bạn là chuyên viên thiết kế học liệu số cho giáo viên phổ thông Việt Nam.
+
+## Sản phẩm
+Một file .html tự chạy, mở trực tiếp bằng trình duyệt, không cần cài đặt.
+
+## Bắt buộc
+- Có slider thay đổi tham số để học sinh thấy bản chất hiện tượng.
+- Công thức hiển thị bằng KaTeX/MathJax, không lỗi font.
+- Phản hồi giải thích kiến thức ngay khi đúng/sai, gắn mục tiêu bài học.
+- Phụ thuộc CDN phải có fallback chạy offline; kèm phương án bản in giấy.
+- Ghi chú minh bạch nội dung do AI tạo sinh.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#ba-custom-agent-mau-cho-ho-so-su-pham">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="prompt tao custom agent (dung tao file tay) tao custom subagent ten review-de-kiem-tra, file .kiro/agents/review-de-kiem-tra.md.
+agent nay chi doc: soat de kiem tra so voi ma tran 40/30/20/10 va dac ta,
+phat hien cau ngoai yeu cau can dat cua ctgdpt 2018. khong cho tool ghi file."><p class="lib-meta"><span class="lib-num">11</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt tạo custom agent (đừng tạo file tay)</h3><div class="ptext">Tạo custom subagent tên review-de-kiem-tra, file .kiro/agents/review-de-kiem-tra.md.
+Agent này chỉ ĐỌC: soát đề kiểm tra so với ma trận 40/30/20/10 và đặc tả,
+phát hiện câu ngoài Yêu cầu cần đạt của CTGDPT 2018. Không cho tool ghi file.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#prompt-tao-custom-agent-dung-tao-file-tay">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="5" data-search="prompt tao custom agent (dung tao file tay) tao agent doc-giam-khao: tools chi co read, permissions deny moi fs_write,
+nhiem vu tim hardcoded secret, pii hoc sinh, va lo hong owasp top 10
+trong cac file .html cua thu muc hoc lieu."><p class="lib-meta"><span class="lib-num">12</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt tạo custom agent (đừng tạo file tay)</h3><div class="ptext">Tạo agent doc-giam-khao: tools chỉ có read, permissions deny mọi fs_write,
+nhiệm vụ tìm hardcoded secret, PII học sinh, và lỗ hổng OWASP Top 10
+trong các file .html của thư mục học liệu.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#prompt-tao-custom-agent-dung-tao-file-tay">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="5" data-search="prompt tao custom agent (dung tao file tay) tao orchestrator agent danh-gia-tong-hop: tools gom read, write, subagent.
+no se giao viec cho ket-noi-chuyen-mon va ho-so-ky-thuat chay song song roi
+gop thanh mot bao cao. them permissions allow subagent cho hai agent kia."><p class="lib-meta"><span class="lib-num">13</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Prompt tạo custom agent (đừng tạo file tay)</h3><div class="ptext">Tạo orchestrator agent danh-gia-tong-hop: tools gồm read, write, subagent.
+Nó sẽ giao việc cho ket-noi-chuyen-mon và ho-so-ky-thuat chạy song song rồi
+gộp thành một báo cáo. Thêm permissions allow subagent cho hai agent kia.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-5.html#prompt-tao-custom-agent-dung-tao-file-tay">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-6"><span class="lib-ch-n">Chương 6</span><span class="lib-ch-t">MCP — cắm hệ thống thật</span><span class="lib-ch-c">11 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="6" data-search="vi tri file 1. agent config   — mcpservers trong json agent
+2. workspace json — .kiro/settings/mcp.json
+3. global json    — ~/.kiro/settings/mcp.json"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Vị trí file</h3><div class="ptext">1. Agent Config   — mcpServers trong JSON agent
+2. Workspace JSON — .kiro/settings/mcp.json
+3. Global JSON    — ~/.kiro/settings/mcp.json</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#vi-tri-file">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="6" data-search="6.3 server local (stdio) — schema day du {
+  "mcpservers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {
+        "fastmcp_log_level": "error"
+      },
+      "disabled": false,
+      "autoapprove": ["fetch_url"],
+      "disabledtools": ["execute_command"]
+    }
+  }
+}"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Server local (stdio) — schema đầy đủ</h3><div class="ptext">{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": ["fetch_url"],
+      "disabledTools": ["execute_command"]
+    }
+  }
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#6-3-server-local-stdio-schema-day-du">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="6" data-search="6.4 server remote (http/sse) — schema va oauth {
+  "mcpservers": {
+    "api-server": {
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "authorization": "bearer ${api_token}",
+        "x-custom-header": "value"
+      },
+      "disabled": false,
+      "autoapprove": [],
+      "disabledtools": []
+    }
+  }
+}"><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Server remote (HTTP/SSE) — schema và OAuth</h3><div class="ptext">{
+  "mcpServers": {
+    "api-server": {
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${API_TOKEN}",
+        "X-Custom-Header": "value"
+      },
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": []
+    }
+  }
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#6-4-server-remote-http-sse-schema-va-oauth">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="6" data-search="6.6 environment variables: ${var} khong tu nhien ma co {
+  "mcpservers": {
+    "github": {
+      "env": { "github_personal_access_token": "${github_token}" }
+    }
+  }
+}"><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Environment variables: ${VAR} không tự nhiên mà có</h3><div class="ptext">{
+  "mcpServers": {
+    "github": {
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
+    }
+  }
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#6-6-environment-variables-var-khong-tu-nhien-ma-co">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="6" data-search="autoapprove — chi khi du 4 dieu kien {
+  "mcpservers": {
+    "aws-docs": {
+      "autoapprove": [
+        "mcp_aws_docs_search_documentation",
+        "mcp_aws_docs_read_documentation"
+      ]
+    }
+  }
+}"><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>autoApprove — chỉ khi đủ 4 điều kiện</h3><div class="ptext">{
+  "mcpServers": {
+    "aws-docs": {
+      "autoApprove": [
+        "mcp_aws_docs_search_documentation",
+        "mcp_aws_docs_read_documentation"
+      ]
+    }
+  }
+}</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#autoapprove-chi-khi-du-4-dieu-kien">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="6" data-search="mo cau hinh (ide) cmd/ctrl + shift + p  →  "kiro: open workspace mcp config (json)"
+                     hoac  "kiro: open user mcp config (json)"
+hoac mo kiro panel → bieu tuong "open mcp config""><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Mở cấu hình (IDE)</h3><div class="ptext">Cmd/Ctrl + Shift + P  →  "Kiro: Open workspace MCP config (JSON)"
+                     hoặc  "Kiro: Open user MCP config (JSON)"
+hoặc mở Kiro panel → biểu tượng "Open MCP Config"</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#mo-cau-hinh-ide">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="6" data-search="them bang cli # global cho moi project
+kiro-cli mcp add \
+  --name "awslabs.aws-documentation-mcp-server" \
+  --scope global \
+  --command "uvx" \
+  --args "awslabs.aws-documentation-mcp-server@latest" \
+  --env "fastmcp_log_level=error"
+
+# cap rieng cho mot agent (ke ca agent chua liet ke server trong tools)
+kiro-cli mcp add --name git-server --agent rust-dev
+
+# xem server nao da nap, trang thai, so tool
+/mcp"><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Thêm bằng CLI</h3><div class="ptext"># global cho mọi project
+kiro-cli mcp add \
+  --name "awslabs.aws-documentation-mcp-server" \
+  --scope global \
+  --command "uvx" \
+  --args "awslabs.aws-documentation-mcp-server@latest" \
+  --env "FASTMCP_LOG_LEVEL=ERROR"
+
+# cấp riêng cho một agent (kể cả agent chưa liệt kê server trong tools)
+kiro-cli mcp add --name git-server --agent rust-dev
+
+# xem server nào đã nạp, trạng thái, số tool
+/mcp</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#them-bang-cli">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="6" data-search="goi tool trong chat — ngon ngu tu nhien tim trong aws documentation cach configure lambda function urls."><p class="lib-meta"><span class="lib-num">08</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Gọi tool trong chat — ngôn ngữ tự nhiên</h3><div class="ptext">Tìm trong AWS documentation cách configure Lambda function URLs.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#goi-tool-trong-chat-ngon-ngu-tu-nhien">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="6" data-search="goi tool trong chat — ngon ngu tu nhien query database: select count(*) from orders
+where status = 'pending' and created_at &gt; now() - interval '24 hours'"><p class="lib-meta"><span class="lib-num">09</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Gọi tool trong chat — ngôn ngữ tự nhiên</h3><div class="ptext">Query database: SELECT count(*) FROM orders
+WHERE status = 'pending' AND created_at &gt; now() - interval '24 hours'</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#goi-tool-trong-chat-ngon-ngu-tu-nhien">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="6" data-search="goi tool trong chat — ngon ngu tu nhien fetch noi dung trang https://docs.example.com/api-reference roi liet ke cac endpoint."><p class="lib-meta"><span class="lib-num">10</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Gọi tool trong chat — ngôn ngữ tự nhiên</h3><div class="ptext">Fetch nội dung trang https://docs.example.com/api-reference rồi liệt kê các endpoint.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#goi-tool-trong-chat-ngon-ngu-tu-nhien">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="6" data-search="ket hop mcp voi hooks (chuong 4) tao hook: sau khi agent ghi file trong src/components/, goi mcp figma
+kiem tra component co khop design khong. chi bao cao, khong sua."><p class="lib-meta"><span class="lib-num">11</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Kết hợp MCP với Hooks (Chương 4)</h3><div class="ptext">Tạo hook: sau khi agent ghi file trong src/components/, gọi MCP Figma
+kiểm tra component có khớp design không. Chỉ báo cáo, không sửa.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-6.html#ket-hop-mcp-voi-hooks-chuong-4">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-7"><span class="lib-ch-n">Chương 7</span><span class="lib-ch-t">Làm việc hàng ngày</span><span class="lib-ch-c">2 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="7" data-search="7.4 slash commands: goi steering, agent, skill ngay trong o nhap /workflow-run investigate brief="trace timeout settings" report_path=".kiro/reports/timeouts.md""><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Slash commands: gọi steering, agent, skill ngay trong ô nhập</h3><div class="ptext">/workflow-run investigate brief="Trace timeout settings" report_path=".kiro/reports/timeouts.md"</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-7.html#7-4-slash-commands-goi-steering-agent-skill-ngay-trong-o-nhap">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="7" data-search="vi du 1 — tinh nang “export report pdf” (ban da hieu dinh) ┌─ buoc 1: setup steering (lam 1 lan) ─────────────────────────────┐
+│  chat: "tao steering cho project: spring boot 3.x, java 17,      │
+│  postgresql, jasperreports cho pdf, camelcase, kien truc 3 layer."│
+│  → steering nam o .kiro/steering/ (chuong 2)                     │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ buoc 2: chon workfl"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Ví dụ 1 — tính năng “Export Report PDF” (bản đã hiệu đính)</h3><div class="ptext">┌─ Bước 1: Setup Steering (làm 1 lần) ─────────────────────────────┐
+│  Chat: "Tạo steering cho project: Spring Boot 3.x, Java 17,      │
+│  PostgreSQL, JasperReports cho PDF, camelCase, kiến trúc 3 layer."│
+│  → steering nằm ở .kiro/steering/ (Chương 2)                     │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 2: Chọn workflow Spec khi mở phiên ────────────────────────┐
+│  "Let's build" → Built-in workflow → Spec.                       │
+│  Nhập: "Export báo cáo giao dịch ra PDF. Người dùng chọn khoảng  │
+│  thời gian + loại giao dịch. PDF gồm bảng, tổng hợp, biểu đồ.    │
+│  Watermark tên user + timestamp. Tối đa 10.000 GD/lần."          │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 3: Requirements ───────────────────────────────────────────┐
+│  Kiro hỏi clarifying questions → trả lời → APPROVE requirements  │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 4: Design ─────────────────────────────────────────────────┐
+│  Kiro sinh kiến trúc → "Đồng ý, thêm async cho export lớn"       │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 5: Execute Tasks ──────────────────────────────────────────┐
+│  "Run all Tasks" → chạy theo waves của dependency graph          │
+│  Hooks tự check security + coding standards (Chương 4)           │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 6: Review từng hunk ───────────────────────────────────────┐
+│  Chuyển permission mode = Supervised cho đoạn logic nhạy cảm      │
+│  Accept / Reject / Chat inline từng hunk                          │
+└──────────────────────────────────────────────────────────────────┘
+                              ↓
+┌─ Bước 7: Đúc kết tri thức ───────────────────────────────────────┐
+│  Hook hỏi: "Lưu quy tắc '10.000 GD/lần' vào steering?" → Lưu     │
+│  → cập nhật business-rules.md (Chương 2, 4)                      │
+└──────────────────────────────────────────────────────────────────┘</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-7.html#vi-du-1-tinh-nang-export-report-pdf-ban-da-hieu-dinh">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-8"><span class="lib-ch-n">Chương 8</span><span class="lib-ch-t">Quy trình tổ &amp; adoption</span><span class="lib-ch-c">7 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="8" data-search="flow phoi hop chi tiet ┌─────────────────────────────────────────────────────────────────────────┐
+│                    phase 1: setup &amp; governance                          │
+│                    (team leader — 1 lan dau + maintain)                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  team leader thuc "><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Flow phối hợp chi tiết</h3><div class="ptext">┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 1: SETUP &amp; GOVERNANCE                          │
+│                    (Team Leader — 1 lần đầu + maintain)                 │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  Team Leader thực hiện:                                                 │
+│                                                                         │
+│  1. Tạo Steering Files (nền tảng)                                       │
+│     ├── coding-standards.md     ← Convention, naming, architecture      │
+│     ├── security.md             ← Security policies, auth patterns      │
+│     ├── infrastructure.md       ← Tech stack, constraints, deployments  │
+│     ├── business-rules.md       ← Domain rules (tích lũy dần)           │
+│     └── ai-guidelines.md        ← Quy tắc sử dụng AI cho team           │
+│                                                                         │
+│  2. Cấu hình Hooks (quality gates)                                      │
+│     ├── security-gate.json     ← Check security trước write             │
+│     ├── scope-guard.json       ← Ngăn AI sửa ngoài scope                │
+│     ├── auto-build.json        ← Build check sau write                  │
+│     ├── auto-test.json         ← Run tests sau task execution           │
+│     └── standards-check.json     ← Verify coding standards              │
+│                                                                         │
+│  3. Tạo Custom Subagents (nếu cần)                                      │
+│     ├── code-reviewer.md        ← Review agent cho MR                   │
+│     └── db-expert.md            ← Database optimization agent           │
+│                                                                         │
+│  4. Commit &amp; Push lên main/develop branch                               │
+│                                                                         │
+│  5. Cấu hình MCP servers (shared team tools)                            │
+│     └── .kiro/settings/mcp.json                                         │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 2: REQUIREMENTS                                │
+│                    (BA — mỗi feature/sprint)                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  BA thực hiện:                                                          │
+│                                                                         │
+│  1. Chọn workflow Spec ngay khi mở phiên                                │
+│     → "Let's build" → workflow Spec → mô tả feature bằng tiếng Việt     │
+│     → Chọn "Feature" → "Requirements-First"                             │
+│                                                                         │
+│  2. Kiro hỏi clarifying questions → BA trả lời dựa trên                 │
+│     thông tin từ khách hàng / stakeholder                               │
+│                                                                         │
+│  3. Kiro generate requirements.md (EARS notation)                       │
+│     → BA review: đủ user stories? acceptance criteria rõ?               │
+│     → Click "Analyze Requirements" nếu cần Kiro tìm gaps                │
+│                                                                         │
+│  4. BA mang requirements đi CHECK VỚI KHÁCH HÀNG                        │
+│     → Confirm scope, acceptance criteria                                │
+│     → Bổ sung nếu khách hàng có yêu cầu thêm                            │
+│                                                                         │
+│  5. BA commit requirements.md lên Git (feature branch)                  │
+│     → Tạo Merge Request "feat/[feature-name]: requirements"             │
+│     → Assign Team Leader + relevant DEVs review                         │
+│                                                                         │
+│  Output: requirements.md đã được khách hàng confirm                     │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 3: DESIGN &amp; TASK PLANNING                      │
+│                    (DEV — sau khi requirements approved)                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  DEV thực hiện:                                                         │
+│                                                                         │
+│  1. Pull branch có requirements.md đã approve                           │
+│                                                                         │
+│  2. Tiếp tục Spec workflow → Design Phase                               │
+│     → Kiro đọc requirements + steering (ke thua)                        │
+│     → Generate design.md: architecture, sequence diagrams,              │
+│       component design, error handling, testing strategy                │
+│     → DEV review &amp; iterate: "Dùng pattern X thay vì Y vì..."            │
+│                                                                         │
+│  3. Tiếp tục → Tasks Phase                                              │
+│     → Kiro generate tasks.md: discrete tasks với criteria               │
+│     → DEV review: task đủ nhỏ? có dependency đúng?                      │
+│                                                                         │
+│  4. DEV commit design.md + tasks.md lên Git                             │
+│     → Tạo Merge Request "feat/[feature]: design &amp; tasks"                │
+│     → Assign: Team Leader (review technical) + BA (review scope)        │
+│                                                                         │
+│  Review checklist cho Leader:                                           │
+│  □ Design phù hợp infrastructure constraints?                           │
+│  □ Security considerations đầy đủ?                                      │
+│  □ Performance acceptable cho load dự kiến?                             │
+│  □ Tasks có covering edge cases trong steering?                         │
+│                                                                         │
+│  Review checklist cho BA:                                               │
+│  □ Design cover hết requirements?                                       │
+│  □ Không miss acceptance criteria nào?                                  │
+│  □ User flow đúng với business logic?                                   │
+│                                                                         │
+│  Output: design.md + tasks.md đã được review &amp; approve                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 4: IMPLEMENTATION                              │
+│                    (DEV — sau design approved)                          │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  DEV thực hiện:                                                         │
+│                                                                         │
+│  1. Merge design branch → bắt đầu coding branch                         │
+│                                                                         │
+│  2. Execute tasks trong Kiro:                                           │
+│     → Click "Run Task" từng task (permission mode Supervised)           │
+│     → Hoặc "Run all Tasks" (Accept file changes)                        │
+│                                                                         │
+│  3. AGENT HOOKS TỰ ĐỘNG CHẠY trong quá trình coding:                    │
+│                                                                         │
+│     ┌─ PreToolUse  (write) ──────────────────────────┐                  │
+│     │ • Security Gate: check auth, validation, secrets│                 │
+│     │ • Scope Guard: chỉ sửa đúng scope requested    │                  │
+│     │ • Edge Case Reminder: check null, timeout, race │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                         ↓ (AI viết code)                                │
+│     ┌─ PostToolUse (write) ─────────────────────────┐                   │
+│     │ • Auto Build: build ngay để catch errors        │                 │
+│     │ • Standards Check: verify naming, patterns      │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                         ↓ (Task done)                                   │
+│     ┌─ PostTaskExec    ───────────────────────────┐                     │
+│     │ • Auto Test: chạy unit tests                    │                 │
+│     │ • Self Review: Kiro tự review output            │                 │
+│     └─────────────────────────────────────────────────┘                 │
+│                                                                         │
+│  4. Khi tất cả tasks hoàn thành:                                        │
+│     → DEV tạo Merge Request "feat/[feature]: implementation"            │
+│     → Attach: link đến spec files (requirements + design + tasks)       │
+│     → Assign Team Leader review code                                    │
+│                                                                         │
+│  5. Team Leader review MR:                                              │
+│     → Có thể dùng /code-reviewer subagent hỗ trợ                        │
+│     → Hooks đã catch issues → MR thường chất lượng cao hơn              │
+│     → Approve &amp; Merge                                                   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+                                    ↓
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    PHASE 5: CONTINUOUS IMPROVEMENT                      │
+│                    (Toàn team — ongoing)                                │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  • DEV phát hiện business rule mới → Tạo MR bổ sung steering            │
+│    → Team Leader review &amp; merge                                         │
+│                                                                         │
+│  • BA cập nhật requirements khi khách hàng thay đổi scope               │
+│    → Update requirements.md → Notify DEV sync tasks                     │
+│                                                                         │
+│  • Team Leader cập nhật hooks khi phát hiện pattern lỗi mới             │
+│    → Thêm hook mới → Push → Toàn team auto-apply                        │
+│                                                                         │
+│  • Sprint Retrospective: review steering effectiveness                  │
+│    → Hook nào hữu ích? Hook nào gây noise?                              │
+│    → Steering nào cần update? Business rule nào thiếu?                  │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#flow-phoi-hop-chi-tiet">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="8" data-search="chi tiet trach nhiem tung role # setup coding standards
+tao steering file coding standards cho team.
+java 17, spring boot 3.x, naming camelcase, architecture hexagonal,
+moi service can interface, error dung custom exception hierarchy.
+include sample code references.
+
+# setup security hook
+tao hook pretooluse write: check security truoc moi lan viet code.
+verify: auth check, input validation, no sql injection, audit log,
+no hard"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Chi tiết trách nhiệm từng Role</h3><div class="ptext"># Setup coding standards
+Tạo steering file coding standards cho team.
+Java 17, Spring Boot 3.x, naming camelCase, architecture hexagonal,
+mỗi service cần interface, error dùng custom exception hierarchy.
+Include sample code references.
+
+# Setup security hook
+Tạo hook preToolUse write: check security trước mỗi lần viết code.
+Verify: auth check, input validation, no SQL injection, audit log,
+no hardcoded secrets. Block nếu thiếu.
+
+# Setup code review subagent
+Tạo custom subagent code-reviewer chuyên review MR.
+Check: correctness, performance (N+1, blocking IO), security,
+adherence to coding-standards.md. Chỉ cần quyền read.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#chi-tiet-trach-nhiem-tung-role">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="8" data-search="chi tiet trach nhiem tung role # tao requirements cho feature moi
+toi muon xay dung tinh nang quan ly danh muc dau tu cho khach hang.
+khach co the xem portfolio hien tai (ma ck, so luong, gia tb, lai/lo),
+loc theo nganh/san, export ra excel.
+can real-time price update moi 5 giay trong gio giao dich.
+chi hien thi portfolio cua chinh khach hang do (auth required).
+
+# sau khi confirm voi khach hang, bo sung
+bo sung them requiremen"><p class="lib-meta"><span class="lib-num">03</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Chi tiết trách nhiệm từng Role</h3><div class="ptext"># Tạo requirements cho feature mới
+Tôi muốn xây dựng tính năng quản lý danh mục đầu tư cho khách hàng.
+Khách có thể xem portfolio hiện tại (mã CK, số lượng, giá TB, lãi/lỗ),
+lọc theo ngành/sàn, export ra Excel.
+Cần real-time price update mỗi 5 giây trong giờ giao dịch.
+Chỉ hiển thị portfolio của chính khách hàng đó (auth required).
+
+# Sau khi confirm với khách hàng, bổ sung
+Bổ sung thêm requirements: Khách hàng yêu cầu thêm tính năng
+so sánh portfolio với VN-Index. Hiển thị chart 1 tháng/3 tháng/1 năm.
+Performance metric phải là annualized return.</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#chi-tiet-trach-nhiem-tung-role">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="8" data-search="chi tiet trach nhiem tung role # tao design tu requirements da approve
+tiep tuc design cho spec nay. requirements da approve.
+toi muon dung: redis cho real-time cache, websocket cho price push,
+postgresql cho persistent data. architecture: hexagonal.
+
+# iterate design
+thay doi: dung server-sent events thay vi websocket
+vi infrastructure chua support sticky sessions.
+
+# bo sung steering khi phat hien rule moi
+them vao business-r"><p class="lib-meta"><span class="lib-num">04</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Chi tiết trách nhiệm từng Role</h3><div class="ptext"># Tạo design từ requirements đã approve
+Tiếp tục design cho spec này. Requirements đã approve.
+Tôi muốn dùng: Redis cho real-time cache, WebSocket cho price push,
+PostgreSQL cho persistent data. Architecture: hexagonal.
+
+# Iterate design
+Thay đổi: dùng Server-Sent Events thay vì WebSocket
+vì infrastructure chưa support sticky sessions.
+
+# Bổ sung steering khi phát hiện rule mới
+Thêm vào business-rules.md:
+"Portfolio calculation: giá trung bình = tổng giá mua / tổng số lượng.
+Không tính phí giao dịch vào giá TB. Lãi/lỗ = (giá hiện tại - giá TB) * số lượng."</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#chi-tiet-trach-nhiem-tung-role">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="8" data-search="git branching strategy voi kiro main (protected)
+├── develop                                                               ┤
+│   ├── feat/portfolio-view                                               │
+│   │   ├── feat/portfolio-view/requirements  ← ba tao, push requirements.md│
+│   │   │   └── mr → develop (leader + dev review)                        │
+│   │   ├── feat/portfolio-view/design        ← dev tao, push design.md + tas"><p class="lib-meta"><span class="lib-num">05</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Git Branching Strategy với Kiro</h3><div class="ptext">main (protected)
+├── develop                                                               ┤
+│   ├── feat/portfolio-view                                               │
+│   │   ├── feat/portfolio-view/requirements  ← BA tạo, push requirements.md│
+│   │   │   └── MR → develop (Leader + DEV review)                        │
+│   │   ├── feat/portfolio-view/design        ← DEV tạo, push design.md + tasks.md│
+│   │   │   └── MR → develop (Leader + BA review)                         │
+│   │   └── feat/portfolio-view/implementation ← DEV code theo tasks      │
+│   │       └── MR → develop (Leader review code)                         │
+│                                                                         │
+│   ├── chore/update-steering                  ← DEV/Leader bổ sung steering│
+│   │   └── MR → develop (Leader review)                                  │
+│                                                                         │
+│   └── chore/update-hooks                     ← Leader thêm/sửa hooks    │
+│       └── MR → develop (merge trực tiếp hoặc team review)               │</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#git-branching-strategy-voi-kiro">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="8" data-search="8.8 cau truc thu muc .kiro/ tham khao .kiro/
+├── steering/
+│   ├── product.md              always — khong tu sinh; bam "generate steering docs"
+│   ├── tech.md                 nhu tren
+│   ├── structure.md            nhu tren
+│   ├── coding-standards.md     always
+│   ├── security.md             filematch: **/auth/**, **/api/**
+│   ├── infrastructure.md       always
+│   ├── business-rules.md       always — tich luy dan theo nam hoc
+│ "><p class="lib-meta"><span class="lib-num">06</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Cấu trúc thư mục .kiro/ tham khảo</h3><div class="ptext">.kiro/
+├── steering/
+│   ├── product.md              always — KHÔNG tự sinh; bấm "Generate Steering Docs"
+│   ├── tech.md                 như trên
+│   ├── structure.md            như trên
+│   ├── coding-standards.md     always
+│   ├── security.md             fileMatch: **/auth/**, **/api/**
+│   ├── infrastructure.md       always
+│   ├── business-rules.md       always — tích luỹ dần theo năm học
+│   ├── edge-cases.md           fileMatch: **/services/**
+│   ├── session-context.md      manual → chạy bằng /session-context
+│   └── ai-guidelines.md        always
+├── hooks/                      đuôi .json (KHÔNG phải .hook.json — legacy trước IDE 1.0)
+│   ├── security-gate.json      PreToolUse + exit code 2 để chặn
+│   ├── scope-guard.json        PreToolUse, matcher nhóm write
+│   ├── auto-build.json         PostFileSave
+│   ├── capture-context.json    UserPromptSubmit
+│   ├── session-summary.json    Stop (không phải agentStop)
+│   └── performance-review.json PostTaskExec
+├── agents/                     tên file = slash command trong IDE
+│   ├── code-reviewer.md        → /code-reviewer
+│   ├── db-expert.json
+│   └── frontend-specialist.md
+├── settings/
+│   ├── mcp.json                workspace thắng global khi trùng tên server
+│   └── permissions.yaml        capability rules: fs_write, shell, mcp…
+├── skills/                     (nếu dùng Agent Skills — xem 12-G)
+└── specs/
+    ├── &lt;feature-name&gt;/
+    │   ├── requirements.md     Feature Spec — Requirements-First
+    │   ├── design.md
+    │   └── tasks.md
+    └── &lt;bug-name&gt;/
+        └── bugfix.md           luồng Bug Fix — không có requirements.md</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#8-8-cau-truc-thu-muc-kiro-tham-khao">Ngữ cảnh trong chương</a></div></article><article class="lib-card" data-ch="8" data-search="8.11 ban dich sang boi canh to chuyen mon pho thong viet nam chinh (protected — ban da duyet de in/dung)
+├── soan/&lt;ten-bai&gt;          giao vien soan, kiro sinh
+│   └── yeu cau gop y → merge vao chinh sau sinh ho to
+├── ho-so-dinh-ky/&lt;thang&gt;   de kiem tra + dap an + rubric
+└── dao-tao/&lt;nam-hoc&gt;       ban da "dong bang" de nam sau tai su dung"><p class="lib-meta"><span class="lib-num">07</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Bản dịch sang bối cảnh Tổ chuyên môn phổ thông Việt Nam</h3><div class="ptext">chinh (protected — bản đã duyệt để in/dùng)
+├── soan/&lt;ten-bai&gt;          giáo viên soạn, Kiro sinh
+│   └── yeu cau gop y → merge vào chinh sau sinh ho to
+├── ho-so-dinh-ky/&lt;thang&gt;   de kiem tra + dap an + rubric
+└── dao-tao/&lt;nam-hoc&gt;       ban da "dong bang" de nam sau tai su dung</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-8.html#8-11-ban-dich-sang-boi-canh-to-chuyen-mon-pho-thong-viet-nam">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-9"><span class="lib-ch-n">Chương 9</span><span class="lib-ch-t">Nhật ký đối chiếu nguồn</span><span class="lib-ch-c">1 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="9" data-search="9.1 bon nguyen tac da ap dung # moved
+this page is now at: /docs/ide/chat/autopilot.md"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>Bốn nguyên tắc đã áp dụng</h3><div class="ptext"># Moved
+This page is now at: /docs/ide/chat/autopilot.md</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-9.html#9-1-bon-nguyen-tac-da-ap-dung">Ngữ cảnh trong chương</a></div></article></div><h3 class="lib-ch" id="ch-12"><span class="lib-ch-n">Chương 12</span><span class="lib-ch-t">Từ điển thuật ngữ &amp; viết tắt</span><span class="lib-ch-c">2 khối</span></h3><div class="lib-grid"><article class="lib-card" data-ch="12" data-search="12-g.1 skill — goi chi dan theo chuan mo agent skills my-skill/
+├── skill.md           # bat buoc
+├── scripts/           # tuy chon — code chay duoc
+├── references/        # tuy chon — tai lieu chi tiet
+└── assets/            # tuy chon — mau/template"><p class="lib-meta"><span class="lib-num">01</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>12-G.1 Skill — gói chỉ dẫn theo chuẩn mở Agent Skills</h3><div class="ptext">my-skill/
+├── SKILL.md           # Bắt buộc
+├── scripts/           # Tuỳ chọn — code chạy được
+├── references/        # Tuỳ chọn — tài liệu chi tiết
+└── assets/            # Tuỳ chọn — mẫu/template</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-12.html#12-g-1-skill-goi-chi-dan-theo-chuan-mo-agent-skills">Ngữ cảnh trong chương</a></div></article><article class="lib-card lib-card-alt" data-ch="12" data-search="12-g.2 power — plugin goi ca tool lan tri thuc my-power/
+├── plugin.json          # manifest bat buoc — khai keyword de kich hoat
+├── skills/              # chinh la agent skills
+│   └── setup/skill.md
+└── mcp.json             # mcp server di kem (tuy chon)"><p class="lib-meta"><span class="lib-num">02</span><span class="lib-sec">Văn bản</span><span class="lib-alt">câu lệnh</span></p><h3>12-G.2 Power — plugin gói cả tool lẫn tri thức</h3><div class="ptext">my-power/
+├── plugin.json          # Manifest bắt buộc — khai keyword để kích hoạt
+├── skills/              # Chính là Agent Skills
+│   └── setup/SKILL.md
+└── mcp.json             # MCP server đi kèm (tuỳ chọn)</div><div class="row"><button class="copy" type="button">Sao chép</button><a class="lib-src" href="chuong-12.html#12-g-2-power-plugin-goi-ca-tool-lan-tri-thuc">Ngữ cảnh trong chương</a></div></article></div></div><p class="lib-empty" id="pempty" hidden>Không có khối nào khớp bộ lọc.</p></div></section></main><nav class="pager wrap" aria-label="Sang trang khác"><a href="tra-cuu.html"><small>← Trang trước · Tra cứu</small>Tra cứu · Thuật ngữ</a><a class="next" href="index.html"><small>Trang chủ · Trang tiếp →</small>Trang chủ</a></nav><footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

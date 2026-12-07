@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIRO LÀ GÌ: bản chất, triết lý thiết kế &amp; các phiên bản · Chương 1 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Kiro là một Agentic IDE (môi trường phát triển tích hợp dựa trên AI agent) được phát triển bởi AWS. Kiro giúp các developer tập trung vào việc thiết kế hệ…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-1.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html" aria-current="page">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">01</span><p class="ch-eyebrow">Chương 1 · Kiro là gì, giá và model</p><h1>KIRO LÀ GÌ: bản chất, triết lý thiết kế &amp; các phiên bản</h1><p class="ch-lead">Kiro là một Agentic IDE (môi trường phát triển tích hợp dựa trên AI agent) được phát triển bởi AWS. Kiro giúp các developer tập trung vào việc thiết kế hệ…</p><ul class="ch-meta"><li><b>6</b>mục</li><li><b>4</b>bảng</li><li><b>4</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#1-1-kiro-la-gi-phat-bieu-ngan-de-giai-thich-voi-dong-nghiep" class="lvl2">1.1 Kiro là gì — phát biểu ngắn để giải thích với đồng nghiệp</a><ul></ul></li><li><a href="#1-2-triet-ly-thiet-ke-vi-sao-kiro-khac-mot-ide-co-chat-ai" class="lvl2">1.2 Triết lý thiết kế: vì sao Kiro khác một IDE có chat AI</a><ul></ul></li><li><a href="#1-3-cac-phien-ban-kiro-va-dieu-kien-dung" class="lvl2">1.3 Các phiên bản Kiro và điều kiện dùng</a><ul><li><a href="#dieu-kien-dung-dang-nhap">Điều kiện dùng &amp; đăng nhập</a></li></ul></li><li><a href="#1-4-gia-credit-va-gioi-han-theo-goi-so-lieu-kiem-chung-07-12-2026" class="lvl2">1.4 Giá, credit và giới hạn theo gói (số liệu kiểm chứng 07-12-2026)</a><ul></ul></li><li><a href="#1-5-model-nao-dang-dung-duoc-va-moi-model-dot-credit-nhanh-co-nao" class="lvl2">1.5 Model nào đang dùng được, và mỗi model “đốt” credit nhanh cỡ nào</a><ul></ul></li><li><a href="#1-6-phien-ban-dang-chay-va-cach-kiem-tra-tinh-thoi-su" class="lvl2">1.6 Phiên bản đang chạy và cách kiểm tra tính thời sự</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>agentic IDE</strong> → <a class="term-ref" href="chuong-11.html#11-a-1-agentic-ide" title="Mở mục giải thích: 11-A.1">11-A.1</a> · <strong>context window</strong> → <a class="term-ref" href="chuong-11.html#11-d-1-context-window-va-compaction" title="Mở mục giải thích: 11-D.1">11-D.1</a> · <strong>credit</strong> (đơn vị tính tiền của Kiro, không phải “lượt”) → <a class="term-ref" href="chuong-12.html#12-b-credit-goi-va-thanh-toan" title="Mở mục giải thích: 12-B">12-B</a> · <strong>model identifier</strong> → <a class="term-ref" href="chuong-12.html#12-e-model-identifier-chuoi-gi-dat-o-dau-bao-gio-thi-hong" title="Mở mục giải thích: 12-E">12-E</a> · <strong>MCP</strong> → <a class="term-ref" href="chuong-11.html#11-c-4-mcp-model-context-protocol" title="Mở mục giải thích: 11-C.4">11-C.4</a> · <strong>spec-driven development</strong> → <a class="term-ref" href="chuong-11.html#11-c-1-spec-driven-development" title="Mở mục giải thích: 11-C.1">11-C.1</a> · <strong>Code OSS</strong> → <a class="term-ref" href="chuong-11.html#11-a-4-code-oss-va-artefact-version-controlled" title="Mở mục giải thích: 11-A.4">11-A.4</a> · <strong>Crew</strong> → <a class="term-ref" href="chuong-11.html#11-a-6-crew" title="Mở mục giải thích: 11-A.6">11-A.6</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="1-1-kiro-la-gi-phat-bieu-ngan-de-giai-thich-voi-dong-nghiep">1.1 Kiro là gì — phát biểu ngắn để giải thích với đồng nghiệp</h2>
+<p>Kiro là một <strong>Agentic IDE</strong> (môi trường phát triển tích hợp dựa trên AI agent) được phát triển bởi AWS. Kiro giúp các developer tập trung vào việc thiết kế hệ thống, khám phá giải pháp và đưa ra quyết định, trong khi AI xử lý phần viết code.</p>
+<p>Kiro được thiết kế để thu hẹp khoảng cách từ “AI coding” đến “engineering thực thụ” — quản lý ý định (intent), hoàn thành task dài trên codebase lớn, và xác nhận tính đúng đắn của code với một agent biết cách làm việc theo phong cách của bạn.</p>
+<aside class="cal cal-core"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="none" r="3.3" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="currentColor" r="1"></circle></svg></span><span>Mục tiêu</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Một câu để phân biệt với ChatGPT/Copilot chat</strong>: Kiro không chỉ <em>trả lời về code</em>, nó <strong>đọc repo, lập kế hoạch, sửa file, chạy lệnh, và bị ràng buộc bởi luật của bạn</strong> (steering) + <strong>quy trình có checkpoint</strong> (specs) + <strong>tự kiểm tra</strong> (hooks). Ba chữ: <em>agent + đặc tả + kỷ luật</em>.</p>
+</div></aside>
+<p>✅ <strong>Tên gọi</strong>: sản phẩm vẫn mang thương hiệu độc lập <strong>“Kiro”</strong> (kiro.dev), AWS là <em>parent organization</em> — <strong>không</strong> có tên chính thức “AWS Kiro”. Khi viết văn bản nội bộ, ghi “Kiro (AWS)” là đủ chính xác.</p>
+</section><section class="sec"><h2 id="1-2-triet-ly-thiet-ke-vi-sao-kiro-khac-mot-ide-co-chat-ai">1.2 Triết lý thiết kế: vì sao Kiro khác một IDE có chat AI</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Nguyên tắc</th>
+<th style="text-align: left;">Mô tả</th>
+<th style="text-align: left;">Bằng chứng trong sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nguyên tắc" style="text-align: left;"><strong>Spec-driven</strong></td>
+<td data-label="Mô tả" style="text-align: left;">Yêu cầu → Thiết kế → Thực thi</td>
+<td data-label="Bằng chứng trong sản phẩm" style="text-align: left;"><code>.kiro/specs/&lt;feature&gt;/requirements.md · design.md · tasks.md</code> (Chương 3)</td>
+</tr>
+<tr>
+<td data-label="Nguyên tắc" style="text-align: left;"><strong>Proactive governance</strong></td>
+<td data-label="Mô tả" style="text-align: left;">Steering + Hooks chủ động hướng dẫn AI, không chỉ phản ứng</td>
+<td data-label="Bằng chứng trong sản phẩm" style="text-align: left;"><code>.kiro/steering/</code> (Chương 2), <code>.kiro/hooks/</code> (Chương 4)</td>
+</tr>
+<tr>
+<td data-label="Nguyên tắc" style="text-align: left;"><strong>Engineering rigor</strong></td>
+<td data-label="Mô tả" style="text-align: left;">Không chỉ gen code mà có quy trình chặt chẽ</td>
+<td data-label="Bằng chứng trong sản phẩm" style="text-align: left;">EARS notation, dependency graph + waves, Property-Based Tests, <strong>Analyze Requirements</strong></td>
+</tr>
+<tr>
+<td data-label="Nguyên tắc" style="text-align: left;"><strong>Team-first</strong></td>
+<td data-label="Mô tả" style="text-align: left;">Artifacts commit vào repo, toàn team chia sẻ</td>
+<td data-label="Bằng chứng trong sản phẩm" style="text-align: left;"><code>.kiro/</code> là thư mục version-controlled; kế hoạch/đặc tả thành tài liệu chung</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="1-3-cac-phien-ban-kiro-va-dieu-kien-dung">1.3 Các phiên bản Kiro và điều kiện dùng</h2>
+<p>✅ <strong>Sáu bề mặt chính thức</strong> (nguồn: kiro.dev/docs/getting-started/installation, kiểm tra 07-12-2026): “Kiro is available as a desktop IDE, an extension for VS Code, a command-line interface, a web app, a mobile app, and a personal AI agent (Crew).”</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bề mặt</th>
+<th style="text-align: left;">Là gì</th>
+<th style="text-align: left;">Nền tảng</th>
+<th style="text-align: left;">Ghi chú phải biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro IDE</strong></td>
+<td data-label="Là gì" style="text-align: left;">Ứng dụng desktop, <strong>dựa trên Code OSS</strong> nên nhập được settings/theme/extension VS Code</td>
+<td data-label="Nền tảng" style="text-align: left;">macOS (Intel + Apple Silicon), Windows 10/11 (x64 &amp; ARM64), Linux (Ubuntu 24+, Debian 13+, Fedora 40+, Arch, Mint 22+)</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Đầy đủ tính năng nhất: Steering, Hooks, Specs, Subagents, Review</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro cho VS Code</strong></td>
+<td data-label="Là gì" style="text-align: left;">Extension</td>
+<td data-label="Nền tảng" style="text-align: left;"><strong>Yêu cầu VS Code 1.145 trở lên</strong>, <em>chỉ workspace cục bộ</em></td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Hợp khi team đã cam kết VS Code; không phải mọi tính năng IDE đều có</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro CLI</strong> (<code>kiro-cli</code>)</td>
+<td data-label="Là gì" style="text-align: left;">Agent trong terminal, dùng được trong CI/CD</td>
+<td data-label="Nền tảng" style="text-align: left;">macOS, Windows 11 (PowerShell), Linux (glibc 2.34+ hoặc musl)</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Cài: <code>brew install kiro-cli</code> hoặc <code>curl -fsSL https://cli.kiro.dev/install | bash</code>. ⚠️ <strong>CLI 3.0.0 thay thế app “Kiro CLI desktop”</strong> — tài liệu cũ nói về app desktop của CLI là lỗi thời</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro Web</strong></td>
+<td data-label="Là gì" style="text-align: left;">Chạy trên trình duyệt (cloud session)</td>
+<td data-label="Nền tảng" style="text-align: left;">Mọi trình duyệt</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">⚠️ <strong>Yêu cầu gói trả phí (Pro trở lên)</strong>; không có filesystem cục bộ → <strong>không dùng global steering</strong>; MCP remote <strong>không</strong> dùng được cấu hình <code>oauth</code> ở đây</td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Kiro Mobile</strong></td>
+<td data-label="Là gì" style="text-align: left;">App điện thoại</td>
+<td data-label="Nền tảng" style="text-align: left;">iOS/Android</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Có chuyển đổi <em>work modes</em> Default/Spec/Autonomous; <strong>không có hooks</strong></td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Crew</strong></td>
+<td data-label="Là gì" style="text-align: left;">“personal AI agent” — agent chạy nền theo thư mục</td>
+<td data-label="Nền tảng" style="text-align: left;">macOS, Linux, Windows (cài từ nguồn cần Python 3.9+)</td>
+<td data-label="Ghi chú phải biết" style="text-align: left;">Có khái niệm <em>Additional steering</em> theo thư mục (tối đa 16 thư mục/1 chỗ) — xem 12-F</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dieu-kien-dung-dang-nhap">Điều kiện dùng &amp; đăng nhập</h3>
+<p>✅ <strong>“You do not need an AWS account to use Kiro.”</strong> Các cách đăng nhập, tất cả đều chạy trên IDE · VS Code · CLI · Web · Mobile: <strong>GitHub, Google, AWS Builder ID, AWS IAM Identity Center, IdP bên ngoài (Okta / Microsoft Entra ID)</strong>.</p>
+<p>📌 <strong>API key</strong> (<code>KIRO_API_KEY</code>, dạng <code>ksk_…</code>) là cơ chế xác thực cho <strong>CI/headless</strong> — ⚠️ <strong>chỉ có trên CLI</strong>, không phải “BYOK để tự trả tiền model”.</p>
+<p>❌ <strong>Không có tài liệu chính thức nào cho phép tự điền API key model của bạn (BYOK/custom model).</strong> Nếu ai đó nói “Kiro hỗ trợ mang key riêng”, đó là nhầm với API key CI ở trên.</p>
+</section><section class="sec"><h2 id="1-4-gia-credit-va-gioi-han-theo-goi-so-lieu-kiem-chung-07-12-2026">1.4 Giá, credit và giới hạn theo gói (số liệu kiểm chứng 07-12-2026)</h2>
+<p>✅ Nguồn: kiro.dev/pricing (trang sửa đổi 04-12-2026) và kiro.dev/docs/billing.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Gói</th>
+<th style="text-align: left;">Giá</th>
+<th style="text-align: left;">Credit/tháng</th>
+<th style="text-align: left;">Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Free</strong></td>
+<td data-label="Giá" style="text-align: left;">$0</td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>50</strong></td>
+<td data-label="Ghi chú" style="text-align: left;">“perpetual” — vĩnh viễn, không hết hạn; chỉ <em>open-weight models và Claude Sonnet 4.5</em>; <strong>không mua được credit bổ sung</strong> → hết là dừng tới kỳ sau</td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Pro</strong></td>
+<td data-label="Giá" style="text-align: left;">$20/tháng</td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>1.000</strong></td>
+<td data-label="Ghi chú" style="text-align: left;"></td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Pro+</strong></td>
+<td data-label="Giá" style="text-align: left;">$40/tháng</td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>2.000</strong></td>
+<td data-label="Ghi chú" style="text-align: left;"></td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Pro Max</strong></td>
+<td data-label="Giá" style="text-align: left;">$100/tháng</td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>5.000</strong></td>
+<td data-label="Ghi chú" style="text-align: left;"></td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Power</strong></td>
+<td data-label="Giá" style="text-align: left;">$200/tháng</td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>10.000</strong></td>
+<td data-label="Ghi chú" style="text-align: left;"></td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;"><strong>Teams / Enterprise</strong></td>
+<td data-label="Giá" style="text-align: left;"><strong>$20 mỗi seat/tháng</strong></td>
+<td data-label="Credit/tháng" style="text-align: left;"><strong>500 credit mỗi seat</strong>, gộp thành pool cho <em>đội từ 2 người trở lên</em></td>
+<td data-label="Ghi chú" style="text-align: left;"></td>
+</tr>
+<tr>
+<td data-label="Gói" style="text-align: left;">Credit bổ sung</td>
+<td data-label="Giá" style="text-align: left;"><strong>$0,04 / credit</strong></td>
+<td data-label="Credit/tháng" style="text-align: left;">—</td>
+<td data-label="Ghi chú" style="text-align: left;">Gói bán theo cụm <strong>$5 (125 credit) đến $100</strong>, <strong>hết hạn sau 12 tháng</strong> kể từ khi mua</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bốn điều dễ trả lời sai khi lập dự toán:</strong> 1. ⚠️ <strong>Credit không cộng dồn</strong>: “Unused credits do not roll over”; reset đầu mỗi kỳ. Kiro cảnh báo ở <strong>80% và 100%</strong>. 2. ✅ <strong>Metering tới 2 chữ số thập phân, một task tối thiểu 0,01 credit</strong> → đừng nhân số lượt chat để ước tính chi phí; hãy đo từ hóa đơn thật của một sprint. 3. ✅ <strong>Nâng cấp lần đầu từ Free</strong>: “the rest of that month is free, and you get <strong>500 trial credits</strong> to use within 12 months” (áp dụng từ <strong>01-11-2026</strong>); ví dụ chính thức: nâng Pro vào ngày 15 → trả <strong>$10,67</strong>, nhận <strong>533</strong> credit kế hoạch + <strong>500</strong> credit trial. 4. ⚠️ <strong>Thanh toán theo ngày 1 dương lịch mỗi tháng</strong>; riêng <strong>GovCloud đắt hơn ~20%</strong> và <strong>không có Free tier</strong>.</p>
+<aside class="cal cal-example"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7.2" stroke="currentColor" stroke-width="1.6"></circle><path d="M2.9 10h14.2M10 2.8c2.4 2.2 3.6 4.6 3.6 7.2S12.4 15 10 17.2C7.6 15 6.4 12.6 6.4 10S7.6 5 10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></span><span>Bối cảnh Việt Nam</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Liên hệ thực tế khi dùng từ Việt Nam</strong>: danh sách quốc gia được hỗ trợ thanh toán cho gói cá nhân <strong>không liệt kê Việt Nam</strong>. → Trước khi trả tiền, hãy (a) chạy thử Free tier, (b) kiểm tra trang pricing/billing tại thời điểm mua, và (c) nếu là doanh nghiệp, chi phí theo enterprise gắn với <em>AWS Region nơi đặt Kiro profile</em>. <strong>Không</strong> khẳng định “mua Pro từ Việt Nam được” trong hồ sơ nếu chưa kiểm tra lúc đó.</p>
+</div></aside>
+</section><section class="sec"><h2 id="1-5-model-nao-dang-dung-duoc-va-moi-model-dot-credit-nhanh-co-nao">1.5 Model nào đang dùng được, và mỗi model “đốt” credit nhanh cỡ nào</h2>
+<p>✅ Nguồn: kiro.dev/docs/models.md (07-12-2026). Hệ số là <strong>bội số so với mức nền 1.0x của chế độ Auto</strong>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Nhóm</th>
+<th style="text-align: left;">Hệ số tiêu biểu</th>
+<th style="text-align: left;">Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nhóm" style="text-align: left;"><code>auto</code> (Kiro tự chọn)</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;"><strong>1.0x</strong></td>
+<td data-label="Context" style="text-align: left;">tuỳ model được chọn</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Claude Opus 5.5</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">2.0x</td>
+<td data-label="Context" style="text-align: left;">1M token</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Claude Opus 5 / 4.8 / 4.7 / 4.6 / 4.5</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">2.2x</td>
+<td data-label="Context" style="text-align: left;">1M (trừ 4.5: 200K)</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Claude Sonnet 5.5 / 5 / 4.6</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">1.3x</td>
+<td data-label="Context" style="text-align: left;">1M</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Claude Haiku 5.5</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;"><strong>0.06x</strong>, nhưng <strong>vượt 100K token tính 0.3x</strong></td>
+<td data-label="Context" style="text-align: left;"><strong>1M</strong></td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">GPT-5.6 Sol / Terra / Luna</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">4.4x / 2.2x / 0.6x (gấp đôi khi vượt 272K)</td>
+<td data-label="Context" style="text-align: left;">1M</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Grok 4.7</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">2.7x (<strong>5.4x</strong> khi vượt 200K)</td>
+<td data-label="Context" style="text-align: left;">500K</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Amazon Ergo (<strong>Experimental</strong>, ra mắt 01-12-2026)</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">1.2x</td>
+<td data-label="Context" style="text-align: left;">1M</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">Kimi K3</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">2.4x</td>
+<td data-label="Context" style="text-align: left;">1M</td>
+</tr>
+<tr>
+<td data-label="Nhóm" style="text-align: left;">GLM-5 / MiniMax M2.5 / M2.1 / DeepSeek 3.2 / Qwen3 Coder Next</td>
+<td data-label="Hệ số tiêu biểu" style="text-align: left;">0.5x / 0.25x / 0.15x / 0.25x / <strong>0.05x</strong></td>
+<td data-label="Context" style="text-align: left;">200K / 200K / 200K / 128K / 256K</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Model chỉ có trong gói Enterprise</strong> (đã kiểm chứng trên cùng trang, 07-12-2026): Claude Fable 5.1 (<strong>GA</strong>, 6x) và Fable 5.2 (<strong>Preview</strong>, 6x) — cần bật <strong>model governance</strong>; GPT 6 Luna (0.2x) và GPT 6.2 Astra (7.2x) đang <strong>Preview hạn chế</strong>. Bốn model này <strong>chỉ xử lý suy luận tại US</strong> → nếu hồ sơ của trường yêu cầu dữ liệu ở EU, <strong>không</strong> chọn chúng.</p>
+<p>⚠️ <strong>Hai cảnh báo khi chọn model cho hồ sơ/team:</strong> - ❌ <strong><code>claude-sonnet-4</code> đã hết vòng đời</strong>: “Claude Sonnet 4.0 reaches end of life on October 14, 2026.” → <strong>mọi file cấu hình còn ghi <code>model: claude-sonnet-4</code> cần đổi</strong> (thí dụ chính thức hiện dùng <code>claude-sonnet-4.6</code>). Tài liệu gốc của bộ này vẫn ghi <code>claude-sonnet-4</code> — đã sửa ở Chương 5. - 📉 <strong>“Kiro Excluded Models”</strong> (gồm Kimi K3 và các model experimental/preview) <strong>mất cam kết bồi thường đầu ra (output indemnity)</strong>. Nếu tổ chức cần ràng buộc pháp lý về nội dung AI tạo ra, <strong>đừng</strong> đặt các model này làm <code>default_model</code>.</p>
+</section><section class="sec"><h2 id="1-6-phien-ban-dang-chay-va-cach-kiem-tra-tinh-thoi-su">1.6 Phiên bản đang chạy và cách kiểm tra tính thời sự</h2>
+<p>✅ Tại 07-12-2026: <strong>IDE 1.6.42</strong>, <strong>Extensions 1.6.42</strong> (04-12-2026), <strong>CLI 3.8.1</strong> (01-12-2026).</p>
+<aside class="cal cal-prompt"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M8 2.8v4.4L4.2 15a1.6 1.6 0 0 0 1.4 2.4h8.8A1.6 1.6 0 0 0 15.8 15L12 7.2V2.8Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M6.6 2.8h6.8M7.2 12.6h5.6" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"></path></svg></span><span>Cần kiểm chứng thêm</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Tính năng mới đáng chú ý trong ~6 tháng gần</strong> (nguồn: kiro.dev/changelog): <strong>Kiro reviewer</strong> (Preview) — tự review MR; <strong>Amazon Ergo</strong> (Experimental); <strong>memory sync</strong>; và việc <strong>siết bảo mật “install link” cho MCP</strong>. Nhiều tính năng trong sổ tay này <strong>phụ thuộc phiên bản</strong> — mỗi mục có ghi rõ “IDE ≥ x.y” khi cần; khi làm hồ sơ, <strong>kiểm tra changelog</strong> thay vì tin sổ tay.</p>
+</div></aside>
+<p>📌 <strong>Mẹo tra cứu chính thức</strong>: mọi trang docs đều có “bản thô” sạch khi thêm <code>.md</code> vào cuối URL (ví dụ <code>https://kiro.dev/docs/hooks/types.md</code>), và có <strong>chỉ mục toàn bộ trang</strong> tại <code>https://kiro.dev/llms.txt</code>. Dùng cách này để đối chiếu khi cần trích nguyên văn vào hồ sơ.</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="gioi-thieu.html"><small>← Trang trước · Dẫn nhập</small>Dẫn nhập · Cách đọc sổ tay</a><a class="next" href="chuong-2.html"><small>Chương 2 · Trang tiếp →</small>Chương 2 — Steering — bộ nhớ của dự án</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

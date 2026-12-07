@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPECS: làm dự án từ đặc tả, không từ trí nhớ · Chương 3 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Specs là các artifact có cấu trúc giúp chính thức hóa quy trình phát triển. Biến ý tưởng cấp cao → kế hoạch triển khai chi tiết với tracking.">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-3.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html" aria-current="page">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">03</span><p class="ch-eyebrow">Chương 3 · Specs — làm từ đặc tả</p><h1>SPECS: làm dự án từ đặc tả, không từ trí nhớ</h1><p class="ch-lead">Specs là các artifact có cấu trúc giúp chính thức hóa quy trình phát triển. Biến ý tưởng cấp cao → kế hoạch triển khai chi tiết với tracking.</p><ul class="ch-meta"><li><b>9</b>mục</li><li><b>5</b>bảng</li><li><b>3</b>hộp lưu ý</li><li><b>11</b>khối mã</li><li><b>1</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#3-1-ban-chat-specs-va-cau-truc-ba-file-cot-loi" class="lvl2">3.1 Bản chất Specs và cấu trúc ba file cốt lõi</a><ul><li><a href="#khai-niem">Khái niệm</a></li><li><a href="#cau-truc-3-file-cot-loi">Cấu trúc 3 file cốt lõi</a></li></ul></li><li><a href="#3-2-quy-trinh-ba-giai-doan-requirements-design-tasks" class="lvl2">3.2 Quy trình ba giai đoạn requirements → design → tasks</a><ul></ul></li><li><a href="#3-3-cac-loai-spec-va-khi-nao-dung-loai-nao" class="lvl2">3.3 Các loại Spec và khi nào dùng loại nào</a><ul></ul></li><li><a href="#3-4-ears-notation-viet-yeu-cau-de-may-kiem-chung-duoc" class="lvl2">3.4 EARS notation — viết yêu cầu để máy kiểm chứng được</a><ul></ul></li><li><a href="#3-5-song-song-hoa-task-va-gioi-han-thuc-te" class="lvl2">3.5 Song song hoá task và giới hạn thực tế</a><ul></ul></li><li><a href="#3-6-thuc-hanh-bat-dau-spec-session-tu-mot-mo-ta-nghiep-vu" class="lvl2">3.6 Thực hành: bắt đầu spec session từ một mô tả nghiệp vụ</a><ul><li><a href="#cach-bat-dau-spec-session">Cách bắt đầu Spec Session</a></li><li><a href="#workflow-sau-khi-nhap-prompt-da-doi-chieu-ten-that">Workflow sau khi nhập prompt (đã đối chiếu tên thật)</a></li><li><a href="#prompt-mau-feature-spec-requirements-first">Prompt mẫu — Feature Spec (Requirements-First)</a></li><li><a href="#prompt-mau-quick-spec-nhanh-nhat-khong-gate">Prompt mẫu — Quick Spec (nhanh nhất, không gate)</a></li><li><a href="#prompt-mau-bugfix-spec">Prompt mẫu — Bugfix Spec</a></li><li><a href="#analyze-requirements-truoc-khi-design">Analyze Requirements (trước khi design)</a></li><li><a href="#ba-nut-luong-it-nguoi-biet-nhung-rat-huu-ich">Ba nút/luồng ít người biết nhưng rất hữu ích</a></li></ul></li><li><a href="#3-7-use-case-spec-driven-cho-feature-phuc-tap" class="lvl2">3.7 Use case: spec-driven cho feature phức tạp</a><ul></ul></li><li><a href="#3-8-sua-loi-edge-cases-va-context-giua-cac-phien" class="lvl2">3.8 Sửa lỗi: edge cases và context giữa các phiên</a><ul><li><a href="#bo-sot-edge-cases">Bỏ sót edge cases</a></li><li><a href="#context-mat-giua-cac-phien">Context mất giữa các phiên</a></li></ul></li><li><a href="#3-9-checklist-specs" class="lvl2">3.9 Checklist Specs</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>spec-driven development</strong> → <a class="term-ref" href="chuong-11.html#11-c-1-spec-driven-development" title="Mở mục giải thích: 11-C.1">11-C.1</a> · <strong>EARS notation</strong> → <a class="term-ref" href="chuong-11.html#11-c-2-ears-notation" title="Mở mục giải thích: 11-C.2">11-C.2</a> · <strong>requirement / acceptance criteria / design / task</strong> (4 tầng của một spec) → <a class="term-ref" href="chuong-12.html#12-d-10-requirement-acceptance-criteria-design-task-correctness-proper" title="Mở mục giải thích: 12-D.10">12-D.10</a> · <strong>artefact</strong> (sản phẩm lưu thành file của một bước) → <a class="term-ref" href="chuong-11.html#11-a-4-code-oss-va-artefact-version-controlled" title="Mở mục giải thích: 11-A.4">11-A.4</a> · <strong>dependency graph / wave</strong> → <a class="term-ref" href="chuong-11.html#11-c-3-dependency-graph-va-waves" title="Mở mục giải thích: 11-C.3">11-C.3</a> · <strong>Property-Based Test (PBT)</strong> → <a class="term-ref" href="chuong-11.html#11-e-6-property-based-test-correctness" title="Mở mục giải thích: 11-E.6">11-E.6</a> · <strong>regression</strong> → <a class="term-ref" href="chuong-12.html#12-c-1-kien-truc-be-mat-dinh-dang" title="Mở mục giải thích: 12-C.1">12-C.1</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="3-1-ban-chat-specs-va-cau-truc-ba-file-cot-loi">3.1 Bản chất Specs và cấu trúc ba file cốt lõi</h2>
+<h3 id="khai-niem">Khái niệm</h3>
+<p>Specs là các artifact có cấu trúc giúp chính thức hóa quy trình phát triển. Biến ý tưởng cấp cao → kế hoạch triển khai chi tiết với tracking.</p>
+<h3 id="cau-truc-3-file-cot-loi">Cấu trúc 3 file cốt lõi</h3>
+<p>✅ Nguyên văn chính thức: <em>“Every spec generates three key files…”</em></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>.kiro/specs/&lt;feature-name&gt;/
+├── requirements.md   ← User stories + acceptance criteria (EARS notation)
+│                       (Bugfix Spec dùng bugfix.md thay cho requirements.md)
+├── design.md         ← Kiến trúc, sequence diagrams, components
+└── tasks.md          ← Kế hoạch triển khai với discrete tasks, có trạng thái từng task</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 <strong>Ba tính năng của cấu trúc này — chính là lý do Specs đáng dùng cho bài tập lớn/đồ án:</strong> 1. <strong>Tồn tại vĩnh viễn</strong>: artifacts <em>“Persisted in <code>.kiro/specs/</code>”</em>, <em>“designed to be version-controlled”</em> → commit lên Git là thành hồ sơ thiết kế có lịch sử. 2. <strong>Gọi lại được</strong>: nhắc <code>#spec</code> trong chat để nạp đặc tả của một feature vào phiên mới (7.3). 3. <strong>Sửa tay hợp lệ</strong>: <em>“Edit <code>requirements.md</code> directly, or ask Kiro…”</em> — đặc tả <strong>không</strong> phải file do máy độc quyền; sau khi sửa tay, dùng <strong>Sync Files</strong> để Kiro cập nhật các file còn lại.</p>
+<p>⚠️ <strong>Quyền ghi file trong <code>.kiro/specs/</code> theo luật thông thường</strong>: <em>“files under <code>.kiro/specs/</code> follow your ordinary rules”</em> — nhưng <strong>chính thư mục <code>.kiro/</code> sẽ hỏi duyệt khi workspace bị coi là không tin cậy</strong> (nguồn: kiro.dev/docs/permissions). Mở một repo lạ rồi để agent tự ghi <code>.kiro/</code> là kịch bản cần tránh.</p>
+</section><section class="sec"><h2 id="3-2-quy-trinh-ba-giai-doan-requirements-design-tasks">3.2 Quy trình ba giai đoạn requirements → design → tasks</h2>
+<p>✅ <em>“All specs follow a three-phase workflow”</em> — có <strong>approval gate</strong> giữa các giai đoạn.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+│ Requirements │ ──→ │    Design    │ ──→ │    Tasks     │
+│              │     │              │     │              │
+│ CẦN BUILD GÌ│     │ BUILD THẾ NÀO│     │ TỪNG BƯỚC    │
+└──────────────┘     └──────────────┘     └──────────────┘</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>❌ <strong>Nhưng thứ tự KHÔNG cố định</strong>: Feature Spec có <strong>hai biến thể luồng</strong> — <strong>Requirements-First</strong> (R→D→T) và <strong>Design-First</strong> (<em>“Flow: Design → Requirements → Tasks”</em>). Và <strong>Quick Spec</strong> thì <strong>không có gate nào</strong> (một mạch từ mô tả → tasks).</p>
+<p>📌 <strong>Quy tắc phải nhớ khi làm việc thật</strong>: <em>“No, you must choose a workflow when creating the spec.”</em> → <strong>Đổi luồng sau khi đã tạo spec là không được.</strong> Chọn sai = tạo lại spec (hoặc chấp nhận luồng cũ). Có thể đặt <strong>workflow mặc định</strong> trong settings để khỏi phải quyết 20 lần.</p>
+</section><section class="sec"><h2 id="3-3-cac-loai-spec-va-khi-nao-dung-loai-nao">3.3 Các loại Spec và khi nào dùng loại nào</h2>
+<p>❌ <strong>Sửa lỗi nặng của tài liệu gốc</strong>: tên <strong>“Quick Plan” không tồn tại</strong>. Chính thức là <strong>Quick Spec</strong>. Ngoài ra, Kiro nói rõ <em>“Kiro supports <strong>two types of specs</strong>”</em> — Feature và Bugfix; <strong>Quick Spec</strong> và <strong>Plan</strong> là <strong>chế độ/agent</strong>, không phải “loại spec file”.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tên chính thức</th>
+<th style="text-align: left;">Nó là gì</th>
+<th style="text-align: left;">File sinh ra</th>
+<th style="text-align: left;">Khi nào dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Feature Spec</strong> (Requirements-First)</td>
+<td data-label="Nó là gì" style="text-align: left;">Đặc tả đầy đủ R→D→T</td>
+<td data-label="File sinh ra" style="text-align: left;"><code>requirements.md</code>, <code>design.md</code>, <code>tasks.md</code></td>
+<td data-label="Khi nào dùng" style="text-align: left;">Biết <em>cần làm gì</em> nhưng chưa chắc <em>làm thế nào</em></td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Feature Spec</strong> (Design-First)</td>
+<td data-label="Nó là gì" style="text-align: left;">Đặc tả D→R→T</td>
+<td data-label="File sinh ra" style="text-align: left;">như trên</td>
+<td data-label="Khi nào dùng" style="text-align: left;">Đã có kiến trúc/áp sẵn (ví dụ: đề tài đã duyệt công nghệ)</td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Bugfix Spec</strong></td>
+<td data-label="Nó là gì" style="text-align: left;">Phân tích lỗi → thiết kế fix → tasks</td>
+<td data-label="File sinh ra" style="text-align: left;"><strong><code>bugfix.md</code></strong>, <code>design.md</code>, <code>tasks.md</code></td>
+<td data-label="Khi nào dùng" style="text-align: left;">Sửa lỗi cần <strong>không phá chỗ đang chạy</strong></td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Quick Spec</strong></td>
+<td data-label="Nó là gì" style="text-align: left;">Một mạch nhanh, <strong>không gate</strong></td>
+<td data-label="File sinh ra" style="text-align: left;">kế hoạch + tasks</td>
+<td data-label="Khi nào dùng" style="text-align: left;">Việc nhỏ, rõ, bạn đủ tin output</td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Plan</strong> (Plan mode)</td>
+<td data-label="Nó là gì" style="text-align: left;">Agent <strong>chỉ đọc</strong>, lập kế hoạch</td>
+<td data-label="File sinh ra" style="text-align: left;">❌ <strong>không</strong> tạo file trong <code>.kiro/specs/</code></td>
+<td data-label="Khi nào dùng" style="text-align: left;">Thăm dò phương án, không muốn AI đụng vào code</td>
+</tr>
+</tbody>
+</table></div>
+<p>🏷️ <strong>Nhãn thật trong giao diện / CLI</strong>: - IDE: bảng chọn agent có <strong>Spec</strong>, <strong>Quick Spec</strong>, <strong>Bug Fix</strong>, <strong>Plan</strong>. - CLI: <em>Spec types in CLI: <strong>Build a Feature</strong> … <strong>Fix a Bug</strong> … <strong>Quick Spec</strong></em>. - → Khi viết hướng dẫn cho người khác, <strong>dùng đúng nhãn này</strong>; “Vibe mode”, “Quick Plan” là ngôn ngữ đã lỗi thời (xem 3.6).</p>
+</section><section class="sec"><h2 id="3-4-ears-notation-viet-yeu-cau-de-may-kiem-chung-duoc">3.4 EARS notation — viết yêu cầu để máy kiểm chứng được</h2>
+<p>✅ <em>“The <code>requirements.md</code> file uses EARS (Easy Approach to Requirements Syntax) notation.”</em></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>WHEN [condition/event]
+THE SYSTEM SHALL [expected behavior]
+
+Ví dụ chính thức:
+WHEN a user submits a form with invalid data
+THE SYSTEM SHALL display validation errors next to the relevant fields</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ <strong>Chỉ một khuôn mẫu được tài liệu nêu nguyên văn</strong> (WHEN … THE SYSTEM SHALL …). Họ EARS đầy đủ (ubiquitous “THE SYSTEM SHALL”, state-driven “WHILE”, optional “WHERE”) <strong>không được liệt kê trong docs</strong> → nếu cần chúng cho bài báo cáo, hãy trích <strong>nguồn EARS gốc</strong> chứ đừng dẫn “theo tài liệu Kiro”.</p>
+<p>🧩 <strong>Bugfix Spec có bộ khuôn riêng</strong> (✅ docs/specs/bugfix-specs), rất đáng học vì nó ép nói cái <em>không được đổi</em>:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>WHEN [condition]            THEN the system [incorrect behavior]   ← lỗi hiện tại
+WHEN [condition]            THE SYSTEM SHALL [correct behavior]    ← sau khi sửa
+WHEN [condition]            THE SYSTEM SHALL CONTINUE TO [behavior] ← phải giữ nguyên</code><button class="code-copy" type="button">sao chép</button></pre>
+<aside class="cal cal-core"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" fill="none" r="7" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="none" r="3.3" stroke="currentColor" stroke-width="1.7"></circle><circle cx="10" cy="10" fill="currentColor" r="1"></circle></svg></span><span>Mục tiêu</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Mục <code>SHALL CONTINUE TO</code> = “Unchanged Behavior”</strong> là vũ khí chống regression: nó biến trực giác “sửa chỗ này đừng có làm hỏng chỗ kia” thành <strong>yêu cầu kiểm chứng được</strong>. Với hệ thống đang chạy (portal, website tuyển sinh, LMS…), đây là dòng có giá trị nhất trong cả spec.</p>
+</div></aside>
+</section><section class="sec"><h2 id="3-5-song-song-hoa-task-va-gioi-han-thuc-te">3.5 Song song hoá task và giới hạn thực tế</h2>
+<p>✅ <em>“Kiro builds a <strong>dependency graph</strong> of the tasks in your <code>tasks.md</code> and groups independent tasks into <strong>waves</strong>… Waves execute sequentially; tasks within a wave execute concurrently.”</em> → <strong>Zero-config</strong>, không cần khai báo gì thêm.</p>
+<ul>
+<li><strong>Wave 1</strong>: Tasks không phụ thuộc → chạy đồng thời</li>
+<li><strong>Wave 2</strong>: Tasks phụ thuộc Wave 1 hoàn thành → chạy đồng thời</li>
+<li><strong>Wave N</strong>: Tiếp tục đến khi xong</li>
+</ul>
+<p>📌 <strong>Ba chi tiết thực tế quyết định trải nghiệm:</strong> 1. <strong>“Run all Tasks” chỉ chạy task chưa xong và được đánh dấu <em>required</em></strong> → task tuỳ chọn (PBT, tài liệu…) <strong>không</strong> tự chạy. Muốn chắc chạy, hãy chạy riêng lẻ. 2. <strong>Trạng thái task hiển thị thật</strong>: <em>“Tasks are updated as in-progress or completed”</em>, <em>“tasks automatically update to ‘In Progress’ and ‘Done’”</em>; task có mã để gọi trực tiếp (dạng <code>implement task 2.3</code>). ⚠️ Docs <strong>không</strong> cho thấy cú pháp checkbox <code>- [ ]</code> — đừng khẳng định trong hồ sơ. 3. <strong>Đồng thời có hàng đợi</strong>: <em>“A Spec, Quick Spec, or Bug Fix turn still waits for another chat’s spec turn to finish”</em>, hiện thông báo <strong>“The agent is currently busy”</strong> (IDE ≥ 1.4.215) → <strong>không</strong> phải “chạy song song vô hạn”.</p>
+<p>⚠️ <strong>Giới hạn số task / số spec / dung lượng file: KHÔNG có con số chính thức.</strong> Docs chỉ nói <em>“You can have as many specs as you want in a single repo”</em>. → <strong>Đừng bịa trần</strong> vào tài liệu quy trình; nếu cần giới hạn, hãy tự đặt quy ước team (ví dụ: mỗi spec ≤ 20 task để còn review được).</p>
+<hr/>
+</section><section class="sec"><h2 id="3-6-thuc-hanh-bat-dau-spec-session-tu-mot-mo-ta-nghiep-vu">3.6 Thực hành: bắt đầu spec session từ một mô tả nghiệp vụ</h2>
+<h3 id="cach-bat-dau-spec-session">Cách bắt đầu Spec Session</h3>
+<p>⚠️ <strong>Tài liệu gốc mô tả giao diện cũ</strong>: từ <strong>IDE 1.0</strong> không còn <strong>nút gạt hai trạng thái “Vibe / Spec”</strong>. ✅ Cái thay thế nó là <strong>bộ chọn built-in workflow agent (tuỳ chọn)</strong> trên màn hình “Let’s build” + <strong>agent selector</strong> trong ô nhập chat (nguồn: kiro.dev/docs/ide/chat.md, kiểm tra 07-12-2026). 📌 Chữ “<strong>Vibe session</strong>” <strong>vẫn còn</strong> trong tài liệu chính thức — ví dụ: ba lệnh <code>/architecture-selection</code>, <code>/quick-spec</code>, <code>/bug-fix</code> <em>“are available only in Spec sessions. In Vibe sessions, they don’t appear in the <code>/</code> menu, and typing one doesn’t load its instructions”</em>. Vì vậy đừng tuyên bố “khái niệm Vibe đã biến mất”; đúng hơn: <strong>Vibe = phiên không chọn workflow agent</strong>.</p>
+<p>✅ <strong>Đường đúng hiện hành</strong> (nguồn: kiro.dev/docs/specs, /docs/ide/setup, /docs/custom-agents/built-in):</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Cách</th>
+<th style="text-align: left;">Thao tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>1. Panel Specs</strong></td>
+<td data-label="Thao tác" style="text-align: left;">Kiro panel → bấm nút <strong><code>+</code></strong> dưới mục <strong>Specs</strong></td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>2. Chọn agent khi mở chat</strong></td>
+<td data-label="Thao tác" style="text-align: left;">Màn hình <strong>“Let’s build”</strong> → <em>“Start with a built-in workflow agent”</em> → chọn <strong>Spec</strong> (hoặc Quick Spec / Bug Fix / Plan)</td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>3. Đổi giữa chừng</strong></td>
+<td data-label="Thao tác" style="text-align: left;">Trên ô nhập chat → bấm <strong>tên agent</strong> để mở bảng chọn; hoặc bấm <strong>Build with spec</strong> giữa phiên</td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>4. CLI</strong></td>
+<td data-label="Thao tác" style="text-align: left;"><code>kiro-cli</code> → <code>/spec new &lt;tên&gt;</code></td>
+</tr>
+<tr>
+<td data-label="Cách" style="text-align: left;"><strong>5. Mobile</strong></td>
+<td data-label="Thao tác" style="text-align: left;">Gạt <strong>Build with spec</strong></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>🧠 <strong>Mô hình tư duy hiện hành</strong>: <em>“Selecting a built-in workflow is optional. If you skip it, the session uses the <strong>Default</strong> agent”</em> → Spec/Plan/Bug Fix/Quick Spec là <strong>workflow agent bạn chọn thêm</strong>, không phải công tắc chế độ của IDE. Chọn rồi vẫn <strong>đổi được giữa phiên</strong>, và <strong>lịch sử hội thoại được giữ nguyên</strong> (xem Chương 7).</p>
+</div></aside>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image3.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image3.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<h3 id="workflow-sau-khi-nhap-prompt-da-doi-chieu-ten-that">Workflow sau khi nhập prompt (đã đối chiếu tên thật)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bước</th>
+<th style="text-align: left;">Chuyện xảy ra</th>
+<th style="text-align: left;">Bạn làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>1. Chọn loại</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">IDE: <strong>Spec / Quick Spec / Bug Fix / Plan</strong> · CLI: <strong>Build a Feature / Fix a Bug / Quick Spec</strong></td>
+<td data-label="Bạn làm gì" style="text-align: left;">Chọn theo bảng 3.3</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>2. Chọn workflow</strong> <em>(chỉ Feature Spec)</em></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;"><strong>Requirements-First</strong> hoặc <strong>Design-First</strong></td>
+<td data-label="Bạn làm gì" style="text-align: left;">⚠️ <strong>Không đổi được sau khi tạo</strong> (3.2)</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>3. Requirements phase</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">Kiro hỏi <strong>clarifying questions</strong>, rồi sinh <code>requirements.md</code></td>
+<td data-label="Bạn làm gì" style="text-align: left;">Trả lời đủ; duyệt bằng <strong>Review → Markdown Review</strong>; muốn chắc thì chạy <strong>Analyze Requirements</strong></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>4. Design phase</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">Kiro sinh <code>design.md</code> (kiến trúc, sequence diagram, components) — Design-First thì bước này chạy <strong>trước</strong> bước 3</td>
+<td data-label="Bạn làm gì" style="text-align: left;">Duyệt kiến trúc; đây là chỗ chèn ràng buộc hạ tầng của steering</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>5. Tasks phase</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">Kiro sinh <code>tasks.md</code> với task rời rạc + acceptance criteria</td>
+<td data-label="Bạn làm gì" style="text-align: left;">Bấm <strong>Run Task</strong> (từng cái) hoặc <strong>Run all Tasks</strong> (chỉ chạy task <em>required</em> chưa xong)</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>6. Trong khi chạy</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">Task tự chuyển <strong>“In Progress” → “Done”</strong>; các task độc lập chạy <strong>đồng thời theo wave</strong></td>
+<td data-label="Bạn làm gì" style="text-align: left;">Theo dõi; <strong>không</strong> mở song song 2 phiên Spec (sẽ chờ, hiện <em>“The agent is currently busy”</em>)</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>7. Kết thúc</strong></td>
+<td data-label="Chuyện xảy ra" style="text-align: left;">Artifact nằm ở <code>.kiro/specs/&lt;tên&gt;/</code></td>
+<td data-label="Bạn làm gì" style="text-align: left;"><strong>Commit</strong> <code>.kiro/specs/</code> để đặc tả thành hồ sơ</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prompt-mau-feature-spec-requirements-first">Prompt mẫu — Feature Spec (Requirements-First)</h3>
+<p><strong>Feature đơn giản:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tôi muốn xây dựng tính năng đăng nhập bằng OTP qua SMS.
+User nhập số điện thoại, nhận OTP, verify và được cấp JWT token.
+OTP có hiệu lực 5 phút, tối đa 3 lần nhập sai.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>Feature phức tạp:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Xây dựng hệ thống margin call alert cho công ty chứng khoán.
+Khi margin ratio &lt; 130%, gửi cảnh báo qua SMS + push notification.
+Khi &lt; 100%, tự động force sell.
+Integrate với SMS gateway FPT và mobile app.
+Backend: Spring Boot, DB: PostgreSQL, Queue: RabbitMQ.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><strong>Feature refactoring:</strong></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Refactor module payment từ monolithic sang event-driven.
+Hiện tại code nằm trong PaymentController.java (2000 dòng).
+Tách thành: PaymentService, RefundService, NotificationService.
+Dùng domain events qua Spring ApplicationEvent.</code><button class="code-copy" type="button">sao chép</button></pre>
+<h3 id="prompt-mau-quick-spec-nhanh-nhat-khong-gate">Prompt mẫu — Quick Spec (nhanh nhất, không gate)</h3>
+<p>❌ Tên “Quick Plan” không tồn tại; ✅ đúng là <strong>Quick Spec</strong>.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Quick Spec: Thêm dark mode toggle vào app React.
+Lưu preference vào localStorage, apply CSS variables,
+default theo system preference.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>→ Kiro hỏi clarifying questions (nếu cần) → sinh kế hoạch + task list <strong>một mạch</strong>, <strong>không</strong> có approval gate giữa requirements/design/tasks. Vì vậy: <strong>dùng Quick Spec cho việc nhỏ, reversible</strong>; đừng dùng cho module tiền bạc.</p>
+<h3 id="prompt-mau-bugfix-spec">Prompt mẫu — Bugfix Spec</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Bug: Khi 2 user đặt lệnh mua cùng lúc mà chỉ còn 100 shares,
+cả 2 đều thành công nhưng tổng shares bán ra vượt available.
+Expected: 1 lệnh thành công, 1 bị reject "Insufficient shares".
+Environment: Production, xảy ra lúc 9h sáng peak trading.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>✅ Bugfix Spec đi qua <strong>analysis → design → tasks</strong> và cấu trúc phân tích gồm ba phần bắt buộc: <strong>Current Behavior (defect)</strong> / <strong>Expected Behavior</strong> / <strong>Unchanged Behavior</strong> — phần thứ ba chính là hàng rào chống regression (3.4).</p>
+<h3 id="analyze-requirements-truoc-khi-design">Analyze Requirements (trước khi design)</h3>
+<p>✅ <em>“Before moving from requirements to design, you can ask Kiro to analyze your requirements for logical inconsistencies, ambiguities, and gaps.”</em></p>
+<ul>
+<li>Click <strong>“Analyze Requirements”</strong> (trong chat options hoặc dropdown <strong>Continue</strong>) → Kiro tìm gaps, conflicts, ambiguities</li>
+<li>Hoặc prompt: <em>“Phân tích requirements xem có thiếu edge case nào không?”</em></li>
+</ul>
+<p>⚠️ <strong>Phạm vi</strong>: chỉ <strong>IDE + CLI</strong>, và chỉ <strong>Feature Spec</strong> (không có trên Web/Mobile, không áp dụng cho Bugfix).</p>
+<h3 id="ba-nut-luong-it-nguoi-biet-nhung-rat-huu-ich">Ba nút/luồng ít người biết nhưng rất hữu ích</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tên chính thức</th>
+<th style="text-align: left;">Làm gì</th>
+<th style="text-align: left;">Khi nào bấm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Review</strong> (nổi) → <strong>Markdown Review</strong></td>
+<td data-label="Làm gì" style="text-align: left;">Cho xem trước/duyệt nội dung artifact</td>
+<td data-label="Khi nào bấm" style="text-align: left;">Trước khi approve một phase</td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Sync Files</strong></td>
+<td data-label="Làm gì" style="text-align: left;">Đồng bộ lại <code>design.md</code>/<code>tasks.md</code> sau khi bạn <strong>sửa tay</strong> <code>requirements.md</code></td>
+<td data-label="Khi nào bấm" style="text-align: left;">Sau mọi lần sửa đặc tả bằng tay</td>
+</tr>
+<tr>
+<td data-label="Tên chính thức" style="text-align: left;"><strong>Correctness / Property-Based Tests</strong></td>
+<td data-label="Làm gì" style="text-align: left;"><em>“properties extracted from EARS requirements during design”</em>; hover thấy liên kết <strong>requirement ↔︎ property ↔︎ task</strong>; <em>“shrinking finds minimal counterexample”</em></td>
+<td data-label="Khi nào bấm" style="text-align: left;">Khi cần chứng minh code thoả yêu cầu, không chỉ “test xanh”</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 Khi PBT fail, Kiro <em>“surfacing options to fix the spec, implementation, or test itself”</em> → ba lựa chọn này <strong>khác nhau về bản chất</strong>: sửa spec = thừa nhận yêu cầu sai; sửa implementation = code sai; sửa test = bài kiểm tra sai. Hãy ghi lại bạn đã chọn nhánh nào — đó là dữ liệu phản tư tốt nhất cho báo cáo/SKKN.</p>
+<p>⚠️ <strong>PBT chỉ có trên IDE.</strong></p>
+<hr/>
+</section><section class="sec"><h2 id="3-7-use-case-spec-driven-cho-feature-phuc-tap">3.7 Use case: spec-driven cho feature phức tạp</h2>
+<p><strong>Vấn đề</strong>: AI bỏ sót edge cases, data consistency issues.</p>
+<p><strong>Giải pháp</strong>: <strong>phiên Spec</strong> buộc định nghĩa pattern TRƯỚC khi code.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Spec prompt: "Đặt lệnh mua cổ phiếu"
+
+→ Requirements (EARS — dạng WHEN … THE SYSTEM SHALL …):
+  WHEN khách đặt lệnh mua, THE SYSTEM SHALL kiểm tra số dư &gt;= giá trị + phí
+  WHEN lệnh được gửi,   THE SYSTEM SHALL lock số tiền (pessimistic lock)
+  WHEN gateway timeout &gt; 5s, THE SYSTEM SHALL retry 3 lần với exponential backoff
+  WHEN lệnh bị reject,  THE SYSTEM SHALL unlock tiền VÀ ghi audit log
+
+→ Design:
+  Pattern: Saga | DB: PostgreSQL advisory locks | Queue: RabbitMQ DLQ
+
+→ Tasks: 6 tasks với acceptance criteria</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ <strong>Lưu ý về cú pháp</strong>: bản gốc viết <code>IF … THEN …</code> — khuôn <strong>được tài liệu Kiro nêu nguyên văn</strong> là <code>WHEN … THE SYSTEM SHALL …</code> (3.4). Nội dung không đổi, chỉ đổi khuôn để Kiro sinh property kiểm chứng được.</p>
+<hr/>
+</section><section class="sec"><h2 id="3-8-sua-loi-edge-cases-va-context-giua-cac-phien">3.8 Sửa lỗi: edge cases và context giữa các phiên</h2>
+<h3 id="bo-sot-edge-cases">Bỏ sót edge cases</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Triệu chứng</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Happy path OK, fail ở edge cases</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Nguyên nhân</strong></td>
+<td data-label="Nội dung" style="text-align: left;">AI tập trung main flow</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Giải quyết</strong></td>
+<td data-label="Nội dung" style="text-align: left;">(1) Steering <code>edge-cases.md</code>; (2) <strong>phiên Spec</strong> — phase requirements buộc hỏi làm rõ; (3) Hook <code>PreToolUse</code> nhắc check trước khi ghi file</td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Nâng cấp</strong></td>
+<td data-label="Nội dung" style="text-align: left;">Bật <strong>Correctness/PBT</strong> (3.6) để edge case trở thành property tự kiểm chứng</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="context-mat-giua-cac-phien">Context mất giữa các phiên</h3>
+<p><strong>Vấn đề</strong>: Phiên mới Kiro quên context cũ.</p>
+<p><strong>Giải pháp</strong>: Hook <strong><code>SessionEnd</code></strong> + steering <code>inclusion: manual</code></p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Session Summary",
+      "trigger": "SessionEnd",
+      "action": {
+        "type": "agent",
+        "prompt": "Summarize: completed tasks, pending tasks, key decisions. Update .kiro/steering/session-context.md"
+      }
+    }
+  ]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>❌ <strong>Bản gốc đặt trigger <code>agentStop</code> — sai chỗ và tốn tiền</strong>: <code>Stop</code> fire <strong>sau mỗi turn</strong>, tức là mỗi câu hỏi đều sinh một bản tóm tắt (và đều tiêu credit). Sự kiện “kết thúc phiên” đúng là <strong><code>SessionEnd</code></strong> (4.2).</p>
+<p>Khi bắt đầu phiên mới: gõ <code>#session-context</code> trong chat (đây chính là steering <code>inclusion: manual</code> — 2.4).</p>
+<hr/>
+</section><section class="sec"><h2 id="3-9-checklist-specs">3.9 Checklist Specs</h2>
+<ul>
+<li>✅ Dùng cho feature <strong>&gt; 1 ngày</strong> công sức — dưới mức đó, Quick Spec hoặc chat thường rẻ hơn</li>
+<li>✅ <strong>Quick Spec</strong> cho việc nhỏ cần tài liệu hoá nhanh (❌ không có “Quick Plan”)</li>
+<li>✅ <strong>Bugfix Spec</strong> cho bug có nguy cơ regression; luôn viết <strong>Unchanged Behavior</strong></li>
+<li>✅ Requirements theo khuôn <strong>EARS</strong> <code>WHEN … THE SYSTEM SHALL …</code></li>
+<li>✅ Tasks <strong>atomic, testable</strong>, và nhớ rằng <em>“Run all Tasks”</em> <strong>chỉ chạy task required chưa xong</strong> (3.5)</li>
+<li>✅ <strong>Chọn workflow ngay từ đầu</strong> (Requirements-First / Design-First) — <strong>đổi sau không được</strong> (3.2)</li>
+<li>✅ Sau khi sửa tay <code>requirements.md</code> → bấm <strong>Sync Files</strong></li>
+<li>✅ Commit cả thư mục <code>.kiro/specs/</code> vào Git để đặc tả thành hồ sơ có lịch sử</li>
+</ul>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-2.html"><small>← Trang trước · Chương 2</small>Chương 2 — Steering — bộ nhớ của dự án</a><a class="next" href="chuong-4.html"><small>Chương 4 · Trang tiếp →</small>Chương 4 — Hooks — dây chuyền tự động</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

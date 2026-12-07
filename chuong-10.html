@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUẢN TRỊ TỔ CHỨC: PROFILE, DANH TÍNH, CREDIT POOLING, GOVERNANCE · Chương 10 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="📌 Gói cá nhân và Teams không có: Controls/KGL, MCP registry, prompt logging, CloudTrail, model governance, credit pooling theo group.">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-10.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html" aria-current="page">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">10</span><p class="ch-eyebrow">Chương 10 · Quản trị doanh nghiệp</p><h1>QUẢN TRỊ TỔ CHỨC: PROFILE, DANH TÍNH, CREDIT POOLING, GOVERNANCE</h1><p class="ch-lead">📌 Gói cá nhân và Teams không có: Controls/KGL, MCP registry, prompt logging, CloudTrail, model governance, credit pooling theo group.</p><ul class="ch-meta"><li><b>11</b>mục</li><li><b>8</b>bảng</li><li><b>1</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#10-1-khi-nao-can-ban-enterprise-va-khi-nao-khong" class="lvl2">10.1 Khi nào cần bản Enterprise (và khi nào không)</a><ul></ul></li><li><a href="#10-2-ba-khai-niem-phai-nam-truoc-khi-bam-bat-cu-gi" class="lvl2">10.2 Ba khái niệm phải nắm trước khi bấm bất cứ gì</a><ul></ul></li><li><a href="#10-3-bon-phuong-an-trien-khai-va-tran-20-tai-khoan" class="lvl2">10.3 Bốn phương án triển khai — và trần 20 tài khoản</a><ul></ul></li><li><a href="#10-4-dang-ky-nguoi-dung-dieu-bat-ngo-nhat-cua-ban-docs-hien-hanh" class="lvl2">10.4 Đăng ký người dùng: điều bất ngờ nhất của bản docs hiện hành</a><ul></ul></li><li><a href="#10-5-credit-pooling-be-chung-va-ba-tang-tran" class="lvl2">10.5 Credit pooling: bể chung và ba tầng trần</a><ul></ul></li><li><a href="#10-6-governance-hai-the-he-cau-hinh-va-nhung-gi-bi-khoa" class="lvl2">10.6 Governance: hai thế hệ cấu hình và những gì bị khoá</a><ul></ul></li><li><a href="#10-7-kiem-tra-giam-sat-bon-lop" class="lvl2">10.7 Kiểm tra – giám sát: bốn lớp</a><ul></ul></li><li><a href="#10-8-nhung-gi-enterprise-khong-dua-lai-theo-docs-hien-hanh" class="lvl2">10.8 Những gì Enterprise không đưa lại (theo docs hiện hành)</a><ul></ul></li><li><a href="#10-9-dich-sang-vai-tro-cua-truong-thay-cho-devops-sre-nhu-tai-lieu-goc" class="lvl2">10.9 Dịch sang vai trò của trường (thay cho DevOps/SRE như tài liệu…</a><ul></ul></li><li><a href="#10-10-checklist-12-diem-truoc-khi-trinh-to-trinh-mua-ban-enterprise" class="lvl2">10.10 Checklist 12 điểm trước khi trình tờ trình mua bản Enterprise</a><ul></ul></li><li><a href="#10-11-gioi-han-kiem-chung-cua-chuong-nay" class="lvl2">10.11 Giới hạn kiểm chứng của chương này</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Đối chiếu 07-12-2026 từ <code>kiro.dev/docs/enterprise/*</code>. Chương này dành cho <strong>người làm tờ trình</strong> (hiệu trưởng, tổ trưởng được giao phụ trách CNTT), không phải cho giáo viên dùng hằng ngày. ⚠️ <strong>Trang gốc <code>/docs/enterprise.md</code> đã chuyển</strong> thành <code>/docs/enterprise/concepts.md</code> — dẫn chứng cho nguyên tắc ở 9.1.2.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="10-1-khi-nao-can-ban-enterprise-va-khi-nao-khong">10.1 Khi nào cần bản Enterprise (và khi nào không)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tình huống của trường</th>
+<th style="text-align: left;">Gói hợp lý</th>
+<th style="text-align: left;">Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống của trường" style="text-align: left;">1–2 giáo viên thử nghiệm</td>
+<td data-label="Gói hợp lý" style="text-align: left;"><strong>Free</strong> (50 credit)</td>
+<td data-label="Lý do" style="text-align: left;">Không cần danh tính tổ chức; đủ để đo chi phí thật</td>
+</tr>
+<tr>
+<td data-label="Tình huống của trường" style="text-align: left;">Một tổ chuyên môn 5–15 người, mỗi người tự trả</td>
+<td data-label="Gói hợp lý" style="text-align: left;"><strong>Pro/Pro+ cá nhân</strong></td>
+<td data-label="Lý do" style="text-align: left;">Có add-on credit, không cần IT</td>
+</tr>
+<tr>
+<td data-label="Tình huống của trường" style="text-align: left;">Tổ/Sở muốn <strong>một tài khoản thanh toán, cấp phát tập trung, giới hạn quyền</strong></td>
+<td data-label="Gói hợp lý" style="text-align: left;"><strong>Teams → Enterprise</strong></td>
+<td data-label="Lý do" style="text-align: left;">Seat + pool + governance + prompt log</td>
+</tr>
+<tr>
+<td data-label="Tình huống của trường" style="text-align: left;">Bắt buộc <strong>dữ liệu không rời khỏi tài khoản AWS của tổ chức</strong>, cần CloudTrail/CloudWatch</td>
+<td data-label="Gói hợp lý" style="text-align: left;"><strong>Enterprise</strong></td>
+<td data-label="Lý do" style="text-align: left;">Toàn bộ quản trị nằm trong AWS account của bạn</td>
+</tr>
+<tr>
+<td data-label="Tình huống của trường" style="text-align: left;">Trường công lập có quy định về nơi xử lý dữ liệu</td>
+<td data-label="Gói hợp lý" style="text-align: left;"><strong>Enterprise + cân nhắc vùng/EU profile</strong></td>
+<td data-label="Lý do" style="text-align: left;">Vùng chọn <strong>một lần</strong> — xem 10.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 Gói cá nhân và Teams <strong>không</strong> có: Controls/KGL, MCP registry, prompt logging, CloudTrail, model governance, credit pooling theo group.</p>
+<hr/>
+</section><section class="sec"><h2 id="10-2-ba-khai-niem-phai-nam-truoc-khi-bam-bat-cu-gi">10.2 Ba khái niệm phải nắm trước khi bấm bất cứ gì</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Khái niệm</th>
+<th style="text-align: left;">Nghĩa</th>
+<th style="text-align: left;">Ràng buộc <strong>không đảo ngược</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>Kiro profile</strong></td>
+<td data-label="Nghĩa" style="text-align: left;">Hồ sơ Kiro gắn với <strong>một AWS account</strong> và <strong>một vùng IAM Identity Center</strong>; xác định nơi request được xử lý</td>
+<td data-label="Ràng buộc không đảo ngược" style="text-align: left;"><strong>Vùng chọn một lần, không đổi được.</strong> Không có cách chọn inference region riêng cho từng người dùng hay từng session</td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>IAM Identity Center (IdC)</strong></td>
+<td data-label="Nghĩa" style="text-align: left;">nơi chứa user/group mà Kiro lấy để cấp quyền</td>
+<td data-label="Ràng buộc không đảo ngược" style="text-align: left;">IdC phải ở <strong>cùng AWS account</strong> dùng để tạo Kiro profile. <strong>Account instance không nâng cấp được lên organization instance</strong> — phải xoá và tạo lại</td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>Subscription tier</strong></td>
+<td data-label="Nghĩa" style="text-align: left;">Mức gói gán cho user/group: <strong>Pro, Pro+, Pro Max, Power</strong></td>
+<td data-label="Ràng buộc không đảo ngược" style="text-align: left;">Đổi tier giữa tháng bị <strong>prorate</strong>; hạ tier chỉ có hiệu lực <strong>tháng sau</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="10-3-bon-phuong-an-trien-khai-va-tran-20-tai-khoan">10.3 Bốn phương án triển khai — và trần 20 tài khoản</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phương án</th>
+<th style="text-align: left;">Làm gì</th>
+<th style="text-align: left;">Được</th>
+<th style="text-align: left;">Mất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phương án" style="text-align: left;"><strong>1. Standalone account</strong> (đơn giản nhất)</td>
+<td data-label="Làm gì" style="text-align: left;">Bật IdC + tạo profile + tự subscribe trong <strong>một</strong> account</td>
+<td data-label="Được" style="text-align: left;">Nhanh, ít phụ thuộc</td>
+<td data-label="Mất" style="text-align: left;">IdC là <strong>account instance</strong> → <strong>ít tính năng hơn</strong></td>
+</tr>
+<tr>
+<td data-label="Phương án" style="text-align: left;"><strong>2. Management + member accounts</strong></td>
+<td data-label="Làm gì" style="text-align: left;">Bật IdC ở <strong>management</strong>, tạo profile &amp; subscribe ở <strong>member</strong></td>
+<td data-label="Được" style="text-align: left;"><strong>organization instance</strong> → nhiều tính năng; quản trị phân tán (khuyến nghị)</td>
+<td data-label="Mất" style="text-align: left;">Phức tạp; <strong>trần: subscribe user ở tối đa 20 account / AWS Region / tổ chức</strong> (xin tăng phải qua AWS Support, <strong>không chắc được duyệt</strong>)</td>
+</tr>
+<tr>
+<td data-label="Phương án" style="text-align: left;"><strong>3. Chỉ member account</strong></td>
+<td data-label="Làm gì" style="text-align: left;">Bật IdC + profile ngay trong member</td>
+<td data-label="Được" style="text-align: left;">Tách biệt</td>
+<td data-label="Mất" style="text-align: left;">Account instance → ít tính năng</td>
+</tr>
+<tr>
+<td data-label="Phương án" style="text-align: left;"><strong>4. Chỉ management account</strong></td>
+<td data-label="Làm gì" style="text-align: left;">Mọi thứ ở management, <strong>share profile</strong> xuống member</td>
+<td data-label="Được" style="text-align: left;">Organization instance</td>
+<td data-label="Mất" style="text-align: left;">Tập trung quyền hạn vào một account</td>
+</tr>
+</tbody>
+</table></div>
+<p>🇻🇳 <strong>Với một trường phổ thông:</strong> phương án 1 là thực tế nếu tự vận hành; nhưng việc <strong>chọn vùng và chọn account</strong> nên để <strong>Sở/IT</strong> quyết — vì sai thì phải <strong>xóa và tạo lại</strong> profile.</p>
+<hr/>
+</section><section class="sec"><h2 id="10-4-dang-ky-nguoi-dung-dieu-bat-ngo-nhat-cua-ban-docs-hien-hanh">10.4 Đăng ký người dùng: điều bất ngờ nhất của bản docs hiện hành</h2>
+<p>✅ Nguyên văn trang subscribe: <em>“<strong>New Kiro profiles start with credit pooling</strong>, whether they use IAM Identity Center, Okta, or Microsoft Entra ID. Existing profiles with no subscriptions are treated the same way.”</em></p>
+<p>Nghĩa là: - Nếu tổ chức của bạn <strong>mới tạo profile</strong>, mô hình mặc định là <strong>pool credit</strong> (bể chung), <strong>không</strong> phải “mỗi người một gói”. Console của profile kiểu mới <strong>không hiện tab Subscriptions</strong>. - Profile <strong>cũ</strong> vẫn thấy tab <strong>Subscriptions</strong> → quản lý theo từng người, hoặc chuyển một phần người dùng sang bể chung bằng <strong>Switch to credit sharing</strong>. - IdP hỗ trợ: <strong>IAM Identity Center, Okta, Microsoft Entra ID</strong>. User/group lấy từ thư mục của IdP, <strong>không tạo thủ công trong Kiro</strong>. - Đồng bộ theo lô (theo chú thích ảnh trên docs): <strong>100 user/lần</strong>, <strong>100 group/lần</strong>; trần cấu hình mặc định <strong>500 user / 500 group</strong>. ⚠️ - Ở <strong>GovCloud (US)</strong> với custom OIDC: user tự được subscribe khi đăng nhập lần đầu → <strong>bỏ qua</strong> bước add user/group.</p>
+<p><strong>Hai cạm bẫy đã kiểm chứng:</strong> 1. <strong>Đổi tên user/group trong IdP → mất liên kết</strong>, phải <strong>gán lại</strong> trong Kiro. Nếu IdP xoá rồi tạo lại cùng tên → <strong>mất luôn seat</strong> và người đó mất quyền dùng Kiro. 2. <strong>Gán group không có thành viên thì không ai được cấp</strong> — và <strong>seat đã mua nhưng chưa gán thì không có credit nào chảy vào pool</strong>.</p>
+<hr/>
+</section><section class="sec"><h2 id="10-5-credit-pooling-be-chung-va-ba-tang-tran">10.5 Credit pooling: bể chung và ba tầng trần</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Khái niệm</th>
+<th style="text-align: left;">Nội dung đã đối chiếu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>seat</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Mua số lượng seat theo gói; seat <strong>rẻ hơn</strong> nếu mua nhiều (theo trang docs), nhưng <strong>giá cụ thể phải xem lúc mua</strong> ⚠️</td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>pool</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Credit của <strong>mọi seat</strong> gộp thành một bể; <strong>cá nhân không thấy số dư riêng</strong> — chỉ có admin nhìn từ <strong>group view</strong> hoặc <strong>CSV export</strong></td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>usage limit</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Đặt ở <strong>profile / user / group</strong> (vd. 2.000 credit cho năm học). User trong group <strong>không tự đặt trần riêng</strong>. Hết trần → <strong>mất quyền dùng Kiro, kể cả CLI</strong></td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>monitor</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Trang monitor cho biết bể <strong>dự kiến cạn ngày nào</strong> → đây là con số duy nhất dùng để <strong>bảo vệ dự toán</strong> trước khi nó vỡ</td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>add credits</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Nạp thêm cho bể chung (<strong>$0,04/credit</strong>), hạn <strong>12 tháng</strong>, dùng được trên <strong>mọi gói</strong>; không áp dụng cho GovCloud ⚠️</td>
+</tr>
+<tr>
+<td data-label="Khái niệm" style="text-align: left;"><strong>billing</strong></td>
+<td data-label="Nội dung đã đối chiếu" style="text-align: left;">Hóa đơn enterprise nằm trong <strong>AWS billing</strong> (Cost Usage Report có bản CSV) → bộ phận mua sắm của trường sẽ hỏi mục này</td>
+</tr>
+</tbody>
+</table></div>
+<p>🇻🇳 <strong>Ví dụ thật cho tổ 30 người (để trình hiệu trưởng):</strong> mua 30 seat Teams, bật pooling → bể chung 15.000 credit; đặt trần <strong>500 credit/người</strong> để một vài người không “hút” hết bể; xem trang monitor <strong>mỗi tháng</strong>; nếu dự toán cạn trước tháng 4 → <strong>mua add-on</strong> thay vì mua thêm seat (vì seat là chi phí cố định cả năm). <em>Toàn bộ các bước này đều có trong docs — nhưng số credit của gói Teams nên kiểm tra lại tại kiro.dev/pricing trước khi đưa vào tờ trình.</em></p>
+<hr/>
+</section><section class="sec"><h2 id="10-6-governance-hai-the-he-cau-hinh-va-nhung-gi-bi-khoa">10.6 Governance: hai thế hệ cấu hình và những gì bị khoá</h2>
+<p>⚠️ <strong>Điểm dễ nhầm nhất của toàn chương:</strong> cùng một chính sách, nhưng <strong>nơi đặt khác nhau</strong> tuỳ hồ sơ.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Loại hồ sơ</th>
+<th style="text-align: left;">Nơi đặt chính sách</th>
+<th style="text-align: left;">Thuật ngữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Loại hồ sơ" style="text-align: left;">Hồ sơ <strong>cũ</strong> (chưa migrate)</td>
+<td data-label="Nơi đặt chính sách" style="text-align: left;">Console → <strong>Settings → Shared settings</strong></td>
+<td data-label="Thuật ngữ" style="text-align: left;">toggles truyền thống</td>
+</tr>
+<tr>
+<td data-label="Loại hồ sơ" style="text-align: left;">Hồ sơ <strong>mới</strong> ở US East (N. Virginia) hoặc Europe (Frankfurt), và hồ sơ đã migrate</td>
+<td data-label="Nơi đặt chính sách" style="text-align: left;">Console → <strong>Controls</strong>, khai bằng <strong>Kiro Governance Language (KGL)</strong></td>
+<td data-label="Thuật ngữ" style="text-align: left;"><code>model_use</code>, <code>default_model</code>, <code>apikey_create</code>…</td>
+</tr>
+<tr>
+<td data-label="Loại hồ sơ" style="text-align: left;"><strong>Migrate một chiều</strong></td>
+<td data-label="Nơi đặt chính sách" style="text-align: left;">Đã chuyển sang Controls thì <strong>không quay lại</strong> trang Settings</td>
+<td data-label="Thuật ngữ" style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Model governance</strong> (<code>enterprise/governance/model.md</code>): - Bật gạt <strong>“Control which models are available to users”</strong>, sau đó <strong>phải</strong> chọn từng model trong <strong>Manage approved list</strong> rồi <strong>Save</strong> — đây là <strong>hai bước riêng biệt</strong>. - Khi bật: <strong>model mới ra sẽ KHÔNG có với người dùng</strong> cho tới khi admin chọn — áp dụng cho mọi model mới, kể cả Amazon Ergo, GPT 6 Luna, GPT 6.2 Astra, Claude Fable 5.2/5.1, Kimi K3. - Chọn <strong>default model</strong> → <strong>tự động áp cho mọi client trong tổ chức</strong> (IDE, CLI, Crew, Web — sau khi user khởi động lại/refresh). - Fable 5.1 = <strong>GA</strong>, Fable 5.2 = <strong>Preview</strong>; cả hai <strong>US-only</strong> và (khi Preview) là <strong>Kiro Excluded Model</strong> → <strong>mất output indemnity</strong>. - Cấu hình model <strong>áp dụng cho cả Kiro Web</strong> dùng profile của tổ; <strong>Cloud Sessions</strong> là <strong>một gạt riêng</strong>.</p>
+<p><strong>API keys</strong> (<code>enterprise/governance/api-keys.md</code>): khả năng tạo API key <strong>mặc định TẮT</strong>; bật ở <strong>Settings → Kiro settings → Enable users to generate API keys</strong>. Ở hồ sơ Controls thì thành rule <strong><code>apikey_create</code></strong>, và các control Kiro tạo cho hồ sơ mới <strong>không có rule này</strong> → <strong>vẫn tắt</strong> cho tới khi ai đó cho phép. ✅ <em>Đây là tin tốt cho trường học:</em> script CI tự động <strong>không thể</strong> âm thầm lấy key nếu không được phê duyệt.</p>
+<p><strong><code>managed-settings.json</code></strong> (đẩy qua MDM): giới hạn cách đăng nhập, prefill URL IdC + region, thêm link trợ giúp riêng. Áp dụng <strong>IDE ≥ 1.2, CLI ≥ 2.25.0</strong> — <strong>không</strong> phải chỉnh trong console.</p>
+<p><strong>Các gạt bảo mật khác</strong> (Settings → Kiro Settings): <strong>Allow login only from IAM Identity Center</strong> · <strong>Allow access to public code repositories</strong> · <strong>Block access to private code repositories</strong> (cấp tổ chức <strong>và</strong> cấp user) · <strong>Require encryption of Kiro data</strong> · <strong>Block end-user add-on credits purchase</strong> · <strong>Track user prompts</strong> · custom domains.</p>
+<hr/>
+</section><section class="sec"><h2 id="10-7-kiem-tra-giam-sat-bon-lop">10.7 Kiểm tra – giám sát: bốn lớp</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Lớp</th>
+<th style="text-align: left;">Nó cho bạn gì</th>
+<th style="text-align: left;">Ghi chú cho hồ sơ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>Dashboard Kiro</strong></td>
+<td data-label="Nó cho bạn gì" style="text-align: left;">Chỉ số hoạt động tổng hợp của subscriber</td>
+<td data-label="Ghi chú cho hồ sơ" style="text-align: left;">Xem Chương 10 (trang dashboard.md)</td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>Prompt logs</strong></td>
+<td data-label="Nó cho bạn gì" style="text-align: left;">Bản ghi <strong>mọi lời nhắc</strong> user gõ trong IDE/CLI</td>
+<td data-label="Ghi chú cho hồ sơ" style="text-align: left;">Mặc định <strong>tắt</strong>; bật → lưu <strong>3 tháng</strong>, <strong>chỉ admin</strong>; trang docs <strong>cảnh báo riêng về dữ liệu cá nhân</strong></td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>AWS CloudTrail</strong></td>
+<td data-label="Nó cho bạn gì" style="text-align: left;">API call của tổ chức, <strong>bao gồm cả lời gọi tool MCP phía Kiro</strong>: ai, tool nào, lúc nào, thành/bại</td>
+<td data-label="Ghi chú cho hồ sơ" style="text-align: left;">Đây là bằng chứng <strong>giải trình</strong> mạnh nhất khi bị hỏi “AI đã đụng vào gì”</td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>Amazon CloudWatch</strong></td>
+<td data-label="Nó cho bạn gì" style="text-align: left;">Metric + alarm (vd. số lượt Kiro chạy, số user hoạt động/ngày)</td>
+<td data-label="Ghi chú cho hồ sơ" style="text-align: left;">Cần người vận hành AWS — trường thường <strong>không</strong> có</td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>Export CSV</strong></td>
+<td data-label="Nó cho bạn gì" style="text-align: left;">Bảng subscription/usage để đưa vào báo cáo</td>
+<td data-label="Ghi chú cho hồ sơ" style="text-align: left;">Dùng cho báo cáo học kỳ</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚖️ <strong>Nghịch lý cần nói thẳng với hiệu trưởng:</strong> bật <strong>Track user prompts</strong> giúp giải trình, nhưng bản thân nhật ký đó <strong>là dữ liệu cá nhân</strong> (gồm cả những gì giáo viên gõ — có thể chứa tên học sinh). Luật <strong>91/2025/QH15</strong> áp dụng cho cả hai chiều: <strong>bật = có trách nhiệm bảo quản</strong>.</p>
+<hr/>
+</section><section class="sec"><h2 id="10-8-nhung-gi-enterprise-khong-dua-lai-theo-docs-hien-hanh">10.8 Những gì Enterprise <strong>không</strong> đưa lại (theo docs hiện hành)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Thứ</th>
+<th style="text-align: left;">Trạng thái</th>
+<th style="text-align: left;">Hệ quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Thứ" style="text-align: left;"><strong>Customer Managed Keys (CMK)</strong></td>
+<td data-label="Trạng thái" style="text-align: left;">Docs có trang riêng, nhưng nhiều chỗ ghi <strong>“not available”</strong></td>
+<td data-label="Hệ quả" style="text-align: left;">⚠️ <strong>Đừng</strong> cam kết “mã hoá bằng khóa của trường”</td>
+</tr>
+<tr>
+<td data-label="Thứ" style="text-align: left;"><strong>Cấu hình MCP &amp; CMK trên Kiro Web</strong></td>
+<td data-label="Trạng thái" style="text-align: left;">Trang governance nói rõ <strong>một số cài đặt admin không áp dụng cho Web session</strong></td>
+<td data-label="Hệ quả" style="text-align: left;">Phải liệt kê những gì Web <strong>bỏ qua</strong> trước khi phổ biến cho giáo viên dùng Web</td>
+</tr>
+<tr>
+<td data-label="Thứ" style="text-align: left;"><strong>Vùng inference theo ý muốn</strong></td>
+<td data-label="Trạng thái" style="text-align: left;">Không đổi sau khi tạo profile; <strong>không</strong> có chọn theo người dùng/session</td>
+<td data-label="Hệ quả" style="text-align: left;">Chọn profile <strong>EU</strong> nếu cần dữ liệu ở châu Âu; model US-only thì <strong>US-only</strong></td>
+</tr>
+<tr>
+<td data-label="Thứ" style="text-align: left;"><strong>AWS GovCloud (US)</strong></td>
+<td data-label="Trạng thái" style="text-align: left;"><strong>Đắt hơn ~20%</strong>, <strong>không Free tier</strong>, <strong>danh mục model riêng</strong>, không dùng trang thanh toán thường</td>
+<td data-label="Hệ quả" style="text-align: left;">Chỉ dùng khi có <strong>yêu cầu pháp lý</strong> rõ</td>
+</tr>
+<tr>
+<td data-label="Thứ" style="text-align: left;"><strong>Chat bằng tiếng Việt được “hỗ trợ chính thức”</strong></td>
+<td data-label="Trạng thái" style="text-align: left;">Danh sách ngôn ngữ <strong>không</strong> có tiếng Việt</td>
+<td data-label="Hệ quả" style="text-align: left;">Dùng được nhưng <strong>không có cam kết</strong> → đừng ghi là tính năng</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="10-9-dich-sang-vai-tro-cua-truong-thay-cho-devops-sre-nhu-tai-lieu-goc">10.9 Dịch sang vai trò của trường (thay cho DevOps/SRE như tài liệu gốc)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Vai trò trong docs Kiro</th>
+<th style="text-align: left;">Ở trường THCS Quỳnh Sơn là</th>
+<th style="text-align: left;">Việc cụ thể</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Vai trò trong docs Kiro" style="text-align: left;">Organization admin</td>
+<td data-label="Ở trường THCS Quỳnh Sơn là" style="text-align: left;"><strong>Hiệu trưởng</strong> (quyết định mua + chịu trách nhiệm dữ liệu)</td>
+<td data-label="Việc cụ thể" style="text-align: left;">Ký tờ trình, duyệt bật prompt logging, quyết vùng dữ liệu</td>
+</tr>
+<tr>
+<td data-label="Vai trò trong docs Kiro" style="text-align: left;">Account/IdP admin</td>
+<td data-label="Ở trường THCS Quỳnh Sơn là" style="text-align: left;"><strong>Phòng CNTT của Sở/Trường</strong></td>
+<td data-label="Việc cụ thể" style="text-align: left;">Tạo AWS account, bật IdC/Okta/Entra, đồng bộ danh sách giáo viên</td>
+</tr>
+<tr>
+<td data-label="Vai trò trong docs Kiro" style="text-align: left;">Billing owner</td>
+<td data-label="Ở trường THCS Quỳnh Sơn là" style="text-align: left;"><strong>Kế toán</strong></td>
+<td data-label="Việc cụ thể" style="text-align: left;">Theo dõi hóa đơn AWS, trần credit, mua add-on</td>
+</tr>
+<tr>
+<td data-label="Vai trò trong docs Kiro" style="text-align: left;">Security lead</td>
+<td data-label="Ở trường THCS Quỳnh Sơn là" style="text-align: left;"><strong>Tổ trưởng chuyên môn + CNTT</strong> (phối hợp)</td>
+<td data-label="Việc cụ thể" style="text-align: left;">Chọn model mặc định, chặn repo private, quy định không dán dữ liệu HS</td>
+</tr>
+<tr>
+<td data-label="Vai trò trong docs Kiro" style="text-align: left;">End user</td>
+<td data-label="Ở trường THCS Quỳnh Sơn là" style="text-align: left;"><strong>Giáo viên</strong></td>
+<td data-label="Việc cụ thể" style="text-align: left;">steering/spec/skill; <strong>không</strong> đụng Settings</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="10-10-checklist-12-diem-truoc-khi-trinh-to-trinh-mua-ban-enterprise">10.10 Checklist 12 điểm trước khi trình tờ trình mua bản Enterprise</h2>
+<ol type="1">
+<li class="task"><label><input data-tid="c10-0" type="checkbox"/>Đã chọn <strong>AWS account</strong> và <strong>vùng IdC</strong> — có văn bản ghi rõ <strong>không đổi được vùng</strong>?</label></li>
+<li class="task"><label><input data-tid="c10-1" type="checkbox"/>Đã xác định <strong>phương án triển khai 1–4</strong> và biết hệ quả <strong>organization vs account instance</strong>?</label></li>
+<li class="task"><label><input data-tid="c10-2" type="checkbox"/>Danh sách giáo viên nằm trong <strong>IdP</strong> (không phải Excel rời)? Đã tính tới việc <strong>đổi tên = mất liên kết</strong>?</label></li>
+<li class="task"><label><input data-tid="c10-3" type="checkbox"/>Số seat = số người <strong>sẽ dùng thật</strong>, hay nhỏ hơn + pooling? Ghi rõ trong tờ trình.</label></li>
+<li class="task"><label><input data-tid="c10-4" type="checkbox"/>Trần <strong>usage limit</strong> theo group (tổ) đã thống nhất chưa? Ai được xin nới?</label></li>
+<li class="task"><label><input data-tid="c10-5" type="checkbox"/><strong>model governance</strong>: model mặc định cho toàn trường là gì, ai duyệt, có nằm ngoài <strong>Kiro Excluded Models</strong> không?</label></li>
+<li class="task"><label><input data-tid="c10-6" type="checkbox"/><strong>API keys</strong> để tắt hay bật? Nếu cần CI, ai chịu trách nhiệm key?</label></li>
+<li class="task"><label><input data-tid="c10-7" type="checkbox"/><strong>Track user prompts</strong>: bật hay không, thời hạn lưu 3 tháng có khớp quy chế của trường không?</label></li>
+<li class="task"><label><input data-tid="c10-8" type="checkbox"/>Quy tắc <strong>“không dán họ tên/ảnh học sinh”</strong> đã ban hành kèm chế tài chưa?</label></li>
+<li class="task"><label><input data-tid="c10-9" type="checkbox"/>Ai nhìn <strong>trang monitor</strong> hằng tháng và báo cáo khi bể credit còn &lt; 1 tháng?</label></li>
+<li class="task"><label><input data-tid="c10-10" type="checkbox"/>Đã kiểm tra <strong>kiểm chứng tài chính</strong>: giá theo khu vực, thuế, danh sách quốc gia thanh toán? 🇻🇳</label></li>
+<li class="task"><label><input data-tid="c10-11" type="checkbox"/>Đã có <strong>phương án dự phòng offline</strong> (in giấy) khi hết credit giữa học kỳ?</label></li>
+</ol>
+<hr/>
+</section><section class="sec"><h2 id="10-11-gioi-han-kiem-chung-cua-chuong-nay">10.11 Giới hạn kiểm chứng của chương này</h2>
+<ul>
+<li>Toàn bộ mục 10 dựa trên <strong>tài liệu admin công khai</strong>; <strong>chưa triển khai thật</strong> trên AWS account nào → các bước console có thể khác giao diện hiện hành.</li>
+<li>Trang <strong><code>enterprise/concepts.md</code></strong> (khái niệm chính) và các trang <strong><code>enterprise/enterprise-management/*</code></strong> (KGL) tôi mới đọc <strong>một phần</strong>: số hiệu rule (<code>model_use</code>, <code>default_model</code>, <code>apikey_create</code>) là <strong>nguyên văn</strong> trong docs, nhưng <strong>cú pháp đầy đủ của KGL chưa được đối chiếu</strong> → xem 9.3.</li>
+<li><strong>CMK / encryption</strong>: trạng thái “not available” có thể đã đổi; <strong>kiểm tra lại</strong> trước khi ghi vào hồ sơ.</li>
+<li>Con số giá/credit trong chương này <strong>lấy từ Chương 1.4 (ngày 07-12-2026)</strong> — luôn kèm ngày khi trích.</li>
+</ul>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-9.html"><small>← Trang trước · Chương 9</small>Chương 9 — Nhật ký đối chiếu nguồn</a><a class="next" href="chuong-11.html"><small>Chương 11 · Trang tiếp →</small>Chương 11 — Từ điển khái niệm nền tảng</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

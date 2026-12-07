@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP: cắm hệ thống thật (Jira, DB, GitHub) vào agent · Chương 6 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="✅ MCP (Model Context Protocol) là protocol cho phép Kiro giao tiếp với server bên ngoài để lấy thêm tools, prompts, resources . Ví dụ chính thức: AWS…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-6.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html" aria-current="page">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">06</span><p class="ch-eyebrow">Chương 6 · MCP — cắm hệ thống thật</p><h1>MCP: cắm hệ thống thật (Jira, DB, GitHub) vào agent</h1><p class="ch-lead">✅ MCP (Model Context Protocol) là protocol cho phép Kiro giao tiếp với server bên ngoài để lấy thêm tools, prompts, resources . Ví dụ chính thức: AWS…</p><ul class="ch-meta"><li><b>11</b>mục</li><li><b>14</b>bảng</li><li><b>2</b>hộp lưu ý</li><li><b>11</b>khối mã</li><li><b>1</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#6-1-ban-chat-mcp-trong-kiro" class="lvl2">6.1 Bản chất MCP trong Kiro</a><ul><li><a href="#bang-nang-luc-theo-be-mat-doc-ky-day-la-cho-hay-nham-nhat">Bảng năng lực theo bề mặt (đọc kỹ — đây là chỗ hay nhầm nhất)</a></li></ul></li><li><a href="#6-2-ba-noi-khai-bao-va-thu-tu-uu-tien" class="lvl2">6.2 Ba nơi khai báo và thứ tự ưu tiên</a><ul><li><a href="#vi-tri-file">Vị trí file</a></li><li><a href="#nap-lai-nong-hot-reload">Nạp lại nóng (hot-reload)</a></li></ul></li><li><a href="#6-3-server-local-stdio-schema-day-du" class="lvl2">6.3 Server local (stdio) — schema đầy đủ</a><ul></ul></li><li><a href="#6-4-server-remote-http-sse-schema-va-oauth" class="lvl2">6.4 Server remote (HTTP/SSE) — schema và OAuth</a><ul></ul></li><li><a href="#6-5-oauth-mac-dinh-la-dcr-chi-cau-hinh-khi-server-kho-tinh" class="lvl2">6.5 OAuth: mặc định là DCR, chỉ cấu hình khi server khó tính</a><ul><li><a href="#redirect-uri-4-dinh-dang-host-va-scheme-bi-khoa">redirect URI — 4 định dạng, host và scheme bị khoá</a></li><li><a href="#scopes-dat-o-dau-khi-co-hai-cho">Scopes đặt ở đâu khi có hai chỗ</a></li><li><a href="#token-het-han-giua-phien">Token hết hạn giữa phiên</a></li><li><a href="#lenh-cli-quan-ly-credential">Lệnh CLI quản lý credential</a></li><li><a href="#organization-sign-in-doanh-nghiep">Organization sign-in (doanh nghiệp)</a></li></ul></li><li><a href="#6-6-environment-variables-var-khong-tu-nhien-ma-co" class="lvl2">6.6 Environment variables: ${VAR} không tự nhiên mà có</a><ul></ul></li><li><a href="#6-7-bao-mat-doc-truoc-khi-bam-install" class="lvl2">6.7 Bảo mật: đọc trước khi bấm Install</a><ul><li><a href="#quy-trinh-tham-dinh-khi-duoc-yeu-cau-cai-mcp-server">Quy trình thẩm định khi được yêu cầu cài MCP server</a></li><li><a href="#install-link-mot-click-kiro">Install link một-click ( kiro:// )</a></li><li><a href="#ba-lop-phong-ve-co-trong-tai-lieu">Ba lớp phòng vệ có trong tài liệu</a></li><li><a href="#autoapprove-chi-khi-du-4-dieu-kien">autoApprove — chỉ khi đủ 4 điều kiện</a></li><li><a href="#khi-nghi-ngo-co-su-co">Khi nghi ngờ có sự cố</a></li></ul></li><li><a href="#6-8-them-server-xac-minh-va-dung-trong-chat" class="lvl2">6.8 Thêm server, xác minh và dùng trong chat</a><ul><li><a href="#mo-cau-hinh-ide">Mở cấu hình (IDE)</a></li><li><a href="#them-bang-cli">Thêm bằng CLI</a></li><li><a href="#goi-tool-trong-chat-ngon-ngu-tu-nhien">Gọi tool trong chat — ngôn ngữ tự nhiên</a></li><li><a href="#ket-hop-mcp-voi-hooks-chuong-4">Kết hợp MCP với Hooks (Chương 4)</a></li></ul></li><li><a href="#6-9-gioi-han-ky-thuat-da-cong-bo-so-that" class="lvl2">6.9 Giới hạn kỹ thuật đã công bố (số thật)</a><ul></ul></li><li><a href="#6-10-sua-loi-mcp-server-khong-ket-noi" class="lvl2">6.10 Sửa lỗi: MCP server không kết nối</a><ul></ul></li><li><a href="#6-11-checklist-mcp" class="lvl2">6.11 Checklist MCP</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở Chương 11 &amp; Chương 12: <strong>MCP</strong> → <a class="term-ref" href="chuong-11.html#11-c-4-mcp-model-context-protocol" title="Mở mục giải thích: 11-C.4">11-C.4</a> · <strong>stdio vs HTTP/SSE server</strong> → <a class="term-ref" href="chuong-11.html#11-c-5-stdio-vs-http-sse-server" title="Mở mục giải thích: 11-C.5">11-C.5</a> · <strong>OAuth / DCR / PKCE</strong> → <a class="term-ref" href="chuong-11.html#11-c-6-oauth-dcr-pkce-cimd" title="Mở mục giải thích: 11-C.6">11-C.6</a> · <strong>elicitation</strong> → <a class="term-ref" href="chuong-11.html#11-c-7-elicitation" title="Mở mục giải thích: 11-C.7">11-C.7</a> · <strong>Power</strong> → <a class="term-ref" href="chuong-11.html#11-a-7-power" title="Mở mục giải thích: 11-A.7">11-A.7</a> · <strong>sandbox</strong> → <a class="term-ref" href="chuong-11.html#11-b-4-local-command-sandbox" title="Mở mục giải thích: 11-B.4">11-B.4</a> · <strong>credit</strong> → <a class="term-ref" href="chuong-12.html#12-b-credit-goi-va-thanh-toan" title="Mở mục giải thích: 12-B">12-B</a>.</p>
+</div></aside>
+</section><section class="sec"><h2 id="6-1-ban-chat-mcp-trong-kiro">6.1 Bản chất MCP trong Kiro</h2>
+<p>✅ MCP (Model Context Protocol) là protocol cho phép Kiro giao tiếp với <strong>server bên ngoài</strong> để lấy thêm <strong>tools, prompts, resources</strong>. Ví dụ chính thức: AWS Documentation MCP server cung cấp tool tìm kiếm, đọc, và gợi ý từ tài liệu AWS ngay trong chat.</p>
+<p>Năm việc MCP mở ra cho Kiro (theo tài liệu):</p>
+<ul>
+<li>Truy cập <strong>tri thức chuyên biệt</strong> (tài liệu, knowledge base)</li>
+<li>Tích hợp <strong>dịch vụ/API bên ngoài</strong> (Jira, GitHub, DB, Figma…)</li>
+<li>Thêm <strong>tool nghiệp vụ riêng</strong> cho workflow của bạn</li>
+<li>Dùng <strong>prompt template &amp; resource template</strong> do server cung cấp, chèn qua <strong>menu <code>#</code></strong> trong chat</li>
+<li>Phản hồi <strong>elicitation</strong> — server hỏi thêm input ngay giữa lúc tool đang chạy</li>
+</ul>
+<h3 id="bang-nang-luc-theo-be-mat-doc-ky-day-la-cho-hay-nham-nhat">Bảng năng lực theo bề mặt (đọc kỹ — đây là chỗ hay nhầm nhất)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Năng lực</th>
+<th style="text-align: center;">IDE</th>
+<th style="text-align: center;">CLI</th>
+<th style="text-align: center;">Web</th>
+<th style="text-align: center;">Mobile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Năng lực" style="text-align: left;">MCP server local (stdio)</td>
+<td data-label="IDE" style="text-align: center;">✓</td>
+<td data-label="CLI" style="text-align: center;">✓</td>
+<td data-label="Web" style="text-align: center;">✓</td>
+<td data-label="Mobile" style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td data-label="Năng lực" style="text-align: left;">MCP server remote (HTTP/SSE)</td>
+<td data-label="IDE" style="text-align: center;">✓</td>
+<td data-label="CLI" style="text-align: center;">✓</td>
+<td data-label="Web" style="text-align: center;">✓</td>
+<td data-label="Mobile" style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td data-label="Năng lực" style="text-align: left;"><strong>Đăng nhập OAuth cho server remote</strong></td>
+<td data-label="IDE" style="text-align: center;">✓</td>
+<td data-label="CLI" style="text-align: center;">✓</td>
+<td data-label="Web" style="text-align: center;"><strong>chỉ qua Power</strong></td>
+<td data-label="Mobile" style="text-align: center;"><strong>chỉ qua Power</strong></td>
+</tr>
+<tr>
+<td data-label="Năng lực" style="text-align: left;">File cấu hình MCP (JSON)</td>
+<td data-label="IDE" style="text-align: center;">✓</td>
+<td data-label="CLI" style="text-align: center;">✓</td>
+<td data-label="Web" style="text-align: center;">✓</td>
+<td data-label="Mobile" style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td data-label="Năng lực" style="text-align: left;">Prompts &amp; resources do server cung cấp</td>
+<td data-label="IDE" style="text-align: center;">✓</td>
+<td data-label="CLI" style="text-align: center;">✓</td>
+<td data-label="Web" style="text-align: center;">✓</td>
+<td data-label="Mobile" style="text-align: center;"><strong>—</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ Hai hệ quả phải ghi nhớ:</p>
+<ol type="1">
+<li><strong>Web và Mobile KHÔNG dùng khối <code>oauth</code> trong <code>mcp.json</code>.</strong> Ở đó, server remote nối bằng <strong>URL + headers</strong> (ví dụ <code>Authorization</code> lấy từ <strong>secret</strong> của sandbox). Muốn kết nối dịch vụ cần OAuth sign-in → cài <strong>Power</strong> của dịch vụ đó rồi bấm <strong>Authorize</strong>.</li>
+<li><strong>Mobile không có menu <code>#</code></strong> → không chèn được prompt/resource mà server cung cấp.</li>
+</ol>
+<p>📌 <strong>Mâu thuẫn trong tài liệu AWS</strong>: trang tổng quan nói Web dùng được MCP config trong repo, trang riêng lại nói một số loại tài khoản <strong>không hiển thị</strong> bảng sandbox MCP settings. ✅ Điểm an toàn để ghi vào hồ sơ: <strong>sửa <code>.kiro/settings/mcp.json</code> trong repo thì chạy được trên mọi loại tài khoản</strong>; bảng settings thì chưa chắc.</p>
+</section><section class="sec"><h2 id="6-2-ba-noi-khai-bao-va-thu-tu-uu-tien">6.2 Ba nơi khai báo và thứ tự ưu tiên</h2>
+<h3 id="vi-tri-file">Vị trí file</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Nơi</th>
+<th style="text-align: left;">Đường dẫn</th>
+<th style="text-align: left;">Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nơi" style="text-align: left;"><strong>Workspace</strong></td>
+<td data-label="Đường dẫn" style="text-align: left;"><code>.kiro/settings/mcp.json</code></td>
+<td data-label="Phạm vi" style="text-align: left;">chỉ project đang mở — hợp cho server đặc thù môn học</td>
+</tr>
+<tr>
+<td data-label="Nơi" style="text-align: left;"><strong>User / Global</strong></td>
+<td data-label="Đường dẫn" style="text-align: left;"><code>~/.kiro/settings/mcp.json</code></td>
+<td data-label="Phạm vi" style="text-align: left;">mọi workspace</td>
+</tr>
+<tr>
+<td data-label="Nơi" style="text-align: left;"><strong>Trong agent</strong></td>
+<td data-label="Đường dẫn" style="text-align: left;">trường <code>mcpServers</code> của file agent (Chương 5)</td>
+<td data-label="Phạm vi" style="text-align: left;">riêng agent đó</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Nếu cả hai file cùng tồn tại, cấu hình được merge với workspace thắng thế.</strong> Với <strong>cùng một tên server</strong>, thứ tự ưu tiên (cao → thấp) là:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>1. Agent Config   — mcpServers trong JSON agent
+2. Workspace JSON — .kiro/settings/mcp.json
+3. Global JSON    — ~/.kiro/settings/mcp.json</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>Ba kịch bản chính thức:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Tình huống</th>
+<th style="text-align: left;">Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Agent, workspace, global <strong>cùng khai báo <code>fetch</code></strong></td>
+<td data-label="Kết quả" style="text-align: left;">chỉ dùng <code>fetch</code> của <strong>agent</strong> (override trọn vẹn)</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Ba nơi khai báo <strong>ba tên khác nhau</strong></td>
+<td data-label="Kết quả" style="text-align: left;"><strong>cả ba server cùng chạy</strong> (cộng dồn, không xoá nhau)</td>
+</tr>
+<tr>
+<td data-label="Tình huống" style="text-align: left;">Agent khai báo <code>fetch</code> với <code>disabled: true</code>, workspace có <code>fetch</code></td>
+<td data-label="Kết quả" style="text-align: left;"><strong>không launch fetch nào cả</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nap-lai-nong-hot-reload">Nạp lại nóng (hot-reload)</h3>
+<p>✅ Có file watcher theo dõi thư mục <code>.kiro/agents</code> và các file <code>mcp.json</code>. Khi bạn <strong>lưu file</strong>:</p>
+<ul>
+<li><strong>Chỉ server thay đổi</strong> khởi động lại; server khác vẫn chạy.</li>
+<li><strong>Thứ tự key JSON không quan trọng</strong> — đổi vị trí env/key không bị tính là thay đổi.</li>
+<li>Server thêm giữa phiên bằng <code>/mcp add</code> được <strong>re-merge</strong>, không mất.</li>
+<li><strong>Không cần lệnh nào</strong> — lưu file, áp dụng ở ranh giới idle tiếp theo (giữa hai lượt), <strong>giữ nguyên ngữ cảnh hội thoại</strong>.</li>
+</ul>
+<p>📌 Trong IDE, bật <strong>MCP support</strong> nếu chưa: Settings (<code>Cmd + ,</code>) → tìm “MCP” → bật setting MCP support.</p>
+</section><section class="sec"><h2 id="6-3-server-local-stdio-schema-day-du">6.3 Server local (stdio) — schema đầy đủ</h2>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": ["fetch_url"],
+      "disabledTools": ["execute_command"]
+    }
+  }
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Trường</th>
+<th style="text-align: left;">Bắt buộc</th>
+<th style="text-align: left;">Mặc định</th>
+<th style="text-align: left;">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>command</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">✅</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">lệnh khởi động server</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>args</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">mảng tham số</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>env</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">biến môi trường cho tiến trình server</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>disabled</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;"><code>false</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">tạm tắt mà không xoá cấu hình</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>autoApprove</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">tên tool được chạy <strong>không hỏi</strong>; <strong><code>"*"</code> = auto-approve mọi tool</strong></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>disabledTools</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;"><strong>ẩn</strong> tool khỏi agent (tool nguy hiểm)</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>timeout</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">⚠️ <strong>chỉ CLI</strong>: timeout kết nối (ms)</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>timeoutMs</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Mặc định" style="text-align: left;">–</td>
+<td data-label="Ý nghĩa" style="text-align: left;">⚠️ <strong>chỉ CLI</strong>: CLI V2 nhận; CLI ≥ 3.4.0 (V3) cũng nhận. <strong>Bật cả hai thì <code>timeout</code> thắng</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>🧪 <strong>Mẹo nghiệm thu timeout</strong>: đặt <code>"timeoutMs": 1</code> trên một server local chậm trong phiên V3 → <code>/mcp</code> sẽ cho thấy server không khởi động kịp.</p>
+<p>❌ <strong>Cấu hình mẫu trong tài liệu gốc dùng <code>timeout</code> cho IDE</strong> — IDE không có tài liệu nào hứa trường này; chỉ CLI. Đừng ghi <code>timeout</code> rồi báo “Kiro làm ngơ”.</p>
+</section><section class="sec"><h2 id="6-4-server-remote-http-sse-schema-va-oauth">6.4 Server remote (HTTP/SSE) — schema và OAuth</h2>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "mcpServers": {
+    "api-server": {
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${API_TOKEN}",
+        "X-Custom-Header": "value"
+      },
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": []
+    }
+  }
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Trường</th>
+<th style="text-align: left;">Bắt buộc</th>
+<th style="text-align: left;">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>url</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">✅</td>
+<td data-label="Ý nghĩa" style="text-align: left;">endpoint <strong>HTTPS</strong> (HTTP chỉ cho localhost)</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>headers</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Ý nghĩa" style="text-align: left;">header gửi khi kết nối — đường dẫn xác thực chính trên <strong>Web/Mobile</strong></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>env</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Ý nghĩa" style="text-align: left;">biến môi trường</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>oauth</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Ý nghĩa" style="text-align: left;">cấu hình OAuth (<strong>IDE + CLI</strong>, xem 6.5)</td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>oauthScopes</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Ý nghĩa" style="text-align: left;">scopes yêu cầu — <strong>top-level, anh em với <code>oauth</code> chứ không nằm trong <code>oauth</code></strong></td>
+</tr>
+<tr>
+<td data-label="Trường" style="text-align: left;"><code>disabled</code> / <code>autoApprove</code> / <code>disabledTools</code></td>
+<td data-label="Bắt buộc" style="text-align: left;">❌</td>
+<td data-label="Ý nghĩa" style="text-align: left;">như server local</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ Server remote chạy trên <strong>hạ tầng của provider</strong>, Kiro nối qua network; server stdio chạy <strong>ngay trên máy bạn</strong> như một tiến trình riêng.</p>
+</section><section class="sec"><h2 id="6-5-oauth-mac-dinh-la-dcr-chi-cau-hinh-khi-server-kho-tinh">6.5 OAuth: mặc định là DCR, chỉ cấu hình khi server khó tính</h2>
+<p>✅ Most servers dùng <strong>Dynamic Client Registration (DCR)</strong> và <strong>không cần cấu hình gì thêm</strong> — cứ connect, Kiro mở trang authorize.</p>
+<p>Khi nào phải tự khai: server <strong>không hỗ trợ DCR</strong> (tài liệu nêu tên <strong>Figma, Slack, GitHub</strong>) hoặc bạn muốn dùng app đã đăng ký sẵn. Cách hoạt động:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Cấu hình</th>
+<th style="text-align: left;">Kiro làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Cấu hình" style="text-align: left;">Không có <code>clientId</code>, không có <code>clientMetadataUrl</code></td>
+<td data-label="Kiro làm gì" style="text-align: left;">Thử <strong>DCR</strong>; nếu DCR fail → fallback về client config mặc định. CLI ≥ 3.2.0 / IDE ≥ 1.4.178: nếu auth server hỗ trợ <strong>CIMD</strong> và không có endpoint đăng ký → Kiro dùng <strong>document do Kiro host</strong></td>
+</tr>
+<tr>
+<td data-label="Cấu hình" style="text-align: left;">Chỉ có <code>clientId</code></td>
+<td data-label="Kiro làm gì" style="text-align: left;">Bỏ DCR, xác thực <strong>như</strong> public client (PKCE)</td>
+</tr>
+<tr>
+<td data-label="Cấu hình" style="text-align: left;"><code>clientId</code> + <code>clientSecret</code></td>
+<td data-label="Kiro làm gì" style="text-align: left;">Bỏ DCR, <strong>confidential client</strong> — ⚠️ <strong>chỉ CLI hỗ trợ</strong></td>
+</tr>
+<tr>
+<td data-label="Cấu hình" style="text-align: left;">Chỉ có <code>clientMetadataUrl</code></td>
+<td data-label="Kiro làm gì" style="text-align: left;">Bỏ DCR, trình bày URL metadata document làm danh tính client</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong>Hai bẫy thực chiến:</strong></p>
+<ol type="1">
+<li><strong>IDE chỉ dùng public client.</strong> “The IDE supports public OAuth clients only (PKCE without a client secret)”. Server như <strong>Figma bắt buộc confidential client</strong> → <strong>không chạy được từ IDE</strong> với cấu hình này, cần CLI.</li>
+<li><strong>Issuer phải khớp tuyệt đối (RFC 8414).</strong> Kiro so URL trong <code>authorization_servers[0]</code> của protected-resource metadata với field <code>issuer</code> của authorization-server metadata — <strong>khớp từng ký tự</strong>: scheme, host, port, path, <strong>kể cả dấu <code>/</code> cuối</strong>. <code>https://auth.example.com</code> ≠ <code>https://auth.example.com/</code>. Kiro <strong>không chuẩn hoá</strong> và <strong>không nên thêm bypass phía client</strong> — hãy sửa metadata gốc.</li>
+</ol>
+<h3 id="redirect-uri-4-dinh-dang-host-va-scheme-bi-khoa">redirect URI — 4 định dạng, host và scheme bị khoá</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Định dạng</th>
+<th style="text-align: left;">Ví dụ</th>
+<th style="text-align: left;">Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Định dạng" style="text-align: left;">Full URL</td>
+<td data-label="Ví dụ" style="text-align: left;"><code>http://localhost:7778/oauth/callback</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">chốt cả port lẫn path (để khớp app đã đăng ký)</td>
+</tr>
+<tr>
+<td data-label="Định dạng" style="text-align: left;">Host + port</td>
+<td data-label="Ví dụ" style="text-align: left;"><code>127.0.0.1:7778</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">chốt port; path mặc định <code>/oauth/callback</code></td>
+</tr>
+<tr>
+<td data-label="Định dạng" style="text-align: left;">Chỉ port</td>
+<td data-label="Ví dụ" style="text-align: left;"><code>:7778</code></td>
+<td data-label="Ý nghĩa" style="text-align: left;">chốt port trên <code>127.0.0.1</code>; path mặc định</td>
+</tr>
+<tr>
+<td data-label="Định dạng" style="text-align: left;">Bỏ trống</td>
+<td data-label="Ví dụ" style="text-align: left;"><em>(không đặt)</em></td>
+<td data-label="Ý nghĩa" style="text-align: left;">OS gán port ngẫu nhiên trên <code>localhost</code>, path <code>/oauth/callback</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ Giá trị phải <code>http</code> (callback phục vụ bởi loopback server cục bộ) và host phải là <code>127.0.0.1</code> hoặc <code>localhost</code>. Port phải có và trong <strong>1–65535</strong>; không được kèm query string hay fragment. Giá trị Kiro không phục vụ được báo <strong>lỗi cấu hình trên server</strong>, không bị im lặng bỏ qua.</p>
+<p>📌 <strong>Đổi path theo phiên bản</strong>: IDE <strong>1.4.215–1.5.37</strong> và CLI <strong>3.5.0–3.6.0</strong> dùng <code>/kiro-mcp/oauth/callback</code> khi Kiro tự sign-in. Provider chỉ chấp nhận <code>/oauth/callback</code> → nâng lên <strong>IDE ≥ 1.5.44</strong> hoặc <strong>CLI ≥ 3.6.1</strong>. <code>localhost</code> và <code>127.0.0.1</code> <strong>không tương hỗ</strong> với đa số auth server — đăng ký đúng chuỗi bạn sẽ dùng.</p>
+<h3 id="scopes-dat-o-dau-khi-co-hai-cho">Scopes đặt ở đâu khi có hai chỗ</h3>
+<p>✅ Được phép đặt cả <code>oauthScopes</code> top-level lẫn <code>oauth.oauthScopes</code> — <strong>ai thắng phụ thuộc client</strong>:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Môi trường</th>
+<th style="text-align: left;">Giá trị thắng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Môi trường" style="text-align: left;">CLI <strong>V2</strong></td>
+<td data-label="Giá trị thắng" style="text-align: left;"><code>oauth.oauthScopes</code> (lồng)</td>
+</tr>
+<tr>
+<td data-label="Môi trường" style="text-align: left;">CLI <strong>V3 ≥ 3.4.0</strong> và <strong>IDE ≥ 1.4.215</strong></td>
+<td data-label="Giá trị thắng" style="text-align: left;"><code>oauthScopes</code> (top-level)</td>
+</tr>
+<tr>
+<td data-label="Môi trường" style="text-align: left;">CLI V3 &lt; 3.4.0</td>
+<td data-label="Giá trị thắng" style="text-align: left;">bỏ qua giá trị lồng</td>
+</tr>
+<tr>
+<td data-label="Môi trường" style="text-align: left;">Không đặt chỗ nào</td>
+<td data-label="Giá trị thắng" style="text-align: left;">Kiro xin mặc định <code>openid</code>, <code>email</code>, <code>profile</code>, <code>offline_access</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ <strong>Khuyến nghị chính thức: chỉ đặt MỘT trong hai.</strong> Để xác minh value nào thực sự áp dụng: connect server rồi xem tham số <code>scope</code> trong URL authorize mà Kiro mở. Gặp lỗi scope → thử <code>"oauthScopes": []</code> để bypass.</p>
+<h3 id="token-het-han-giua-phien">Token hết hạn giữa phiên</h3>
+<p>✅ Kiro <strong>tự mở lại luồng browser</strong> khi token hết hạn mà không có refresh token — <strong>không cần khởi động lại phiên</strong>. IDE hiện cảnh báo + nút <strong>Re-authenticate</strong> trong MCP panel.</p>
+<h3 id="lenh-cli-quan-ly-credential">Lệnh CLI quản lý credential</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Lệnh</th>
+<th style="text-align: left;">Phím tắt</th>
+<th style="text-align: left;">Việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lệnh" style="text-align: left;"><code>/mcp auth</code></td>
+<td data-label="Phím tắt" style="text-align: left;"><code>Ctrl+A</code></td>
+<td data-label="Việc" style="text-align: left;">ép đăng nhập lại khi token hết hạn/sai</td>
+</tr>
+<tr>
+<td data-label="Lệnh" style="text-align: left;"><code>/mcp cancel-auth</code></td>
+<td data-label="Phím tắt" style="text-align: left;"><code>Ctrl+X</code></td>
+<td data-label="Việc" style="text-align: left;">huỷ luồng auth đang kẹt chờ browser</td>
+</tr>
+<tr>
+<td data-label="Lệnh" style="text-align: left;"><code>/mcp logout</code></td>
+<td data-label="Phím tắt" style="text-align: left;"><code>Ctrl+R</code></td>
+<td data-label="Việc" style="text-align: left;">xoá credential đã lưu của một server</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="organization-sign-in-doanh-nghiep">Organization sign-in (doanh nghiệp)</h3>
+<p>✅ IDE ≥ <strong>1.4.236</strong> và CLI ≥ <strong>3.5.0</strong>: nhiều HTTP server dùng chung <strong>một đăng nhập qua IdP của tổ chức</strong>. Mỗi server chọn mode:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><code>oauth.mode</code></th>
+<th style="text-align: left;">Hành vi</th>
+<th style="text-align: center;">Mở browser?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="oauth.mode" style="text-align: left;"><code>browser</code> <em>(mặc định)</em></td>
+<td data-label="Hành vi" style="text-align: left;">đăng nhập riêng từng server</td>
+<td data-label="Mở browser?" style="text-align: center;">Có</td>
+</tr>
+<tr>
+<td data-label="oauth.mode" style="text-align: left;"><code>enterprise</code></td>
+<td data-label="Hành vi" style="text-align: left;"><strong>chỉ</strong> dùng sign-in tổ chức; fail nếu chưa cấu hình <code>identityProvider</code></td>
+<td data-label="Mở browser?" style="text-align: center;">Không</td>
+</tr>
+<tr>
+<td data-label="oauth.mode" style="text-align: left;"><code>auto</code></td>
+<td data-label="Hành vi" style="text-align: left;">dùng tổ chức nếu server hỗ trợ, ngược lại fallback browser</td>
+<td data-label="Mở browser?" style="text-align: center;">Chỉ khi fallback</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 Block <strong><code>identityProvider</code></strong> (<code>issuer</code> + <code>clientId</code> bắt buộc, <code>name</code>/<code>authorizationEndpoint</code>/<code>tokenEndpoint</code> tuỳ chọn) <strong>chỉ được đọc từ <code>~/.kiro/settings/mcp.json</code> cấp user</strong> — bản nằm trong workspace file <strong>bị bỏ qua</strong>. Mọi URL phải <code>https</code> (ngoại lệ duy nhất: loopback <code>localhost</code>/<code>127.0.0.1</code>/<code>[::1]</code>). 📌 Server do <strong>registry của tổ chức quản lý</strong>: <strong>không</strong> đặt <code>oauth.mode</code>, <strong>không</strong> truyền <code>--oauth-mode</code> / <code>--oauth-client-id</code> — registry đã cấp sẵn OAuth config, CLI sẽ <strong>từ chối</strong> cờ.</p>
+</section><section class="sec"><h2 id="6-6-environment-variables-var-khong-tu-nhien-ma-co">6.6 Environment variables: <code>${VAR}</code> không tự nhiên mà có</h2>
+<p>✅ Cú pháp chung:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "mcpServers": {
+    "github": {
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
+    }
+  }
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ <strong>IDE chỉ expand biến nằm trong danh sách được duyệt.</strong> Khi bạn thêm/sửa config chứa biến <strong>chưa được duyệt</strong>, Kiro bật popup cảnh bảo an toàn liệt kê từng biến — duyệt ngay trong popup, hoặc quản lý ở: <strong>Settings → tìm “Mcp Approved Env Vars” → thêm tên biến</strong>. Mục đích được nêu rõ: <em>ngăn MCP server đọc tuỳ tiện biến môi trường của máy</em>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bề mặt</th>
+<th style="text-align: left;">Cách cấp biến</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>IDE</strong></td>
+<td data-label="Cách cấp biến" style="text-align: left;">biến phải có trong <strong>Mcp Approved Env Vars</strong></td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>CLI</strong></td>
+<td data-label="Cách cấp biến" style="text-align: left;"><code>export YOUR_API_KEY="…"</code> <strong>trước khi chạy Kiro CLI</strong>. ⚠️ <strong>File <code>.env</code> của project KHÔNG tự động được nạp</strong></td>
+</tr>
+<tr>
+<td data-label="Bề mặt" style="text-align: left;"><strong>Web</strong></td>
+<td data-label="Cách cấp biến" style="text-align: left;">khai trong <strong>sandbox settings</strong> (environment variables &amp; secrets); cùng cú pháp <code>$</code>, giá trị resolve <strong>khi sandbox khởi động</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>🔐 <strong>Nguyên tắc làm việc với thầy/cô:</strong> key/token do <strong>thầy/cô tự điền</strong> vào môi trường. Thư ký số chỉ <strong>kiểm tra biến đã tồn tại chưa</strong> (<code>printenv | grep -c BRAVE_API_KEY</code>), <strong>không in giá trị</strong>, <strong>không ghi thẳng key vào <code>mcp.json</code></strong>, và <strong>không commit</strong> file chứa credentials.</p>
+</section><section class="sec"><h2 id="6-7-bao-mat-doc-truoc-khi-bam-install">6.7 Bảo mật: đọc trước khi bấm Install</h2>
+<p>✅ Kiro <strong>không kiểm duyệt</strong> MCP server bên thứ ba (“Kiro does not vet third-party MCP servers”). Bốn rủi ro tài liệu nêu: access thông tin nhạy cảm, <strong>chạy code ngoài command sandbox mặc định</strong>, truyền dữ liệu ra ngoài, và source chưa được thẩm định.</p>
+<aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Cảnh báo nguyên văn (paraphrase):</strong> một stdio MCP server <strong>chạy code trên máy bạn</strong>. Nếu không bật local command sandbox, nó chạm được <strong>file, biến môi trường, credential, và network của chính user account bạn</strong>. Hành động của nó <strong>không cần bạn duyệt từng lần</strong>.</p>
+</div></aside>
+<h3 id="quy-trinh-tham-dinh-khi-duoc-yeu-cau-cai-mcp-server">Quy trình thẩm định khi được yêu cầu cài MCP server</h3>
+<p>Đây là quy trình thư ký số <strong>bắt buộc tự giác làm</strong> khi thầy/cô nói “cài cho tôi MCP X”:</p>
+<ol type="1">
+<li><strong>Xác định nguồn</strong>: có phải repo/hãng chính thức không? Ghi URL + ngày kiểm tra.</li>
+<li><strong>Đọc source hoặc tài liệu</strong>: server đó gọi API nào, cần scope gì, có <code>command</code> chạy script từ đâu không.</li>
+<li><strong>Liệt kê những gì nó chạm được</strong>: env vars, đường dẫn file, network ra ngoài.</li>
+<li><strong>Báo cho thầy/cô và chờ xác nhận</strong> trước khi sửa <code>mcp.json</code> — đây là thay đổi ngoài phạm vi file soạn thảo.</li>
+<li><strong>Cấp quyền hẹp</strong>: <code>disabledTools</code> cho tool ghi/xoá/thực thi; <code>autoApprove</code> <strong>chỉ</strong> cho tool đọc.</li>
+<li><strong>Giới hạn hệ thống</strong>: bật <code>mcpSandboxing</code> (xem dưới) và <code>chmod 600</code> file cấu hình.</li>
+</ol>
+<h3 id="install-link-mot-click-kiro">Install link một-click (<code>kiro://</code>)</h3>
+<p>✅ Một số danh mục server phát sinh link cài một-click dùng scheme <strong><code>kiro://</code></strong>. Mở link <strong>chưa đổi gì cả</strong> — Kiro hiện dialog xác nhận. Với server local, dialog liệt kê <strong>command, args, env vars kèm giá trị, và working directory</strong>; với remote, liệt kê <strong>URL và tên các header</strong>.</p>
+<p>⚠️ <strong>IDE ≥ 1.5.49</strong>: nếu cấu hình quá dài cho dialog, hoặc <strong>chứa giá trị header</strong>, dialog <strong>chỉ còn nút</strong> <strong>Review Full Config</strong> → mở editor <strong>chỉ đọc</strong> hiển thị đủ mọi giá trị. <strong>Những giá trị đó có thể là API key/token → xem ở nơi không ai nhìn thấy màn hình.</strong> Muốn cài: <strong>Install MCP Server</strong> trên toolbar rồi xác nhận. <strong>Cancel</strong> bất cứ lúc nào → config không đổi.</p>
+<h3 id="ba-lop-phong-ve-co-trong-tai-lieu">Ba lớp phòng vệ có trong tài liệu</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Lớp</th>
+<th style="text-align: left;">Cách bật</th>
+<th style="text-align: left;">Lưu ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong><code>mcpSandboxing</code></strong></td>
+<td data-label="Cách bật" style="text-align: left;">đặt <code>true</code> trong sandbox configuration</td>
+<td data-label="Lưu ý" style="text-align: left;">stdio server chạy cùng network mode và rule <code>sandbox_network</code> như lệnh shell. ⚠️ <strong>Không ảnh hưởng server HTTP/SSE remote</strong></td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong><code>disabledTools</code></strong></td>
+<td data-label="Cách bật" style="text-align: left;">liệt kê tool trong <code>mcp.json</code></td>
+<td data-label="Lưu ý" style="text-align: left;">ví dụ chính thức: <code>["delete_repository", "force_push"]</code></td>
+</tr>
+<tr>
+<td data-label="Lớp" style="text-align: left;"><strong>Permissions system</strong></td>
+<td data-label="Cách bật" style="text-align: left;"><code>permissions.yaml</code> / <code>permissions</code> của agent</td>
+<td data-label="Lưu ý" style="text-align: left;">mỗi MCP tool call bị xét: <strong>deny / ask / chạy không hỏi</strong>, tuỳ workspace trust và rule</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="autoapprove-chi-khi-du-4-dieu-kien">autoApprove — chỉ khi đủ 4 điều kiện</h3>
+<p>✅ Tài liệu chỉ auto-approve tool <strong>không có quyền ghi</strong> trên hệ thống nhạy cảm, <strong>đến từ nguồn tin cậy đã xem code</strong>, <strong>dùng thường xuyên</strong>, và <strong>phạm vi hẹp</strong>.</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "mcpServers": {
+    "aws-docs": {
+      "autoApprove": [
+        "mcp_aws_docs_search_documentation",
+        "mcp_aws_docs_read_documentation"
+      ]
+    }
+  }
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 <strong>Đừng copy <code>autoApprove: ["*"]</code> từ hướng dẫn trên mạng.</strong> <code>"*"</code> là có thật trong schema, nhưng tương đương “im mọi tool của server này, kể cả tool ghi”. 📌 <strong>Không có sự cô lập giữa các workspace.</strong> “<code>Workspace configuration separates server lists; it does not isolate server access.</code>” Thêm project vào danh sách ≠ giới hạn quyền.</p>
+<h3 id="khi-nghi-ngo-co-su-co">Khi nghi ngờ có sự cố</h3>
+<p>✅ Chính thức: <strong>(1)</strong> đặt <code>disabled: true</code> ngay → <strong>(2)</strong> <strong>revoke token/API key</strong> liên quan → <strong>(3)</strong> kiểm tra hoạt động bất thường trên dịch vụ → <strong>(4)</strong> báo cho maintainer của server.</p>
+</section><section class="sec"><h2 id="6-8-them-server-xac-minh-va-dung-trong-chat">6.8 Thêm server, xác minh và dùng trong chat</h2>
+<h3 id="mo-cau-hinh-ide">Mở cấu hình (IDE)</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Cmd/Ctrl + Shift + P  →  "Kiro: Open workspace MCP config (JSON)"
+                     hoặc  "Kiro: Open user MCP config (JSON)"
+hoặc mở Kiro panel → biểu tượng "Open MCP Config"</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>Sau đó <strong>Save (<code>Cmd+S</code>)</strong> → server tự reconnect → xác nhận ở tab <strong>MCP servers</strong> trong Kiro panel.</p>
+<h3 id="them-bang-cli">Thêm bằng CLI</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code># global cho mọi project
+kiro-cli mcp add \
+  --name "awslabs.aws-documentation-mcp-server" \
+  --scope global \
+  --command "uvx" \
+  --args "awslabs.aws-documentation-mcp-server@latest" \
+  --env "FASTMCP_LOG_LEVEL=ERROR"
+
+# cấp riêng cho một agent (kể cả agent chưa liệt kê server trong tools)
+kiro-cli mcp add --name git-server --agent rust-dev
+
+# xem server nào đã nạp, trạng thái, số tool
+/mcp</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>📌 <code>--agent</code> khi <code>chat.enableAutoAgentUpgrade</code> bật còn <strong>nâng cấp file agent lên V3</strong> hộ bạn.</p>
+<h3 id="goi-tool-trong-chat-ngon-ngu-tu-nhien">Gọi tool trong chat — ngôn ngữ tự nhiên</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tìm trong AWS documentation cách configure Lambda function URLs.</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Query database: SELECT count(*) FROM orders
+WHERE status = 'pending' AND created_at &gt; now() - interval '24 hours'</code><button class="code-copy" type="button">sao chép</button></pre>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Fetch nội dung trang https://docs.example.com/api-reference rồi liệt kê các endpoint.</code><button class="code-copy" type="button">sao chép</button></pre>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image6.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image6.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<h3 id="ket-hop-mcp-voi-hooks-chuong-4">Kết hợp MCP với Hooks (Chương 4)</h3>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook: sau khi agent ghi file trong src/components/, gọi MCP Figma
+kiểm tra component có khớp design không. Chỉ báo cáo, không sửa.</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>⚠️ Nhớ rằng hook dạng <code>command</code> <strong>chạy không hỏi duyệt</strong>, còn hook <code>agent</code> <strong>tiêu credit</strong> — một hook gọi MCP nặng sau mỗi lần lưu file có thể đốt credit nhanh bất ngờ.</p>
+</section><section class="sec"><h2 id="6-9-gioi-han-ky-thuat-da-cong-bo-so-that">6.9 Giới hạn kỹ thuật đã công bố (số thật)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mục</th>
+<th style="text-align: left;">Con số</th>
+<th style="text-align: left;">Hệ quả khi thấy cảnh báo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Mục" style="text-align: left;">Độ dài <strong>tên tool</strong> (gồm prefix server)</td>
+<td data-label="Con số" style="text-align: left;">≤ <strong>64 ký tự</strong></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">vượt → tool <strong>bị loại</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;">Định dạng <strong>tên tool</strong></td>
+<td data-label="Con số" style="text-align: left;">khớp <code>^[a-zA-Z][a-zA-Z0-9_]*$</code></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">có <code>-</code> hoặc <code>.</code> → <strong>bị loại</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Mô tả tool</strong> rỗng</td>
+<td data-label="Con số" style="text-align: left;">không được phép</td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">→ <strong>bị loại</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><strong>Mô tả tool</strong> quá dài</td>
+<td data-label="Con số" style="text-align: left;">cảnh báo ở <strong>&gt; 10.000 ký tự</strong></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">tool vẫn chạy nhưng <strong>chậm hơn</strong></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><code>timeout</code> handshake MCP (trong agent config)</td>
+<td data-label="Con số" style="text-align: left;">mặc định <strong>60.000 ms</strong></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">CLI <code>mcpServers.timeout</code></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;"><code>requestTimeout</code> mỗi lần gọi</td>
+<td data-label="Con số" style="text-align: left;">mặc định <strong>120.000 ms</strong></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">CLI <code>mcpServers.requestTimeout</code></td>
+</tr>
+<tr>
+<td data-label="Mục" style="text-align: left;">OAuth port trong <code>redirectUri</code></td>
+<td data-label="Con số" style="text-align: left;"><strong>1 – 65535</strong></td>
+<td data-label="Hệ quả khi thấy cảnh báo" style="text-align: left;">ngoài khoảng → lỗi cấu hình</td>
+</tr>
+</tbody>
+</table></div>
+<p>✅ Message <strong>“The following tools have been excluded due to validation errors”</strong> = server khai tool sai 1 trong 3 chuẩn đầu. Người sửa là <strong>maintainer server</strong>, không phải bạn — chỉ có thể chờ, đổi server, hoặc ẩn tool lỗi.</p>
+</section><section class="sec"><h2 id="6-10-sua-loi-mcp-server-khong-ket-noi">6.10 Sửa lỗi: MCP server không kết nối</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Bước</th>
+<th style="text-align: left;">Việc cần làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>1. Validate JSON</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">IDE <strong>≥ 1.5.49</strong> báo <strong>dòng &amp; cột</strong> có lỗi → nhảy tới đó trước. Tìm dấu phẩy hoặc dấu ngoặc kép thiếu. Message <strong>không kèm nội dung file</strong></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>2. Verify command path</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">chắc chắn <code>command</code> có trong <code>PATH</code>; chạy thử thẳng trong terminal</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>3. Check env vars</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">biến đã export chưa? biến đã nằm trong <strong>Mcp Approved Env Vars</strong> chưa? sai chính tả tên biến? <strong><code>.env</code> project không tự nạp trên CLI</strong></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>4. Save config</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;"><code>Cmd+S</code> — hot-reload chỉ chạy khi file được <strong>lưu</strong></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>5. Xem logs</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">IDE: Kiro panel → <strong>Output</strong> → dropdown <strong>“Kiro - MCP Logs”</strong>. CLI: output terminal khi start session + <code>/mcp</code>. ⚠️ <strong>Web không xem được log MCP</strong> — chỉ theo dõi qua session activity feed</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>6. OAuth fail</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">soi issuer mismatch (6.5, bẫy 2). Fetch <code>/.well-known/oauth-protected-resource</code>, ghi nhớ <code>authorization_servers[0]</code>, fetch metadata auth-server, <strong>so từng ký tự</strong></td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>7. Windows + CLI V2</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;">lệnh trỏ tới <code>.exe/.com/.bat/.cmd</code> trên <code>PATH</code> → args truyền nguyên vẹn; lệnh khác hoặc có <code>PATHEXT</code> trong <code>env</code> → vẫn đi qua <code>cmd.exe</code>. Server resolve trực tiếp <strong>không chạy AutoRun</strong> của <code>cmd.exe</code> → nếu AutoRun set <code>PATH</code>, phải thêm vào <code>env</code>. Tham số chứa <strong>line break</strong> làm <code>.bat/.cmd</code> <strong>fail</strong> chứ không cắt chuỗi</td>
+</tr>
+<tr>
+<td data-label="Bước" style="text-align: left;"><strong>8. Đối chiếu file đang nạp</strong></td>
+<td data-label="Việc cần làm" style="text-align: left;"><code>cat .kiro/settings/mcp.json</code> và <code>cat ~/.kiro/settings/mcp.json</code> — nhớ agent config đè workspace</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="6-11-checklist-mcp">6.11 Checklist MCP</h2>
+<p><strong>Trước khi cắm server</strong> - ✅ Biết rõ server của ai, repo ở đâu, ngày kiểm tra - ✅ Đã đọc/quan sát <code>command</code> + <code>args</code> như một executable sắp cài lên máy - ✅ Token <strong>phạm vi hẹp</strong>, có hạn, <strong>luân phiên định kỳ</strong>; key do thầy/cô tự điền - ✅ Không commit file cấu hình chứa credential; <code>chmod 600</code> file cấu hình - ✅ Chỉ kết nối server <strong>tin cậy</strong>; ưu tiên nguồn chính thức</p>
+<p><strong>Khi cấu hình</strong> - ✅ Chọn đúng scope (agent / workspace / global) — hiểu thứ tự ưu tiên - ✅ <code>env</code> dùng <code>${VAR}</code>, và VAR đã được <strong>duyệt</strong> (IDE) / đã <code>export</code> (CLI) - ✅ <code>autoApprove</code> chỉ cho tool <strong>read-only</strong>; không dùng <code>"*"</code> một cách vô thức - ✅ <code>disabledTools</code> chặn tool xoá/ghi/thực thi không cần đến - ✅ Cần server trên Web/Mobile → chuẩn bị <strong>headers + secret</strong>, đừng mong <code>oauth</code> chạy - ✅ Ghi <code>disabled: true</code> khi tạm ngưng thay vì xoá cấu hình</p>
+<p><strong>Khi vận hành</strong> - ✅ <code>/mcp</code> (CLI/Web) hoặc tab <strong>MCP servers</strong> (IDE) xác nhận đã kết nối - ✅ Server cần OAuth mà chưa chắc → dùng <code>oauth.mode: "auto"</code> - ✅ Audit định kỳ: tool nào đã auto-approve mà lâu không dùng → <strong>bỏ auto-approve</strong> - ❌ Đừng nghĩ “workspace config tách biệt nên an toàn hơn” — danh sách tách, quyền <strong>không</strong> tách</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-5.html"><small>← Trang trước · Chương 5</small>Chương 5 — Custom agents — giao việc</a><a class="next" href="chuong-7.html"><small>Chương 7 · Trang tiếp →</small>Chương 7 — Làm việc hàng ngày</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

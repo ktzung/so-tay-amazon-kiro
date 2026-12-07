@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHẬT KÝ ĐỐI CHIẾU NGUỒN VÀ GIỚI HẠN CỦA SỔ TAY · Chương 9 · Sổ tay Amazon Kiro</title>
+<meta name="description" content="Chỉ kết luận từ trang hiện hành. Mọi trang docs của Kiro lấy được bản thô markdown bằng cách thêm .md vào cuối URL; chỉ mục toàn bộ trang ở…">
+<meta name="theme-color" content="#1b2547">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-kiro/chuong-9.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">KI</span>
+   <span>Sổ tay Amazon Kiro<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html" aria-current="page">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="chuong-11.html">Chương 11</a><a href="chuong-12.html">Chương 12</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: steering, specs, credit, hooks…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">09</span><p class="ch-eyebrow">Chương 9 · Nhật ký đối chiếu nguồn</p><h1>NHẬT KÝ ĐỐI CHIẾU NGUỒN VÀ GIỚI HẠN CỦA SỔ TAY</h1><p class="ch-lead">Chỉ kết luận từ trang hiện hành. Mọi trang docs của Kiro lấy được bản thô markdown bằng cách thêm .md vào cuối URL; chỉ mục toàn bộ trang ở…</p><ul class="ch-meta"><li><b>8</b>mục</li><li><b>12</b>bảng</li><li><b>1</b>hộp lưu ý</li><li><b>1</b>khối mã</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#9-1-bon-nguyen-tac-da-ap-dung" class="lvl2">9.1 Bốn nguyên tắc đã áp dụng</a><ul></ul></li><li><a href="#9-2-bang-doi-chieu-tai-lieu-goc-noi-gi-su-that-hom-nay-da-sua-o-dau" class="lvl2">9.2 Bảng đối chiếu: tài liệu gốc nói gì → sự thật hôm nay → đã sửa ở…</a><ul><li><a href="#9-2-1-chuong-1-tong-quan-va-chi-phi">9.2.1 Chương 1 — Tổng quan và chi phí</a></li><li><a href="#9-2-2-chuong-2-steering">9.2.2 Chương 2 — Steering</a></li><li><a href="#9-2-3-chuong-3-specs">9.2.3 Chương 3 — Specs</a></li><li><a href="#9-2-4-chuong-4-hooks">9.2.4 Chương 4 — Hooks</a></li><li><a href="#9-2-5-chuong-5-custom-agents-sub-agents">9.2.5 Chương 5 — Custom agents / sub-agents</a></li><li><a href="#9-2-6-chuong-6-mcp">9.2.6 Chương 6 — MCP</a></li><li><a href="#9-2-7-chuong-7-lam-viec-hang-ngay">9.2.7 Chương 7 — Làm việc hằng ngày</a></li><li><a href="#9-2-8-chuong-8-quy-trinh-to">9.2.8 Chương 8 — Quy trình tổ</a></li></ul></li><li><a href="#9-3-nhung-gi-so-tay-nay-chua-kiem-chung-duoc-doc-truoc-khi-trich-vao-h" class="lvl2">9.3 Những gì sổ tay này CHƯA kiểm chứng được — đọc trước khi trích…</a><ul></ul></li><li><a href="#9-4-trang-da-chuyen-vi-tri-bang-chung-cho-nguyen-tac-9-1-2" class="lvl2">9.4 Trang đã chuyển vị trí (bằng chứng cho nguyên tắc 9.1.2)</a><ul></ul></li><li><a href="#9-5-bang-so-lieu-cong-bo-gom-tu-cac-chuong-kem-ngay-07-12-2026" class="lvl2">9.5 Bảng số liệu công bố (gom từ các chương) — kèm ngày 07-12-2026</a><ul></ul></li><li><a href="#9-6-nguon-da-dung-chuan-tasl-title-author-source-license" class="lvl2">9.6 Nguồn đã dùng (chuẩn TASL — Title · Author · Source · License)</a><ul></ul></li><li><a href="#9-7-quy-trinh-tai-kiem-chung-trong-15-phut-lam-moi-hoc-ky" class="lvl2">9.7 Quy trình tái kiểm chứng trong ~15 phút (làm mỗi học kỳ)</a><ul></ul></li><li><a href="#9-8-bon-gioi-han-co-huu-cua-so-tay-nay" class="lvl2">9.8 Bốn giới hạn cố hữu của sổ tay này</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Toàn bộ chương này ghi lại <strong>cách đã kiểm chứng</strong> để một người khác (tổ trưởng, hiệu trưởng, thanh tra) có thể <strong>làm lại</strong> thay vì phải tin tôi. Ngày đối chiếu: <strong>07-12-2026</strong>.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="9-1-bon-nguyen-tac-da-ap-dung">9.1 Bốn nguyên tắc đã áp dụng</h2>
+<ol type="1">
+<li><p><strong>Chỉ kết luận từ trang hiện hành.</strong> Mọi trang docs của Kiro lấy được <strong>bản thô markdown</strong> bằng cách thêm <code>.md</code> vào cuối URL; chỉ mục toàn bộ trang ở <code>https://kiro.dev/llms.txt</code>.</p></li>
+<li><p><strong>HTTP 200 không có nghĩa là trang còn hiệu lực.</strong> Đây là phát hiện quan trọng nhất của quá trình biên soạn: bốn URL mà tài liệu gốc dẫn đều trả <strong>200</strong>, nhưng nội dung chỉ là trang <strong>“Moved”</strong>. Ví dụ nguyên văn trả về khi gọi <code>https://kiro.dev/docs/chat/autopilot.md</code>:</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code># Moved
+This page is now at: /docs/ide/chat/autopilot.md</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>→ Nếu biên tập viên chỉ “bấm link thấy mở được” thì sẽ <strong>tin nhầm</strong> rằng tài liệu cũ vẫn đúng.</p></li>
+<li><p><strong>Ưu tiên nguyên văn có ngoặc kép.</strong> Mỗi phát biểu mạnh (“bắt buộc”, “không tồn tại”, “chặn được”) đều phải bám một câu tiếng Anh mà tôi đã đọc trong ngày hôm đó; không có câu đó thì hạ xuống ⚠️.</p></li>
+<li><p><strong>Không tự thêm số hiệu văn bản / con số.</strong> Những chỗ chưa có trong trang docs thì sổ tay ghi <strong>“không nêu”</strong>, chứ không suy ra từ logic hay từ sản phẩm khác.</p></li>
+</ol>
+<hr/>
+</section><section class="sec"><h2 id="9-2-bang-doi-chieu-tai-lieu-goc-noi-gi-su-that-hom-nay-da-sua-o-dau">9.2 Bảng đối chiếu: tài liệu gốc nói gì → sự thật hôm nay → đã sửa ở đâu</h2>
+<p>Ký hiệu: ❌ sai so với docs hiện hành · ⚠️ đúng một phần / phụ thuộc phiên bản · ✅ giữ nguyên, đã xác nhận.</p>
+<h3 id="9-2-1-chuong-1-tong-quan-va-chi-phi">9.2.1 Chương 1 — Tổng quan và chi phí</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Bảng model ghi <code>claude-sonnet-4</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">“Claude Sonnet 4.0 reaches end of life on October 14, 2026”; sau khi gỡ, request tới model đó <strong>thất bại</strong> và <strong>Kiro không tự đổi model</strong> cho bạn</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.5, Ch.5.3, 12-E.2</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Amazon Ergo (preview)”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang available-models ghi <strong>Launch 01-12-2026, trạng thái Experimental</strong> → thuộc nhóm mất output indemnity</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Bảng giá/credit nhiều con số rời rạc</td>
+<td data-label="Kết luận" style="text-align: left;">✅</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đối chiếu <code>kiro.dev/pricing</code> (sửa 04-12-2026) + <code>docs/billing.md</code>: Free 50 · Pro 1.000 · Pro+ 2.000 · Pro Max 5.000 · Power 10.000; Teams/Enterprise $20/seat, 500/seat; add-on $0,04/credit, $5–$100, hạn 12 tháng</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Kiro Web dùng được miễn phí như IDE”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Docs bề mặt nêu Web <strong>yêu cầu gói trả phí (Pro trở lên)</strong> và <strong>không có filesystem cục bộ</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.2, Ch.7.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Tài liệu nói “app Kiro CLI desktop”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>CLI 3.0.0 thay thế app desktop của CLI</strong> — hướng dẫn cũ kiểu “mở app” là lỗi thời</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.2</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Không nói gì về khả năng thanh toán từ Việt Nam</td>
+<td data-label="Kết luận" style="text-align: left;">🇻🇳 bổ sung</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Danh sách quốc gia hỗ trợ thanh toán gói cá nhân <strong>không liệt kê Việt Nam</strong> tại thời điểm đọc</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.1.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-2-chuong-2-steering">9.2.2 Chương 2 — Steering</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Key <code>inclusion_instruction</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Không tồn tại trong tài liệu steering; các kiểu nạp là <code>always</code> / <code>auto</code> / <code>fileMatch</code> / <code>manual</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.2.2, 11-D.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Dùng <code>auto</code> không cần mô tả</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><code>auto</code> <strong>bắt buộc</strong> có <code>name</code> + <code>description</code> (chính description là thứ Kiro khớp với request)</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.2.2</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Ghi steering chỉ có ở <code>.kiro/steering/</code></td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Còn có <strong>global</strong> <code>~/.kiro/steering/</code> (IDE, CLI) và <strong><code>AGENTS.md</code></strong> ở gốc repo — nạp always, không có inclusion mode</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.2.5, 11-D.7</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Steering áp dụng cho mọi agent, kể cả sub-agent”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️ mâu thuẫn</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Tài liệu custom-agents nói sub-agent <strong>kế thừa tài nguyên mặc định</strong>; trang subagents nói custom agent <strong>không tự nạp steering</strong>, phải khai trong <code>resources</code>. Hai câu khác trang, <strong>chính sách an toàn: coi như không kế thừa</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.4, Ch.9.3</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“File steering <code>.md</code>”</td>
+<td data-label="Kết luận" style="text-align: left;">✅</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đúng; ngoài ra hỗ trợ <code>#[[file:…]]</code>, <code>#[[folder:…]]</code>, và URL <code>#docs:</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.2.4, 11-D.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-3-chuong-3-specs">9.2.3 Chương 3 — Specs</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Tên tính năng <strong>“Quick Plan”</strong> + link <code>/docs/specs/quick-plan/</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌ (đổi tên)</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang đó trả về <em>“This page is now at: /docs/specs/quick-spec.md”</em> → tên hiện hành là <strong>Quick Spec</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.3, 12-D.2</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Bỏ trình chọn Vibe/Spec ⇒ không còn cách vào Spec”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️ quá đà</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đúng là <strong>nút chuyển hai trạng thái đã bỏ</strong>, nhưng phiên có <strong>bộ chọn workflow dựng sẵn</strong> (Spec, Plan, Bug Fix, Quick Spec) + <strong>agent selector</strong>; thuật ngữ <strong>“Vibe session” vẫn được docs dùng nguyên văn</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.3.1–3.2 (đã sửa), 12-D.7</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Đường dẫn thư mục spec</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Tài liệu gốc dùng <code>.kiro/specs/…</code>; trang hiện hành mô tả <strong><code>specs/&lt;tên&gt;/</code></strong>. Sổ tay ghi cả hai và bảo <strong>“mở thư mục thật trên máy mình”</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.3, Ch.8.8</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">3 artefact <code>requirements.md</code> / <code>design.md</code> / <code>tasks.md</code></td>
+<td data-label="Kết luận" style="text-align: left;">✅</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Khớp Feature Specs; Bugfix có <code>bugfix.md</code> (Problem → Root Cause → Fixes)</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.3, 12-D.10</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">PBT/Correctness khả dụng mọi nơi</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Bảng tính năng ghi <strong>IDE only</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">11-E.6, 12-D.10</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-4-chuong-4-hooks">9.2.4 Chương 4 — Hooks</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Tên sự kiện <code>agentSpawn</code>, <code>agentStop</code>, <code>promptSubmit</code>, <code>preToolUse</code>, <code>postToolUse</code>, <code>fileCreated</code>, <code>fileEdited</code>, <code>fileDeleted</code>, <code>userTriggered</code> + key <code>when.type</code>, <code>toolTypes</code></td>
+<td data-label="Kết luận" style="text-align: left;">⚠️ → ❌ nếu dùng cho file v1</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đây là <strong>schema legacy</strong> (<code>.kiro.hook</code>). Hook v1 dùng chuỗi <strong><code>SessionStart</code>, <code>Stop</code>, <code>UserPromptSubmit</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>PostFileCreate</code>, <code>PostFileSave</code>, <code>PostFileDelete</code>, <code>PreTaskExec</code>, <code>PostTaskExec</code></strong> (+ CLI V3: <code>SubagentStop</code>, <code>SessionEnd</code>, <code>Manual</code>). Panel Agent Hooks có <strong>badge nâng cấp</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.4 (bảng ánh xạ), 12-D.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">File hook đặt tên <code>.hook.json</code></td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Docs v1 minh hoạ <strong><code>.kiro/hooks/&lt;tên&gt;.json</code></strong>; khuôn <code>.hook.json</code> vẫn hay gặp trong mẫu cũ → <strong>mở panel để chắc chắn Kiro đọc thấy</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.4, 12-D.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Hook <code>PostToolUse</code> chặn được hành động”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>Chỉ <code>PreToolUse</code>, <code>UserPromptSubmit</code>, <code>PreTaskExec</code> chặn bằng exit code 2</strong>; hook <code>Post*</code> chạy <strong>sau</strong> khi việc đã xảy ra → chỉ log/cảnh báo</td>
+<td data-label="Đã sửa tại" style="text-align: left;">11-E.8, 12-D.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Bốn tên trigger chưa xác minh” (bản nháp trước của sổ tay)</td>
+<td data-label="Kết luận" style="text-align: left;">✅ đã xác minh</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang <code>/docs/hooks/types.md</code> liệt kê đủ; <code>userTriggered</code> <strong>không có</strong> đương lượng v1, thay bằng <strong><code>Manual</code></strong> (chỉ CLI V3)</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Hook global và workspace xung đột nhau</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>Chạy song song</strong>, không triệt tiêu</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-5-chuong-5-custom-agents-sub-agents">9.2.5 Chương 5 — Custom agents / sub-agents</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;"><code>toolsSettings</code>, <code>allowedTools</code>, <code>toolAliases</code>, <code>keyboardShortcut</code></td>
+<td data-label="Kết luận" style="text-align: left;">⚠️ legacy</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Field hiện hành: <code>tools/excludedTools/permissions/resources/mcpServers/includeMcpJson/includePowers/model/hooks/welcomeMessage</code>; CLI 2.x có <strong><code>/upgrade-agent</code></strong> (tạo <code>&lt;file&gt;.json.bak</code>) và <code>/upgrade-agent diagnostics</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.3</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;"><code>model: claude-sonnet-4</code> trong ví dụ</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Ví dụ chính thức hiện dùng <strong><code>claude-sonnet-4.6</code></strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.7, 12-E</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Không tồn tại slash command cho từng agent” (lỗi của <strong>chính bản nháp sổ tay</strong>)</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang slash-commands (IDE): <strong>custom agent có icon 🤖 và tự thành <code>/command</code></strong> — filename minus extension</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.5 (đã sửa)</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Sub-agent dùng chung lịch sử với phiên”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>Isolated</strong>: history, context window, <strong>Spec state</strong>, <strong>hook trigger</strong> — riêng; shared: steering/MCP/file access/permissions config</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.4, 11-D.3</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Hook trong <code>~/.kiro/agents/</code> bắt được việc của sub-agent”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Vì hook trigger bị <strong>isolate</strong> → phải dùng <strong>hook workspace</strong> với trigger <strong><code>SubagentStop</code></strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.4, Ch.5.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Khai <code>tools</code> là an toàn”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><code>tools</code> chỉ <strong>chọn họ tool</strong>; <strong>permission rule mới là chốt chặn</strong> và <strong>rule chặt hơn thắng</strong>; ⚠️ <code>allow</code> trong file agent <strong>chỉ hiệu lực khi agent là cấp cao nhất</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.5.3, 12-D.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Viết <code>fs_read</code> vào <code>tools</code>”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Hai <strong>namespace khác nhau</strong>: selector <code>read,write,shell,web,subagent,@builtin,@mcp,@server,*</code> ≠ capability <code>fs_read,fs_write,shell,web_fetch,web_search,mcp,subagent,skill,power,context,diagnostics,sandbox_network</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">12-D.4</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-6-chuong-6-mcp">9.2.6 Chương 6 — MCP</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Sửa <code>mcp.json</code> phải khởi động lại”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Kiro <strong>hot-reload khi lưu</strong> và so khớp theo thứ tự độc lập</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.2</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Cấu hình <code>oauth</code> dùng được ở Web”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Web/Mobile <strong>bỏ qua khối <code>oauth</code></strong> — chỉ nhận header/secret hoặc Power</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“<code>timeout</code> và <code>timeoutMs</code> như nhau”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>Chỉ CLI</strong> có hai khoá này; khi có cả hai thì <strong><code>timeout</code> thắng</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“<code>clientSecret</code> khai ở đâu cũng được”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">IDE chỉ nhận <strong>public client + PKCE</strong>; <code>clientSecret</code> là <strong>CLI-only</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Đường dẫn callback OAuth cố định</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><strong>Phụ thuộc phiên bản</strong>: <code>/kiro-mcp/oauth/callback</code> ở IDE 1.4.215–1.5.37 và CLI 3.5.0–3.6.0; sửa ở <strong>IDE 1.5.44 / CLI 3.6.1</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.5, Ch.6.8</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Thêm MCP qua link là xong”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Có hộp thoại xác nhận + <strong>Review Full Config</strong>; từ <strong>IDE ≥ 1.5.49</strong> siết thêm bước soi cấu hình</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.6.9</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-7-chuong-7-lam-viec-hang-ngay">9.2.7 Chương 7 — Làm việc hằng ngày</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Bảng context provider ghi <code>#File</code>, <code>#Codebase</code>, <code>#Terminal</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Danh sách chính thức <strong>chữ thường</strong>: <code>#codebase #file #folder #git diff #terminal #problems #url #code #repository #current #steering: #docs: #spec: #mcp:</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.7.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Xếp <code>/slash-command</code> vào bảng <code>#</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌ nhầm loại</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;"><code>#</code> = thêm bối cảnh; <code>/</code> = gọi chỉ dẫn — tách bảng</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.7.3–7.4</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Autopilot (mặc định)”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️ chưa kiểm chứng</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang permission modes <strong>đổi tên</strong> Autopilot → <strong>Accept file changes</strong> (từ IDE 1.4.154) nhưng <strong>không nói mode nào là mặc định</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">12-D.1</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Chuyển agent thì mất hội thoại”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Chuyển agent <strong>giữ lịch sử</strong>, đổi prompt/tools, giữ user+workspace permissions; <strong>không đổi được khi agent đang chạy</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.7.1</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Mobile có menu <code>#</code></td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Mobile <strong>không có</strong> <code>#</code> menu</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.7.5</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Kiro hỗ trợ đa ngôn ngữ ⇒ có tiếng Việt”</td>
+<td data-label="Kết luận" style="text-align: left;">🇻🇳 ❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Danh sách ngôn ngữ được nêu <strong>không có tiếng Việt</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.7.6</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="9-2-8-chuong-8-quy-trinh-to">9.2.8 Chương 8 — Quy trình tổ</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phát biểu trong tài liệu gốc</th>
+<th style="text-align: left;">Kết luận</th>
+<th style="text-align: left;">Bằng chứng / nội dung hiện hành</th>
+<th style="text-align: left;">Đã sửa tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Vai trò “subagents”</td>
+<td data-label="Kết luận" style="text-align: left;">⚠️</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đổi tên tài liệu: trang hiện hành là <strong>custom agents / sub-agents</strong>; sổ tay dịch sang vai trò trường học ở 8.11</td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.8.1</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Sơ đồ ASCII ghi trigger <code>.hook.json</code>, <code>PreToolUse(write)</code>, “Run all Tasks (Autopilot)”</td>
+<td data-label="Kết luận" style="text-align: left;">❌ nhiều điểm</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Đã chuẩn hoá: <code>.json</code>, <code>PreToolUse (write)</code>, <code>PostTaskExec</code>, <code>"Run all Tasks" (Accept file changes)</code>, thêm <code>permissions.yaml</code>, <code>skills/</code></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.8.5, 8.8</td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">Coi “credit pooling” như một <strong>tên gói</strong></td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Là <strong>cơ chế</strong>, <strong>không đổi tên gói</strong>; và trái với bản nháp trước của sổ tay: docs hiện hành nói <strong>hồ sơ mới tạo đã bật pooling sẵn</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.8.9, 12-B, <strong>10.4</strong></td>
+</tr>
+<tr>
+<td data-label="Phát biểu trong tài liệu gốc" style="text-align: left;">“Cảnh báo 80/100% giúp quản lý cả tổ”</td>
+<td data-label="Kết luận" style="text-align: left;">❌</td>
+<td data-label="Bằng chứng / nội dung hiện hành" style="text-align: left;">Trang notifications ghi <strong>chỉ áp dụng gói cá nhân</strong>; mặc định <strong>TẮT</strong></td>
+<td data-label="Đã sửa tại" style="text-align: left;">Ch.8.10, 12-B</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="9-3-nhung-gi-so-tay-nay-chua-kiem-chung-duoc-doc-truoc-khi-trich-vao-h">9.3 Những gì sổ tay này <strong>CHƯA</strong> kiểm chứng được — đọc trước khi trích vào hồ sơ</h2>
+<p>Danh sách dưới đây là <strong>giới hạn thật</strong> của quá trình biên soạn: tôi đọc tài liệu công khai, <strong>không</strong> dùng thử bản Enterprise, <strong>không</strong> có tài khoản trả phí để xem hành vi thật.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Chủ đề</th>
+<th style="text-align: left;">Mức đã làm</th>
+<th style="text-align: left;">Mức chưa làm được</th>
+<th style="text-align: left;">Cách dùng an toàn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Kiro Crew</strong> (memory, cron, knowledge, snapshot, apps)</td>
+<td data-label="Mức đã làm" style="text-align: left;">Đọc trang tổng quan + capabilities</td>
+<td data-label="Mức chưa làm được" style="text-align: left;">Không chạy thật → <strong>không rõ</strong> hành vi khi mất điện/ngắt mạng, dung lượng, cơ chế đồng bộ</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Mô tả Crew như <strong>“đang tìm hiểu”</strong>, đừng đưa vào phương án kỹ thuật đã duyệt</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Kiro reviewer</strong> (tự review MR)</td>
+<td data-label="Mức đã làm" style="text-align: left;">Chỉ thấy ở <strong>changelog</strong>, trạng thái <strong>Preview</strong></td>
+<td data-label="Mức chưa làm được" style="text-align: left;">Không có trang hướng dẫn chi tiết đã đối chiếu → <strong>tiêu chí review, khả năng tắt/bật chưa rõ</strong></td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Ghi “Preview — cần thử nghiệm” trong mọi tờ trình</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Memory / memory sync</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Có trang <code>/docs/memory.md</code> + changelog nói “memory sync”</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Cơ chế lưu/xoá, phạm vi đồng bộ, cách ẩn một memo</strong> chưa đọc kỹ</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Với dữ liệu học sinh: <strong>coi memory là rủi ro</strong>, dùng steering do bạn kiểm soát</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Declarative workflow</strong> (<code>.kiro/workflows/*.json</code>)</td>
+<td data-label="Mức đã làm" style="text-align: left;">Biết trigger <code>/workflow-run</code>, yêu cầu <strong>IDE ≥ 1.3</strong></td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Schema của file recipe</strong> (các bước, biến, rẽ nhánh) chưa đối chiếu từng trường</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Đừng cam kết “chạy tự động toàn phần” khi chưa có file mẫu chạy được</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Workspace trust</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Biết có hộp thoại tin cậy và ảnh hưởng MCP/hooks</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Câu chữ hiển thị</strong>, hành vi khi từ chối, khả năng đổi lại</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Hướng dẫn bằng <strong>ảnh chụp thật</strong> hoặc mô tả “có hộp thoại xác nhận”</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong><code>.hook.json</code> có được đọc không</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Docs v1 minh hoạ <code>.json</code></td>
+<td data-label="Mức chưa làm được" style="text-align: left;">Không thử nghiệm trên máy → <strong>không khẳng định</strong> Kiro bỏ qua khuôn cũ</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Sau khi tạo hook, <strong>mở panel Agent Hooks xác nhận nó hiện trong danh sách</strong></td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Engine glob/regex của matcher</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Biết matcher tồn tại, subject khác nhau theo trigger</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Không công bố engine</strong> → cú pháp nâng cao có thể khác</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Kiểm thử 1 ca khớp + 1 ca <strong>không</strong> khớp trước khi tin</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Quy đổi credit ↔︎ token</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Có hệ số theo model và ngưỡng 2 bậc</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Không có bảng quy đổi</strong> nào</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Dự toán từ <strong>tuần chạy thử</strong>, không từ công thức</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Thanh toán từ Việt Nam</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Thấy danh sách quốc gia <strong>không</strong> có Việt Nam</td>
+<td data-label="Mức chưa làm được" style="text-align: left;">Không thử giao dịch thật</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Kiểm tra lại <strong>tại thời điểm mua</strong>; chuẩn bị phương án tổ chức mua hộ</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Tích hợp LMS/Moodle/Google Classroom</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Không tìm thấy tài liệu chính thức</td>
+<td data-label="Mức chưa làm được" style="text-align: left;">—</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Chỉ nói tới MCP <strong>tự cấu hình</strong>, ghi rõ “không có connector chính thức”</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>BYOK (tuỳ chọn API key riêng)</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Trang models có cụm <em>“API-key sessions”</em></td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Không có trang riêng</strong> đối chiếu cơ chế, giá, giới hạn</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">❌ Đừng viết “Kiro hỗ trợ BYOK” trong hồ sơ</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Mode mặc định khi mở chat mới</strong></td>
+<td data-label="Mức đã làm" style="text-align: left;">Trang permission modes mô tả 3 mode</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Không nêu mode nào mặc định</strong></td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Đừng cam kết “mặc định là Autopilot/Supervised”</td>
+</tr>
+<tr>
+<td data-label="Chủ đề" style="text-align: left;"><strong>Ảnh minh hoạ trong tài liệu gốc</strong> (<code>anh/image1..6.png</code>)</td>
+<td data-label="Mức đã làm" style="text-align: left;">Giữ nguyên, có ghi chú</td>
+<td data-label="Mức chưa làm được" style="text-align: left;"><strong>Không kiểm chứng</strong> được giao diện trong ảnh còn khớp phiên bản hiện hành không</td>
+<td data-label="Cách dùng an toàn" style="text-align: left;">Khi in, coi ảnh là <strong>minh hoạ tham khảo</strong>; chụp lại ảnh bản đang dùng nếu làm hồ sơ chính thức</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="9-4-trang-da-chuyen-vi-tri-bang-chung-cho-nguyen-tac-9-1-2">9.4 Trang đã chuyển vị trí (bằng chứng cho nguyên tắc 9.1.2)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">URL tài liệu gốc dẫn</th>
+<th style="text-align: left;">HTTP</th>
+<th style="text-align: left;">Nội dung thật</th>
+<th style="text-align: left;">Trang hiện hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="URL tài liệu gốc dẫn" style="text-align: left;"><code>/docs/chat/autopilot/</code></td>
+<td data-label="HTTP" style="text-align: left;">200</td>
+<td data-label="Nội dung thật" style="text-align: left;"><code># Moved</code></td>
+<td data-label="Trang hiện hành" style="text-align: left;"><code>/docs/ide/chat/autopilot.md</code></td>
+</tr>
+<tr>
+<td data-label="URL tài liệu gốc dẫn" style="text-align: left;"><code>/docs/chat/subagents/</code></td>
+<td data-label="HTTP" style="text-align: left;">200</td>
+<td data-label="Nội dung thật" style="text-align: left;"><code># Moved</code></td>
+<td data-label="Trang hiện hành" style="text-align: left;"><code>/docs/custom-agents/subagents.md</code></td>
+</tr>
+<tr>
+<td data-label="URL tài liệu gốc dẫn" style="text-align: left;"><code>/docs/chat/vibe/</code></td>
+<td data-label="HTTP" style="text-align: left;">200</td>
+<td data-label="Nội dung thật" style="text-align: left;"><code># Moved</code></td>
+<td data-label="Trang hiện hành" style="text-align: left;"><code>/docs/ide/setup.md</code></td>
+</tr>
+<tr>
+<td data-label="URL tài liệu gốc dẫn" style="text-align: left;"><code>/docs/specs/quick-plan/</code></td>
+<td data-label="HTTP" style="text-align: left;">200</td>
+<td data-label="Nội dung thật" style="text-align: left;"><code># Moved</code></td>
+<td data-label="Trang hiện hành" style="text-align: left;"><code>/docs/specs/quick-spec.md</code></td>
+</tr>
+<tr>
+<td data-label="URL tài liệu gốc dẫn" style="text-align: left;"><code>/docs/hooks/types/</code>, <code>/docs/steering/</code>, <code>/docs/specs/</code>, <code>/docs/mcp/configuration</code>, <code>/docs/getting-started/first-project</code>, <code>/docs/</code>, <code>/docs/enterprise/</code>, <code>/docs/faq/</code></td>
+<td data-label="HTTP" style="text-align: left;">200</td>
+<td data-label="Nội dung thật" style="text-align: left;"><strong>Còn hiệu lực</strong></td>
+<td data-label="Trang hiện hành" style="text-align: left;">giữ nguyên</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 <strong>Bài học sư phạm:</strong> khi một đồng nghiệp đưa link tài liệu “của hãng”, hãy hỏi <strong>trang đó nói gì</strong>, không phải <strong>link có mở được không</strong>. Với Kiro, cách nhanh nhất là mở <code>https://kiro.dev/llms.txt</code> rồi tìm <code>.md</code> — đường dẫn trong chỉ mục là đường dẫn hiện hành.</p>
+<hr/>
+</section><section class="sec"><h2 id="9-5-bang-so-lieu-cong-bo-gom-tu-cac-chuong-kem-ngay-07-12-2026">9.5 Bảng số liệu công bố (gom từ các chương) — kèm ngày 07-12-2026</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Đại lượng</th>
+<th style="text-align: left;">Giá trị</th>
+<th style="text-align: left;">Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Resource của 1 custom agent</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≤ 32 file · ≤ 100.000 ký tự tổng · ≤ 50.000 ký tự/file · ≤ 1 MiB</strong></td>
+<td data-label="Nguồn" style="text-align: left;">custom-agents</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Tên tool MCP</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≤ 64 ký tự</strong>, khớp <code>^[a-zA-Z][a-zA-Z0-9_]*$</code>, description <strong>không rỗng</strong></td>
+<td data-label="Nguồn" style="text-align: left;">mcp/configuration</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Description tool MCP dài</td>
+<td data-label="Giá trị" style="text-align: left;">Cảnh báo khi <strong>&gt; 10.000 ký tự</strong></td>
+<td data-label="Nguồn" style="text-align: left;">mcp/configuration</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Timeout mặc định MCP</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>60.000 ms</strong> bắt tay · <strong>120.000 ms</strong> cho request</td>
+<td data-label="Nguồn" style="text-align: left;">mcp/configuration</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Skill <code>name</code></td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≤ 64 ký tự</strong>, khớp tên thư mục, chữ thường + số + gạch nối</td>
+<td data-label="Nguồn" style="text-align: left;">skills</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Skill <code>description</code></td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≤ 1.024 ký tự</strong></td>
+<td data-label="Nguồn" style="text-align: left;">skills</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Nạp toàn văn skill lớn</td>
+<td data-label="Giá trị" style="text-align: left;">IDE <strong>≥ 1.4.178</strong>: skill <strong>≥ 30.000 ký tự</strong> nạp đủ khi còn chỗ</td>
+<td data-label="Nguồn" style="text-align: left;">skills</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Skill từ MCP server</td>
+<td data-label="Giá trị" style="text-align: left;">CLI <strong>≥ 3.7</strong></td>
+<td data-label="Nguồn" style="text-align: left;">skills</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;"><code>.agents/skills/</code></td>
+<td data-label="Giá trị" style="text-align: left;">CLI <strong>≥ 3.7.1</strong></td>
+<td data-label="Nguồn" style="text-align: left;">skills</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Import GitLab skill / cài power từ GitLab</td>
+<td data-label="Giá trị" style="text-align: left;">IDE <strong>≥ 1.4.236</strong></td>
+<td data-label="Nguồn" style="text-align: left;">skills · powers/installation</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Metadata power hiển thị trong panel</td>
+<td data-label="Giá trị" style="text-align: left;">IDE <strong>≥ 1.4.26</strong></td>
+<td data-label="Nguồn" style="text-align: left;">powers/installation</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Power đã cài từ CLI hiện trong IDE</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≥ 1.4.26</strong></td>
+<td data-label="Nguồn" style="text-align: left;">powers/installation</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Power cloud-synced hiện trong IDE</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≥ 1.0.437</strong></td>
+<td data-label="Nguồn" style="text-align: left;">powers</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;"><code>managed-settings.json</code> áp dụng</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>IDE ≥ 1.2 · CLI ≥ 2.25.0</strong></td>
+<td data-label="Nguồn" style="text-align: left;">enterprise/settings</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Workflows chạy từ chat</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>IDE ≥ 1.3</strong></td>
+<td data-label="Nguồn" style="text-align: left;">workflows</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">PermissionRequest</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>IDE ≥ 1.4.236 · CLI ≥ 3.4.0</strong></td>
+<td data-label="Nguồn" style="text-align: left;">hooks</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">PreCompact / PostCompact</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>IDE ≥ 1.4.121 · CLI ≥ 3.1.0</strong></td>
+<td data-label="Nguồn" style="text-align: left;">hooks</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Review loop <code>trigger</code></td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≥ 4 ký tự</strong>, <code>max_iterations</code> <strong>1–10</strong></td>
+<td data-label="Nguồn" style="text-align: left;">custom-agents</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Credit tối thiểu 1 request</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>0,01</strong> (metering 2 chữ số)</td>
+<td data-label="Nguồn" style="text-align: left;">billing</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Add-on credit</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>$0,04/credit</strong>, cụm <strong>$5–$100</strong>, hạn <strong>12 tháng</strong></td>
+<td data-label="Nguồn" style="text-align: left;">add-on-credits</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Trial credits</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>500</strong>, hạn <strong>12 tháng</strong>, dùng <strong>sau</strong> credit theo gói</td>
+<td data-label="Nguồn" style="text-align: left;">billing</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Ngưỡng cảnh báo usage</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>80% và 100%</strong> (email, gói cá nhân, mặc định tắt)</td>
+<td data-label="Nguồn" style="text-align: left;">proactive-usage</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Đồng bộ user/group ⚠️</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>Theo chú thích ảnh</strong> trên trang docs: user và group “sync in chunks of 100” (mặc định 500 user/500 group). Đây là <strong>alt text</strong>, không phải câu trong thân trang → độ tin thấp hơn một bậc</td>
+<td data-label="Nguồn" style="text-align: left;">enterprise/credit-pooling</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Thời gian lưu prompt log</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>3 tháng</strong>, admin-only, <strong>không</strong> lưu khi chưa bật</td>
+<td data-label="Nguồn" style="text-align: left;">enterprise/settings</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Additional steering (Crew)</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>≤ 16 thư mục</strong> mỗi chỗ gắn</td>
+<td data-label="Nguồn" style="text-align: left;">crew/capabilities</td>
+</tr>
+<tr>
+<td data-label="Đại lượng" style="text-align: left;">Phiên bản đang chạy</td>
+<td data-label="Giá trị" style="text-align: left;"><strong>IDE 1.6.42 · Extensions 1.6.42 (04-12) · CLI 3.8.1 (01-12)</strong></td>
+<td data-label="Nguồn" style="text-align: left;">changelog</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ <strong>Mọi con số trên đều có thể đổi.</strong> Khi trích vào tờ trình, chép cả <strong>tên trang + ngày</strong>. Xem Chương 10 để biết trang nào vừa đổi.</p>
+<hr/>
+</section><section class="sec"><h2 id="9-6-nguon-da-dung-chuan-tasl-title-author-source-license">9.6 Nguồn đã dùng (chuẩn TASL — Title · Author · Source · License)</h2>
+<div class="table-scroll"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+<col style="width: 16%"/>
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Author</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">License/Ghi chú</th>
+<th style="text-align: left;">Ngày đọc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="#" style="text-align: left;">1</td>
+<td data-label="Title" style="text-align: left;">Kiro Documentation (llms.txt index)</td>
+<td data-label="Author" style="text-align: left;">AWS / Kiro team</td>
+<td data-label="Source" style="text-align: left;"><code>https://kiro.dev/llms.txt</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">Tài liệu công khai, có điều khoản riêng của kiro.dev</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12-2026</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">2</td>
+<td data-label="Title" style="text-align: left;">How Kiro works</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/how-kiro-works.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">3</td>
+<td data-label="Title" style="text-align: left;">Steering</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/steering.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">4</td>
+<td data-label="Title" style="text-align: left;">Specs · Feature Specs · Bugfix Specs · Quick Spec · Plan mode</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/specs*.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">5</td>
+<td data-label="Title" style="text-align: left;">Hooks · Hook types · Hook examples</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/hooks*.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">6</td>
+<td data-label="Title" style="text-align: left;">Custom Agents · Sub-agents · Configuration reference</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/custom-agents*.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">7</td>
+<td data-label="Title" style="text-align: left;">MCP (configuration · usage · security · registry · tool search)</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/mcp*.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">8</td>
+<td data-label="Title" style="text-align: left;">Permission modes</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/ide/chat/autopilot.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">9</td>
+<td data-label="Title" style="text-align: left;">Permissions · checkpoints · compaction · workflows · models · skills · powers</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/&lt;tên&gt;.md</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">10</td>
+<td data-label="Title" style="text-align: left;">Enterprise: settings · credit-pooling (+ manage-seats, manage-usage-limits, monitor-usage, add-credits) · monitor-and-track · deployment-options · subscribe · governance · enterprise-management</td>
+<td data-label="Author" style="text-align: left;">Kiro/AWS</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/enterprise/*</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">11</td>
+<td data-label="Title" style="text-align: left;">Billing · add-on credits · proactive usage notifications</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>kiro.dev/docs/billing*</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">12</td>
+<td data-label="Title" style="text-align: left;">Pricing</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>https://kiro.dev/pricing</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">Trang sửa đổi <strong>04-12-2026</strong></td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">13</td>
+<td data-label="Title" style="text-align: left;">Changelog</td>
+<td data-label="Author" style="text-align: left;">Kiro</td>
+<td data-label="Source" style="text-align: left;"><code>https://kiro.dev/changelog</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">—</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">14</td>
+<td data-label="Title" style="text-align: left;">Agent Skills specification</td>
+<td data-label="Author" style="text-align: left;">agentskills.io cộng đồng</td>
+<td data-label="Source" style="text-align: left;"><code>https://agentskills.io/specification</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">Chuẩn mở</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">15</td>
+<td data-label="Title" style="text-align: left;">Agent Plugins specification</td>
+<td data-label="Author" style="text-align: left;">maintainers Amazon/Cursor/Microsoft/OpenAI/Vercel</td>
+<td data-label="Source" style="text-align: left;"><code>https://agent-plugins.org/</code></td>
+<td data-label="License/Ghi chú" style="text-align: left;">Chuẩn mở</td>
+<td data-label="Ngày đọc" style="text-align: left;">07-12</td>
+</tr>
+<tr>
+<td data-label="#" style="text-align: left;">16</td>
+<td data-label="Title" style="text-align: left;">Văn bản pháp lý giáo dục VN (TT 32/2018, 22/2021, 27/2020, 18/2026, 02/2025; CV 5512, 3175, 3456, 6206; QĐ 2422; Luật 91/2025/QH15)</td>
+<td data-label="Author" style="text-align: left;">BGDĐT</td>
+<td data-label="Source" style="text-align: left;">Thư mục <code>01_Phap_Ly_Chuan_Bo_GDDT/</code> của dự án</td>
+<td data-label="License/Ghi chú" style="text-align: left;"><strong>Đối chiếu số hiệu theo thư mục gốc — không tự thêm số mới</strong></td>
+<td data-label="Ngày đọc" style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>📌 <strong>Tính minh bạch về AI tạo sinh</strong> (theo AGENTS.md): Chương 11–12 và các bảng đối chiếu do <strong>Thư ký số soạn</strong> từ nguồn trên, giáo viên là người <strong>duyệt và ký</strong> trước khi dùng trong hồ sơ.</p>
+<hr/>
+</section><section class="sec"><h2 id="9-7-quy-trinh-tai-kiem-chung-trong-15-phut-lam-moi-hoc-ky">9.7 Quy trình tái kiểm chứng trong ~15 phút (làm mỗi học kỳ)</h2>
+<ol type="1">
+<li>Mở <code>https://kiro.dev/llms.txt</code> → tìm các trang: <code>custom-agents</code>, <code>hooks/types</code>, <code>mcp/configuration</code>, <code>models</code>, <code>skills</code>, <code>powers</code>, <code>billing</code>, <code>enterprise/credit-pooling</code>.</li>
+<li>Với mỗi trang, tìm dòng <strong>“Was this page helpful?”</strong> / ngày sửa và <strong>Ctrl+F</strong> các chuỗi mà sổ tay nêu nguyên văn: <code>SessionStart</code>, <code>Accept file changes</code>, <code>Review Full Config</code>, <code>SubagentStop</code>, <code>0.01 credit</code>, <code>16</code>, <code>30,000</code>.</li>
+<li>Mở <code>https://kiro.dev/changelog</code> → kiểm tra phiên bản IDE/CLI hiện hành và <strong>tính năng mới</strong> so với Chương 1.6.</li>
+<li>Mở <code>https://kiro.dev/pricing</code> → đối chiếu <strong>giá/credit</strong> với Chương 1.4 (bảng này đổi thường xuyên nhất).</li>
+<li>Ghi vào đầu Chương 9: **“Kiểm lại ngày <strong><em>, người kiểm tra </em></strong>, chênh lệch: ___“**.</li>
+<li>Nếu có chênh lệch: <strong>sửa ngay file markdown nguồn</strong> rồi chạy lại script xuất DOCX (xem Chương cuối) — đừng sửa tay trên bản Word đã in.</li>
+</ol>
+</section><section class="sec"><h2 id="9-8-bon-gioi-han-co-huu-cua-so-tay-nay">9.8 Bốn giới hạn cố hữu của sổ tay này</h2>
+<ol type="1">
+<li><strong>Là bản chụp tại một thời điểm.</strong> Kiro phát hành rất nhanh (IDE/CLI cách vài ngày); sổ tay mô tả <strong>trạng thái 07-12-2026</strong>, không phải “luật vĩnh viễn”.</li>
+<li><strong>Không có trải nghiệm bản Enterprise.</strong> Các mục quản trị (Controls, KGL, CMK, MCP registry) được viết từ <strong>tài liệu admin</strong>, chưa qua triển khai thật ở trường.</li>
+<li><strong>Ảnh minh họa lấy từ tài liệu gốc</strong> — giao diện có thể đã đổi theo phiên bản.</li>
+<li><strong>Không phải tư vấn pháp lý hay hợp đồng.</strong> Mọi nhận định về dữ liệu học sinh, license, bồi thường đầu ra chỉ là <strong>cảnh báo để hỏi đúng người</strong>: hiệu trưởng, tổ trưởng chuyên môn, phòng CNTT của Sở.</li>
+</ol>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-8.html"><small>← Trang trước · Chương 8</small>Chương 8 — Quy trình tổ &amp; adoption</a><a class="next" href="chuong-10.html"><small>Chương 10 · Trang tiếp →</small>Chương 10 — Quản trị doanh nghiệp</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Kiro</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Kiro, AWS và tên các mô hình, dịch vụ bên thứ ba là nhãn hiệu của chủ sở hữu tương ứng; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-quick/">Sổ tay Amazon Quick</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
