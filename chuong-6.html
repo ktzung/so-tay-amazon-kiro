@@ -263,7 +263,7 @@
 </tbody>
 </table></div>
 <p>🧪 <strong>Mẹo nghiệm thu timeout</strong>: đặt <code>"timeoutMs": 1</code> trên một server local chậm trong phiên V3 → <code>/mcp</code> sẽ cho thấy server không khởi động kịp.</p>
-<p>❌ <strong>Cấu hình mẫu trong tài liệu gốc dùng <code>timeout</code> cho IDE</strong> — IDE không có tài liệu nào hứa trường này; chỉ CLI. Đừng ghi <code>timeout</code> rồi báo “Kiro làm ngơ”.</p>
+<p>❌ <strong>Cấu hình mẫu trong tài liệu gốc dùng <code>timeout</code> cho IDE</strong> — không tài liệu nào của IDE cam kết trường này; nó chỉ có trên CLI. Đừng ghi <code>timeout</code> rồi báo “Kiro làm ngơ”.</p>
 </section><section class="sec"><h2 id="6-4-server-remote-http-sse-schema-va-oauth">6.4 Server remote (HTTP/SSE) — schema và OAuth</h2>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>{
   "mcpServers": {
@@ -327,7 +327,7 @@
 </table></div>
 <p>✅ Server remote chạy trên <strong>hạ tầng của provider</strong>, Kiro nối qua network; server stdio chạy <strong>ngay trên máy bạn</strong> như một tiến trình riêng.</p>
 </section><section class="sec"><h2 id="6-5-oauth-mac-dinh-la-dcr-chi-cau-hinh-khi-server-kho-tinh">6.5 OAuth: mặc định là DCR, chỉ cấu hình khi server khó tính</h2>
-<p>✅ Most servers dùng <strong>Dynamic Client Registration (DCR)</strong> và <strong>không cần cấu hình gì thêm</strong> — cứ connect, Kiro mở trang authorize.</p>
+<p>✅ Hầu hết server dùng <strong>Dynamic Client Registration (DCR)</strong> và <strong>không cần cấu hình gì thêm</strong> — cứ connect, Kiro mở trang authorize.</p>
 <p>Khi nào phải tự khai: server <strong>không hỗ trợ DCR</strong> (tài liệu nêu tên <strong>Figma, Slack, GitHub</strong>) hoặc bạn muốn dùng app đã đăng ký sẵn. Cách hoạt động:</p>
 <div class="table-scroll"><table>
 <colgroup>
@@ -355,14 +355,14 @@
 </tr>
 <tr>
 <td data-label="Cấu hình" style="text-align: left;">Chỉ có <code>clientMetadataUrl</code></td>
-<td data-label="Kiro làm gì" style="text-align: left;">Bỏ DCR, trình bày URL metadata document làm danh tính client</td>
+<td data-label="Kiro làm gì" style="text-align: left;">Bỏ DCR, dùng URL metadata document làm danh tính client</td>
 </tr>
 </tbody>
 </table></div>
 <p>⚠️ <strong>Hai bẫy thực chiến:</strong></p>
 <ol type="1">
 <li><strong>IDE chỉ dùng public client.</strong> “The IDE supports public OAuth clients only (PKCE without a client secret)”. Server như <strong>Figma bắt buộc confidential client</strong> → <strong>không chạy được từ IDE</strong> với cấu hình này, cần CLI.</li>
-<li><strong>Issuer phải khớp tuyệt đối (RFC 8414).</strong> Kiro so URL trong <code>authorization_servers[0]</code> của protected-resource metadata với field <code>issuer</code> của authorization-server metadata — <strong>khớp từng ký tự</strong>: scheme, host, port, path, <strong>kể cả dấu <code>/</code> cuối</strong>. <code>https://auth.example.com</code> ≠ <code>https://auth.example.com/</code>. Kiro <strong>không chuẩn hoá</strong> và <strong>không nên thêm bypass phía client</strong> — hãy sửa metadata gốc.</li>
+<li><strong>Issuer phải khớp tuyệt đối (RFC 8414).</strong> Kiro so URL trong <code>authorization_servers[0]</code> của protected-resource metadata với field <code>issuer</code> của authorization-server metadata — <strong>khớp từng ký tự</strong>: scheme, host, port, path, <strong>kể cả dấu <code>/</code> cuối</strong>. <code>https://auth.example.com</code> ≠ <code>https://auth.example.com/</code>. Kiro <strong>không chuẩn hoá</strong> URL, nên bạn <strong>đừng thêm bypass phía client</strong> — hãy sửa metadata gốc.</li>
 </ol>
 <h3 id="redirect-uri-4-dinh-dang-host-va-scheme-bi-khoa">redirect URI — 4 định dạng, host và scheme bị khoá</h3>
 <div class="table-scroll"><table>
@@ -401,8 +401,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>❌ Giá trị phải <code>http</code> (callback phục vụ bởi loopback server cục bộ) và host phải là <code>127.0.0.1</code> hoặc <code>localhost</code>. Port phải có và trong <strong>1–65535</strong>; không được kèm query string hay fragment. Giá trị Kiro không phục vụ được báo <strong>lỗi cấu hình trên server</strong>, không bị im lặng bỏ qua.</p>
-<p>📌 <strong>Đổi path theo phiên bản</strong>: IDE <strong>1.4.215–1.5.37</strong> và CLI <strong>3.5.0–3.6.0</strong> dùng <code>/kiro-mcp/oauth/callback</code> khi Kiro tự sign-in. Provider chỉ chấp nhận <code>/oauth/callback</code> → nâng lên <strong>IDE ≥ 1.5.44</strong> hoặc <strong>CLI ≥ 3.6.1</strong>. <code>localhost</code> và <code>127.0.0.1</code> <strong>không tương hỗ</strong> với đa số auth server — đăng ký đúng chuỗi bạn sẽ dùng.</p>
+<p>❌ Giá trị phải dùng <code>http</code> (callback do loopback server cục bộ phục vụ) và host phải là <code>127.0.0.1</code> hoặc <code>localhost</code>. Port phải có và trong <strong>1–65535</strong>; không được kèm query string hay fragment. Giá trị nào Kiro không phục vụ được sẽ báo <strong>lỗi cấu hình trên server</strong>, chứ không bị im lặng bỏ qua.</p>
+<p>📌 <strong>Đổi path theo phiên bản</strong>: IDE <strong>1.4.215–1.5.37</strong> và CLI <strong>3.5.0–3.6.0</strong> dùng <code>/kiro-mcp/oauth/callback</code> khi Kiro tự sign-in. Nếu provider chỉ chấp nhận <code>/oauth/callback</code> → nâng lên <strong>IDE ≥ 1.5.44</strong> hoặc <strong>CLI ≥ 3.6.1</strong>. <code>localhost</code> và <code>127.0.0.1</code> <strong>không thay thế được cho nhau</strong> ở đa số auth server — đăng ký đúng chuỗi bạn sẽ dùng.</p>
 <h3 id="scopes-dat-o-dau-khi-co-hai-cho">Scopes đặt ở đâu khi có hai chỗ</h3>
 <p>✅ Được phép đặt cả <code>oauthScopes</code> top-level lẫn <code>oauth.oauthScopes</code> — <strong>ai thắng phụ thuộc client</strong>:</p>
 <div class="table-scroll"><table>
@@ -412,25 +412,25 @@
 </colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">Môi trường</th>
+<th style="text-align: left;">Bề mặt</th>
 <th style="text-align: left;">Giá trị thắng</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Môi trường" style="text-align: left;">CLI <strong>V2</strong></td>
+<td data-label="Bề mặt" style="text-align: left;">CLI <strong>V2</strong></td>
 <td data-label="Giá trị thắng" style="text-align: left;"><code>oauth.oauthScopes</code> (lồng)</td>
 </tr>
 <tr>
-<td data-label="Môi trường" style="text-align: left;">CLI <strong>V3 ≥ 3.4.0</strong> và <strong>IDE ≥ 1.4.215</strong></td>
+<td data-label="Bề mặt" style="text-align: left;">CLI <strong>V3 ≥ 3.4.0</strong> và <strong>IDE ≥ 1.4.215</strong></td>
 <td data-label="Giá trị thắng" style="text-align: left;"><code>oauthScopes</code> (top-level)</td>
 </tr>
 <tr>
-<td data-label="Môi trường" style="text-align: left;">CLI V3 &lt; 3.4.0</td>
+<td data-label="Bề mặt" style="text-align: left;">CLI V3 &lt; 3.4.0</td>
 <td data-label="Giá trị thắng" style="text-align: left;">bỏ qua giá trị lồng</td>
 </tr>
 <tr>
-<td data-label="Môi trường" style="text-align: left;">Không đặt chỗ nào</td>
+<td data-label="Bề mặt" style="text-align: left;">Không đặt chỗ nào</td>
 <td data-label="Giá trị thắng" style="text-align: left;">Kiro xin mặc định <code>openid</code>, <code>email</code>, <code>profile</code>, <code>offline_access</code></td>
 </tr>
 </tbody>
@@ -498,7 +498,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>📌 Block <strong><code>identityProvider</code></strong> (<code>issuer</code> + <code>clientId</code> bắt buộc, <code>name</code>/<code>authorizationEndpoint</code>/<code>tokenEndpoint</code> tuỳ chọn) <strong>chỉ được đọc từ <code>~/.kiro/settings/mcp.json</code> cấp user</strong> — bản nằm trong workspace file <strong>bị bỏ qua</strong>. Mọi URL phải <code>https</code> (ngoại lệ duy nhất: loopback <code>localhost</code>/<code>127.0.0.1</code>/<code>[::1]</code>). 📌 Server do <strong>registry của tổ chức quản lý</strong>: <strong>không</strong> đặt <code>oauth.mode</code>, <strong>không</strong> truyền <code>--oauth-mode</code> / <code>--oauth-client-id</code> — registry đã cấp sẵn OAuth config, CLI sẽ <strong>từ chối</strong> cờ.</p>
+<p>📌 Block <strong><code>identityProvider</code></strong> (<code>issuer</code> + <code>clientId</code> bắt buộc, <code>name</code>/<code>authorizationEndpoint</code>/<code>tokenEndpoint</code> tuỳ chọn) <strong>chỉ được đọc từ <code>~/.kiro/settings/mcp.json</code> cấp user</strong> — bản nằm trong file của workspace thì <strong>bị bỏ qua</strong>. Mọi URL phải <code>https</code> (ngoại lệ duy nhất: loopback <code>localhost</code>/<code>127.0.0.1</code>/<code>[::1]</code>). 📌 Server do <strong>registry của tổ chức quản lý</strong>: <strong>không</strong> đặt <code>oauth.mode</code>, <strong>không</strong> truyền <code>--oauth-mode</code> / <code>--oauth-client-id</code> — registry đã cấp sẵn OAuth config, CLI sẽ <strong>từ chối</strong> cờ.</p>
 </section><section class="sec"><h2 id="6-6-environment-variables-var-khong-tu-nhien-ma-co">6.6 Environment variables: <code>${VAR}</code> không tự nhiên mà có</h2>
 <p>✅ Cú pháp chung:</p>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>{
@@ -537,9 +537,9 @@
 </table></div>
 <p>🔐 <strong>Nguyên tắc làm việc với thầy/cô:</strong> key/token do <strong>thầy/cô tự điền</strong> vào môi trường. Thư ký số chỉ <strong>kiểm tra biến đã tồn tại chưa</strong> (<code>printenv | grep -c BRAVE_API_KEY</code>), <strong>không in giá trị</strong>, <strong>không ghi thẳng key vào <code>mcp.json</code></strong>, và <strong>không commit</strong> file chứa credentials.</p>
 </section><section class="sec"><h2 id="6-7-bao-mat-doc-truoc-khi-bam-install">6.7 Bảo mật: đọc trước khi bấm Install</h2>
-<p>✅ Kiro <strong>không kiểm duyệt</strong> MCP server bên thứ ba (“Kiro does not vet third-party MCP servers”). Bốn rủi ro tài liệu nêu: access thông tin nhạy cảm, <strong>chạy code ngoài command sandbox mặc định</strong>, truyền dữ liệu ra ngoài, và source chưa được thẩm định.</p>
+<p>✅ Kiro <strong>không kiểm duyệt</strong> MCP server bên thứ ba (“Kiro does not vet third-party MCP servers”). Bốn rủi ro tài liệu nêu: tiếp cận thông tin nhạy cảm, <strong>chạy code ngoài command sandbox mặc định</strong>, truyền dữ liệu ra ngoài và source chưa được thẩm định.</p>
 <aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
-<p><strong>Cảnh báo nguyên văn (paraphrase):</strong> một stdio MCP server <strong>chạy code trên máy bạn</strong>. Nếu không bật local command sandbox, nó chạm được <strong>file, biến môi trường, credential, và network của chính user account bạn</strong>. Hành động của nó <strong>không cần bạn duyệt từng lần</strong>.</p>
+<p><strong>Cảnh báo (diễn lại từ tài liệu):</strong> một stdio MCP server <strong>chạy code trên máy bạn</strong>. Nếu không bật local command sandbox, nó chạm được <strong>file, biến môi trường, credential và network của chính user account bạn</strong>. Hành động của nó <strong>không cần bạn duyệt từng lần</strong>.</p>
 </div></aside>
 <h3 id="quy-trinh-tham-dinh-khi-duoc-yeu-cau-cai-mcp-server">Quy trình thẩm định khi được yêu cầu cài MCP server</h3>
 <p>Đây là quy trình thư ký số <strong>bắt buộc tự giác làm</strong> khi thầy/cô nói “cài cho tôi MCP X”:</p>
@@ -552,8 +552,8 @@
 <li><strong>Giới hạn hệ thống</strong>: bật <code>mcpSandboxing</code> (xem dưới) và <code>chmod 600</code> file cấu hình.</li>
 </ol>
 <h3 id="install-link-mot-click-kiro">Install link một-click (<code>kiro://</code>)</h3>
-<p>✅ Một số danh mục server phát sinh link cài một-click dùng scheme <strong><code>kiro://</code></strong>. Mở link <strong>chưa đổi gì cả</strong> — Kiro hiện dialog xác nhận. Với server local, dialog liệt kê <strong>command, args, env vars kèm giá trị, và working directory</strong>; với remote, liệt kê <strong>URL và tên các header</strong>.</p>
-<p>⚠️ <strong>IDE ≥ 1.5.49</strong>: nếu cấu hình quá dài cho dialog, hoặc <strong>chứa giá trị header</strong>, dialog <strong>chỉ còn nút</strong> <strong>Review Full Config</strong> → mở editor <strong>chỉ đọc</strong> hiển thị đủ mọi giá trị. <strong>Những giá trị đó có thể là API key/token → xem ở nơi không ai nhìn thấy màn hình.</strong> Muốn cài: <strong>Install MCP Server</strong> trên toolbar rồi xác nhận. <strong>Cancel</strong> bất cứ lúc nào → config không đổi.</p>
+<p>✅ Một số danh mục server phát sinh link cài một-click dùng scheme <strong><code>kiro://</code></strong>. Việc mở link <strong>chưa thay đổi gì cả</strong> — Kiro chỉ hiện dialog xác nhận. Với server local, dialog liệt kê <strong>command, args, env vars kèm giá trị và working directory</strong>; với remote, liệt kê <strong>URL và tên các header</strong>.</p>
+<p>⚠️ <strong>IDE ≥ 1.5.49</strong>: nếu cấu hình dài quá mức hiển thị của dialog, hoặc <strong>chứa giá trị header</strong>, dialog <strong>chỉ còn nút</strong> <strong>Review Full Config</strong> → mở editor <strong>chỉ đọc</strong> hiển thị đủ mọi giá trị. <strong>Những giá trị đó có thể là API key/token → xem ở nơi không ai nhìn thấy màn hình.</strong> Muốn cài: <strong>Install MCP Server</strong> trên toolbar rồi xác nhận. <strong>Cancel</strong> bất cứ lúc nào → config không đổi.</p>
 <h3 id="ba-lop-phong-ve-co-trong-tai-lieu">Ba lớp phòng vệ có trong tài liệu</h3>
 <div class="table-scroll"><table>
 <colgroup>
@@ -587,7 +587,7 @@
 </tbody>
 </table></div>
 <h3 id="autoapprove-chi-khi-du-4-dieu-kien">autoApprove — chỉ khi đủ 4 điều kiện</h3>
-<p>✅ Tài liệu chỉ auto-approve tool <strong>không có quyền ghi</strong> trên hệ thống nhạy cảm, <strong>đến từ nguồn tin cậy đã xem code</strong>, <strong>dùng thường xuyên</strong>, và <strong>phạm vi hẹp</strong>.</p>
+<p>✅ Tài liệu khuyến nghị chỉ auto-approve tool khi hội đủ bốn điều kiện: <strong>không có quyền ghi</strong> trên hệ thống nhạy cảm, <strong>đến từ nguồn tin cậy đã xem code</strong>, <strong>dùng thường xuyên</strong>, <strong>phạm vi hẹp</strong>.</p>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>{
   "mcpServers": {
     "aws-docs": {
@@ -598,7 +598,7 @@
     }
   }
 }</code><button class="code-copy" type="button">sao chép</button></pre>
-<p>📌 <strong>Đừng copy <code>autoApprove: ["*"]</code> từ hướng dẫn trên mạng.</strong> <code>"*"</code> là có thật trong schema, nhưng tương đương “im mọi tool của server này, kể cả tool ghi”. 📌 <strong>Không có sự cô lập giữa các workspace.</strong> “<code>Workspace configuration separates server lists; it does not isolate server access.</code>” Thêm project vào danh sách ≠ giới hạn quyền.</p>
+<p>📌 <strong>Đừng copy <code>autoApprove: ["*"]</code> từ hướng dẫn trên mạng.</strong> <code>"*"</code> là có thật trong schema, nhưng tương đương “tự động duyệt mọi tool của server này, kể cả tool ghi”. 📌 <strong>Không có sự cô lập giữa các workspace.</strong> “<code>Workspace configuration separates server lists; it does not isolate server access.</code>” Thêm project vào danh sách ≠ giới hạn quyền.</p>
 <h3 id="khi-nghi-ngo-co-su-co">Khi nghi ngờ có sự cố</h3>
 <p>✅ Chính thức: <strong>(1)</strong> đặt <code>disabled: true</code> ngay → <strong>(2)</strong> <strong>revoke token/API key</strong> liên quan → <strong>(3)</strong> kiểm tra hoạt động bất thường trên dịch vụ → <strong>(4)</strong> báo cho maintainer của server.</p>
 </section><section class="sec"><h2 id="6-8-them-server-xac-minh-va-dung-trong-chat">6.8 Thêm server, xác minh và dùng trong chat</h2>
@@ -621,13 +621,13 @@ kiro-cli mcp add --name git-server --agent rust-dev
 
 # xem server nào đã nạp, trạng thái, số tool
 /mcp</code><button class="code-copy" type="button">sao chép</button></pre>
-<p>📌 <code>--agent</code> khi <code>chat.enableAutoAgentUpgrade</code> bật còn <strong>nâng cấp file agent lên V3</strong> hộ bạn.</p>
+<p>📌 Nếu <code>chat.enableAutoAgentUpgrade</code> đang bật, cờ <code>--agent</code> còn <strong>nâng cấp file agent lên V3</strong> hộ bạn.</p>
 <h3 id="goi-tool-trong-chat-ngon-ngu-tu-nhien">Gọi tool trong chat — ngôn ngữ tự nhiên</h3>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>Tìm trong AWS documentation cách configure Lambda function URLs.</code><button class="code-copy" type="button">sao chép</button></pre>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>Query database: SELECT count(*) FROM orders
 WHERE status = 'pending' AND created_at &gt; now() - interval '24 hours'</code><button class="code-copy" type="button">sao chép</button></pre>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>Fetch nội dung trang https://docs.example.com/api-reference rồi liệt kê các endpoint.</code><button class="code-copy" type="button">sao chép</button></pre>
-<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image6.png" rel="noopener" target="_blank"><img alt="Minh hoa trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image6.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoa trong giao diện Kiro</span></figcaption></figure>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/image6.png" rel="noopener" target="_blank"><img alt="Minh hoạ trong giao diện Kiro" decoding="async" loading="lazy" src="assets/anh/image6.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Minh hoạ trong giao diện Kiro</span></figcaption></figure>
 <h3 id="ket-hop-mcp-voi-hooks-chuong-4">Kết hợp MCP với Hooks (Chương 4)</h3>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>Tạo hook: sau khi agent ghi file trong src/components/, gọi MCP Figma
 kiểm tra component có khớp design không. Chỉ báo cáo, không sửa.</code><button class="code-copy" type="button">sao chép</button></pre>
